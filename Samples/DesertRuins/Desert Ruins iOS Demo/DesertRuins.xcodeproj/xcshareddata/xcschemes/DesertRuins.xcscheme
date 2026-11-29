@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00000000000000000000001A"
-               BuildableName = "Sunscar.app"
+               BuildableName = "DesertRuins.app"
                ReferencedContainer = "container:DesertRuins.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -45,7 +45,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "00000000000000000000001A"
-            BuildableName = "Sunscar.app"
+            BuildableName = "DesertRuins.app"
             ReferencedContainer = "container:DesertRuins.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -61,7 +61,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "00000000000000000000001A"
-            BuildableName = "Sunscar.app"
+            BuildableName = "DesertRuins.app"
             ReferencedContainer = "container:DesertRuins.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

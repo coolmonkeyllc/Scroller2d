@@ -16,6 +16,7 @@ final class GameScene: AppSharedSceneBase {
         func didMoveScene(to view: SKView) { game?.lastTime = nil }
         func updateScene(_ time: TimeInterval) { game?.step(time) }
         func didFinishSceneUpdate() { game?.finishFrame() }
+        func didResolveProjectileImpact(_ impact: ProjectileImpact) { game?.projectileImpact(impact) }
         func didBeginContact(_ contact: SKPhysicsContact) { game?.contact(contact) }
         func didEndContact(_ contact: SKPhysicsContact) {}
         func manageSceneCallbacks(action: callbackType, function: String, object: Any?) {}
@@ -23,13 +24,21 @@ final class GameScene: AppSharedSceneBase {
     private enum Mask {
         static let player: UInt32 = 1, enemy: UInt32 = 2, friendlyShot: UInt32 = 4, enemyShot: UInt32 = 8
     }
-    private final class Enemy {
+    @MainActor private final class Enemy {
         let node: SKSpriteNode2dBase
         let ship: Bool
-        var health: Int
-        var cooldown: TimeInterval
-        init(_ node: SKSpriteNode2dBase, ship: Bool, delay: TimeInterval) {
-            self.node = node; self.ship = ship; health = ship ? 5 : 2; cooldown = delay
+        let impact: ProjectileImpactProperties
+        let attack = RangedAttackController()
+        let attackPolicy: RangedAttackProperties
+        let attackRange: CGFloat
+
+        init(_ node: SKSpriteNode2dBase, ship: Bool, impact: ProjectileImpactProperties,
+             attackPolicy: RangedAttackProperties, attackRange: CGFloat) {
+            self.node = node
+            self.ship = ship
+            self.impact = impact
+            self.attackPolicy = attackPolicy
+            self.attackRange = attackRange
         }
     }
     private struct Shot { let node: SKSpriteNode; var age: TimeInterval = 0 }
@@ -37,6 +46,7 @@ final class GameScene: AppSharedSceneBase {
     private let world = SKNode(), lens = SKCameraNode(), hud = SKNode()
     private var player: SKSpriteNode2dBase!
     private var follow: CameraFollowHelper!
+    private var playerImpact = ProjectileImpactProperties()
     private var enemies: [Enemy] = []
     private var shots: [Shot] = []
     private var clouds: [(SKSpriteNode, CGPoint)] = []
@@ -76,7 +86,7 @@ final class GameScene: AppSharedSceneBase {
     private var cameraTravelled = CGRect.zero
     private var travelled = CGRect.zero
     private var initialCamera = CGPoint.zero
-    private var shotsFired = 0, hits = 0, contacts = 0
+    private var shotsFired = 0, hits = 0, contacts = 0, hostileImpacts = 0
 
     init(data: LevelData) throws {
         self.data = data
@@ -99,7 +109,7 @@ final class GameScene: AppSharedSceneBase {
         resultPanel.removeFromParent(); resultPanel.removeAllChildren()
         health = 100; score = 0; kills = 0; ended = false; heading = 0
         elapsed = 0; fireCooldown = 0; invulnerable = 0; lastTime = nil
-        autoFire = true; shotsFired = 0; hits = 0; contacts = 0; travelled = .zero; cameraTravelled = .zero; smokeReported = false
+        autoFire = true; shotsFired = 0; hits = 0; contacts = 0; hostileImpacts = 0; travelled = .zero; cameraTravelled = .zero; smokeReported = false
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: 64, height: 64))
         let ocean = renderer.image { context in
             let colors = [UIColor(red: 0.01, green: 0.48, blue: 0.59, alpha: 1).cgColor,
@@ -125,7 +135,12 @@ final class GameScene: AppSharedSceneBase {
         // Use SDK catalog merging and object creation without horizontal-only assembly.
         for (index, entry) in (data.resources.level.obstacles ?? []).enumerated() {
             let model = try data.resources.obstacle(for: entry)
-            let node = CreateObstacleHelper(ld: model, node: world, scene: self)
+            // The demo has its own HUD. Apply combat durability after building the sprite.
+            var appearance = model
+            appearance.allowedTimesToHit = nil
+            let node = CreateObstacleHelper(ld: appearance, node: world, scene: self)
+            node.allowedTimesToHit = model.allowedTimesToHit ?? 1
+            node.hitsRemaining = node.allowedTimesToHit
             node.isUserInteractionEnabled = false
             world.addChild(node)
             if entry.elementName == "island" { continue }
@@ -136,20 +151,33 @@ final class GameScene: AppSharedSceneBase {
                 addPropeller(to: node)
             }
             node.zRotation = CGFloat(index) * 1.7
-            body(node, radius: ship ? 36 : 27, category: Mask.enemy,
-                 contacts: Mask.friendlyShot | Mask.player)
-            enemies.append(Enemy(node, ship: ship, delay: 0.7 + Double(index % 4) * 0.4))
+            guard let impact = model.projectiles?.first?.impact else {
+                throw missingImpact(for: entry.elementName)
+            }
+            body(node, radius: ship ? 36 : 27, category: Mask.enemy, contacts: Mask.player)
+            guard let attackPolicy = model.rangedAttack,
+                  let attackRange = model.targetDistances?.attack?.toCGPoint().x, attackRange > 0 else {
+                throw NSError(domain: "Skypirates", code: 4, userInfo: [
+                    NSLocalizedDescriptionKey: "Missing ranged attack settings for \(entry.elementName)"
+                ])
+            }
+            enemies.append(Enemy(node, ship: ship, impact: impact,
+                                 attackPolicy: attackPolicy, attackRange: attackRange))
         }
         guard let entry = data.resources.level.characters?.first(where: { $0.isVisible != false }) else {
             throw NSError(domain: "Skypirates", code: 2, userInfo: [NSLocalizedDescriptionKey: "Missing pilot character placement"])
         }
         let pilot = try data.resources.character(for: entry)
+        guard let impact = pilot.projectiles?.first?.impact else {
+            throw missingImpact(for: entry.elementName)
+        }
+        playerImpact = impact
         let start = pilot.devices?.deviceValue(key: .position) as? CGPoint ?? .zero
         let pilotSize = pilot.devices?.deviceValue(key: .size) as? CGSize ?? CGSize(width: 124, height: 124)
         player = SKSpriteNode2dBase(texture: try data.texture(pilot.image ?? "hero_plane"), name: entry.name, position: start,
             size: pilotSize, anchorPoint: CGPoint(x: 0.5,y: 0.5), zPosition: entry.zPosition, gameScene: self)
         player.isUserInteractionEnabled = false
-        body(player, radius: 27, category: Mask.player, contacts: Mask.enemy | Mask.enemyShot)
+        body(player, radius: 27, category: Mask.player, contacts: Mask.enemy)
         world.addChild(player); addPropeller(to: player)
         let cloudTexture = try data.texture("cloud")
         for i in 0..<18 {
@@ -165,6 +193,12 @@ final class GameScene: AppSharedSceneBase {
         hint.text = "STEER ANY DIRECTION  ·  AUTO FIRE ON"
         refreshHUD()
         NSLog("SKYPIRATES_READY enemies=%d follow=both", enemies.count)
+    }
+
+    private func missingImpact(for element: String) -> NSError {
+        NSError(domain: "Skypirates", code: 3, userInfo: [
+            NSLocalizedDescriptionKey: "Missing projectile impact settings for \(element)"
+        ])
     }
 
     private func addPropeller(to plane: SKSpriteNode) {
@@ -225,7 +259,7 @@ final class GameScene: AppSharedSceneBase {
         player.position.y = min(bounds.maxY, max(bounds.minY, player.position.y))
         if (autoFire || !firingTouches.isEmpty || keys.contains(.keyboardSpacebar)), fireCooldown <= 0 {
             fireCooldown = 0.17
-            fire(from: player, hostile: false)
+            fire(from: player, hostile: false, impact: playerImpact)
         }
         for enemy in enemies where enemy.node.parent != nil {
             let offset = CGPoint(x: player.position.x-enemy.node.position.x, y: player.position.y-enemy.node.position.y)
@@ -240,10 +274,11 @@ final class GameScene: AppSharedSceneBase {
                     enemy.node.zRotation = angle(to: CGPoint(x: -enemy.node.position.x, y: -enemy.node.position.y))
                 }
             }
-            enemy.cooldown -= delta
-            if enemy.cooldown <= 0 && distance < 650 {
-                enemy.cooldown = enemy.ship ? 2.5 : 1.8
-                fire(from: enemy.node, hostile: true, aim: offset)
+            enemy.attack.update(at: time, source: enemy.node, target: player,
+                                range: enemy.attackRange, policy: enemy.attackPolicy) { target in
+                let aim = CGPoint(x: target.position.x - enemy.node.position.x,
+                                  y: target.position.y - enemy.node.position.y)
+                fire(from: enemy.node, hostile: true, impact: enemy.impact, aim: aim)
             }
         }
         for i in shots.indices { shots[i].age += delta }
@@ -269,11 +304,11 @@ final class GameScene: AppSharedSceneBase {
         minimapDot.position = CGPoint(x: player.position.x/data.worldBounds.width*90,
                                      y: player.position.y/data.worldBounds.height*90)
     }
-    private func fire(from node: SKSpriteNode, hostile: Bool, aim: CGPoint? = nil) {
+    private func fire(from node: SKSpriteNode, hostile: Bool, impact: ProjectileImpactProperties, aim: CGPoint? = nil) {
         let rotation = aim.map(angle(to:)) ?? node.zRotation
         let forward = direction(rotation)
         for side in (hostile ? [CGFloat(0)] : [-CGFloat(17), CGFloat(17)]) {
-            let bullet = SKSpriteNode(color: .clear, size: CGSize(width: hostile ? 7 : 5, height: 16))
+            let bullet = SKSpriteNodeSharedBase(color: .clear, size: CGSize(width: hostile ? 7 : 5, height: 16))
             let glow = SKShapeNode(ellipseOf: bullet.size)
             glow.fillColor = hostile ? .systemOrange : .systemYellow
             glow.strokeColor = hostile ? .systemOrange : .white
@@ -283,37 +318,40 @@ final class GameScene: AppSharedSceneBase {
             bullet.position = CGPoint(x: node.position.x + forward.x*50 + cos(rotation)*side,
                                       y: node.position.y + forward.y*50 + sin(rotation)*side)
             body(bullet, radius: 6, category: hostile ? Mask.enemyShot : Mask.friendlyShot,
-                 contacts: hostile ? Mask.player : Mask.enemy)
+                 contacts: 0)
             bullet.physicsBody?.usesPreciseCollisionDetection = true
             bullet.physicsBody?.velocity = CGVector(dx: forward.x * (hostile ? 270 : 650), dy: forward.y * (hostile ? 270 : 650))
-            world.addChild(bullet); shots.append(Shot(node: bullet))
+            world.addChild(bullet)
+            registerProjectile(bullet, owner: node, impact: impact)
+            shots.append(Shot(node: bullet))
             if !hostile { shotsFired += 1 }
         }
     }
-    private func contact(_ contact: SKPhysicsContact) {
-        let a = contact.bodyA, b = contact.bodyB
-        let mask = a.categoryBitMask | b.categoryBitMask
-        if mask == Mask.friendlyShot | Mask.enemy {
-            let shot = a.categoryBitMask == Mask.friendlyShot ? a.node : b.node
-            let target = a.categoryBitMask == Mask.enemy ? a.node : b.node
-            guard let shot, shot.parent != nil, let target, target.parent != nil,
-                  let enemy = enemies.first(where: { $0.node === target }) else { return }
-            shot.removeFromParent(); enemy.health -= 1; hits += 1
-            if enemy.health <= 0 {
-                explosion(at: target.position); target.removeFromParent()
+    private func projectileImpact(_ impact: ProjectileImpact) {
+        guard !ended else { return }
+        if impact.target === player {
+            hostileImpacts += 1
+            damagePlayer()
+        } else if let enemy = enemies.first(where: { $0.node === impact.target }) {
+            hits += 1
+            if impact.reachedHitLimit == true {
+                explosion(at: enemy.node.position); enemy.node.removeFromParent()
                 enemies.removeAll { $0 === enemy }; kills += 1; score += enemy.ship ? 250 : 100
                 if enemies.isEmpty { finish(won: true) }
             }
-        } else if mask == Mask.player | Mask.enemyShot || mask == Mask.player | Mask.enemy {
-            let other = a.categoryBitMask == Mask.player ? b.node : a.node
-            guard other?.parent != nil else { return }
-            if mask == Mask.player | Mask.enemyShot { other?.removeFromParent() }
-            guard invulnerable <= 0 else { return }
-            contacts += 1; health = max(0, health-20); invulnerable = 1.2
-            // Scroller2d API: shared feedback action for damage.
-            player.run(.blink(times: 3, duration: 0.8), withKey: "damage")
-            if health == 0 { explosion(at: player.position); finish(won: false) }
         }
+    }
+
+    private func contact(_ contact: SKPhysicsContact) {
+        let mask = contact.bodyA.categoryBitMask | contact.bodyB.categoryBitMask
+        if mask == Mask.player | Mask.enemy { damagePlayer() }
+    }
+
+    private func damagePlayer() {
+        guard !ended, invulnerable <= 0 else { return }
+        contacts += 1; health = max(0, health-20); invulnerable = 1.2
+        player.run(.blink(times: 3, duration: 0.8), withKey: "damage")
+        if health == 0 { explosion(at: player.position); finish(won: false) }
     }
     private func explosion(at position: CGPoint) {
         for i in 0..<10 {
@@ -441,10 +479,10 @@ final class GameScene: AppSharedSceneBase {
         guard elapsed > 10, !smokeReported, !smokeSequenceComplete else { return }
         smokeReported = true
         let passed = travelled.width > 200 && travelled.height > 200 && shotsFired > 20 && hits > 0
-            && contacts > 0 && cameraTravelled.width > 200 && cameraTravelled.height > 200
+            && contacts > 0 && hostileImpacts > 0 && cameraTravelled.width > 200 && cameraTravelled.height > 200
             && lens.position.x.isFinite && lens.position.y.isFinite
-        NSLog("SKYPIRATES_SMOKE_%@ xRange=%.0f yRange=%.0f shots=%d hits=%d contacts=%d cameraX=%.0f cameraY=%.0f",
-              passed ? "PASSED" : "FAILED", travelled.width, travelled.height, shotsFired, hits, contacts, lens.position.x, lens.position.y)
+        NSLog("SKYPIRATES_SMOKE_%@ xRange=%.0f yRange=%.0f shots=%d hits=%d hostileImpacts=%d contacts=%d cameraX=%.0f cameraY=%.0f",
+              passed ? "PASSED" : "FAILED", travelled.width, travelled.height, shotsFired, hits, hostileImpacts, contacts, lens.position.x, lens.position.y)
         guard passed else { return }
         smokeSequenceComplete = true
         // Explicitly exercise result presentation and the same restart path used by touch/R.

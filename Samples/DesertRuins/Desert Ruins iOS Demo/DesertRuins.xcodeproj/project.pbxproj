@@ -22,7 +22,7 @@
 		000000000000000000000003 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
 		000000000000000000000004 /* Assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Assets; sourceTree = "<group>"; };
 		000000000000000000000005 /* Levels */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Levels; sourceTree = "<group>"; };
-		000000000000000000000007 /* Sunscar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Sunscar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000007 /* DesertRuins.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DesertRuins.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		00000000000000000000001C /* LevelArt.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = LevelArt.xcassets; sourceTree = "<group>"; };
 		C518A6BD30ABF6220085C1B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C58437A130AA01210041DC30 /* Scroller2d.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Scroller2d.xcframework; path = "../Scroller2d Api/Scroller2d.xcframework"; sourceTree = "<group>"; };
@@ -57,7 +57,7 @@
 		00000000000000000000000F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				000000000000000000000007 /* Sunscar.app */,
+				000000000000000000000007 /* DesertRuins.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,8 +95,8 @@
 			dependencies = (
 			);
 			name = DesertRuins;
-			productName = Sunscar;
-			productReference = 000000000000000000000007 /* Sunscar.app */;
+			productName = DesertRuins;
+			productReference = 000000000000000000000007 /* DesertRuins.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -171,10 +171,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DesertRuins/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Desert Ruins";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coolmonkeyllc.desertruinsdemo;
-				PRODUCT_NAME = Sunscar;
+				PRODUCT_NAME = DesertRuins;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 6.0;
@@ -199,10 +200,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DesertRuins/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Desert Ruins";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coolmonkeyllc.desertruinsdemo;
-				PRODUCT_NAME = Sunscar;
+				PRODUCT_NAME = DesertRuins;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 6.0;

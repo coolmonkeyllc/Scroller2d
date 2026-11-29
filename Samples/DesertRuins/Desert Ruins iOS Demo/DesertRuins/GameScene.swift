@@ -20,6 +20,8 @@ final class GameScene: AppSharedSceneBase {
         func didMoveScene(to view: SKView) { scene?.startScene() }
         /// Forwards Scroller2d's per-frame callback to gameplay simulation.
         func updateScene(_ time: TimeInterval) { scene?.step(time) }
+        /// Processes climbing and releases after the rope actions and before physics.
+        func didEvaluateSceneActions() { scene?.updateRopeInteraction() }
         /// Forwards Scroller2d's post-physics callback to camera and bounds cleanup.
         func didFinishSceneUpdate() { scene?.finishFrame() }
         /// Forwards contacts reported by Scroller2d's scene base to gameplay handling.
@@ -40,7 +42,7 @@ final class GameScene: AppSharedSceneBase {
         static let relic: UInt32 = 64
     }
 
-    private enum Control { case left, right, jump, slash, restart, sound }
+    private enum Control { case left, right, up, down, jump, slash, restart, sound }
     private enum Pose: String { case idle, run, jump, slash }
     private struct BackgroundLayer {
         let tiles: [SKSpriteNode]
@@ -67,6 +69,11 @@ final class GameScene: AppSharedSceneBase {
     private var solidObstacleSurfaces: [CGRect] = []
     private var endX: CGFloat = 0
     private var player: SKSpriteNode!
+    private var climbableSpans: [ClimbableSpan] = []
+    private var climber: ClimbableAttachmentController?
+    private var ropeFlight = false
+    private var crossingPromptShown = false
+    private let gripOffset = CGVector(dx: 0, dy: 29)
     private var guardian: SKSpriteNodeEnemy2dBase?
     private var beacon: SKSpriteNode?
     private var beaconFrames: [SKTexture] = []
@@ -95,6 +102,11 @@ final class GameScene: AppSharedSceneBase {
     private var testStage = 0
     private var testStart: TimeInterval?
     private var testDirection: CGFloat = 0
+    private var testClimb: CGFloat = 0
+    private var testGripStart: CGFloat = 0
+    private var testRopeJumps = 0
+    private var testPreviousX: CGFloat = 0
+    private var testBridgeJumped = false
     #endif
 
     /// Creates the Scroller2d-based scene, attaches SDK delegates, and builds exported level data.
@@ -129,6 +141,8 @@ final class GameScene: AppSharedSceneBase {
 
     /// Clears runtime state and rebuilds the playable scene from Scroller2d level models.
     private func build() throws {
+        climber?.reset()
+        climbableSpans.removeAll()
         world.removeAllChildren()
         ending.removeFromParent()
         ending.removeAllChildren()
@@ -183,6 +197,10 @@ final class GameScene: AppSharedSceneBase {
         scaleMode = .aspectFit
         surfaces = assembly.ground.surfaces
         endX = assembly.ground.endPoint.x
+        climbableSpans = assembly.obstacles.compactMap(\.climbable)
+        let controller = ClimbableAttachmentController(hero: player, handOffset: gripOffset)
+        controller.onEvent = { [weak self] event in self?.handleClimbEvent(event) }
+        climber = controller
         configureObstacleNodes(assembly.obstacles)
         cameraFollow = CameraFollowHelper(
             camera: lens, target: player, viewportSize: size,
@@ -205,6 +223,11 @@ final class GameScene: AppSharedSceneBase {
     private func configureObstacle(_ obstacle: inout Obstacle) throws {
         guard let image = obstacle.image else { throw LevelError.invalid(obstacle.name ?? "Obstacle") }
         obstacle.image = data.catalogName(image, in: "Obstacles")
+        obstacle.siblings = obstacle.siblings?.map { sibling in
+            var asset = sibling
+            asset.image = sibling.image.map { data.catalogName($0, in: "Obstacles") }
+            return asset
+        }
         obstacle.usePhysics = obstacle.usePhysics ?? false
         obstacle.useGravity = obstacle.useGravity ?? false
         obstacle.isDynamic = obstacle.isDynamic ?? false
@@ -225,6 +248,12 @@ final class GameScene: AppSharedSceneBase {
         for node in nodes {
             node.isUserInteractionEnabled = false
             node.texture?.filteringMode = .nearest
+            if node.climbable != nil || node.obstacleProperties?.segmentedMotion != nil {
+                for case let link as SKSpriteNode in node.children {
+                    link.texture?.filteringMode = .nearest
+                }
+                continue
+            }
             let solid = (data.level.obstacles ?? []).contains {
                 $0.elementName == "trail_crate" && node.name?.hasPrefix("OBJECT_\($0.name)_") == true
             }
@@ -392,6 +421,15 @@ final class GameScene: AppSharedSceneBase {
         node.physicsBody = body
     }
 
+    /// Samples the moving deck under the hero's feet using the SDK's bridge query.
+    private var onBridgeDeck: Bool {
+        let feet = player.position.y + playerBodyCenter.y - playerBodySize.height / 2
+        let halfWidth = playerBodySize.width / 2
+        return [-halfWidth, 0, halfWidth].contains { offset in
+            bridgeSurfaceY(at: player.position.x + offset, near: feet, tolerance: 9) != nil
+        }
+    }
+
     /// Reports whether the player's feet rest on an assembled terrain surface.
     private var grounded: Bool {
         let feet = player.position.y + playerBodyCenter.y - playerBodySize.height/2
@@ -399,6 +437,7 @@ final class GameScene: AppSharedSceneBase {
         let left = player.position.x - halfWidth
         let right = player.position.x + halfWidth
         guard abs(player.physicsBody?.velocity.dy ?? 0) < 100 else { return false }
+        if onBridgeDeck { return true }
         if solidObstacleSurfaces.contains(where: { right > $0.minX && left < $0.maxX && abs(feet - $0.maxY) < 7 }) {
             return true
         }
@@ -434,11 +473,23 @@ final class GameScene: AppSharedSceneBase {
         if smokeTest { direction = testDirection }
         #endif
         if won { direction = 0 }
-        body.velocity.dx = direction * runSpeed
+        let onRope = climber?.isAttached == true
+        let onGround = !onRope && grounded
         if direction != 0 { player.xScale = direction }
-        if !won, nextJump >= clock, grounded {
-            body.velocity.dy = 665
-            nextJump = -.infinity
+        if !onRope {
+            if onGround || won { ropeFlight = false }
+            if ropeFlight {
+                body.velocity.dx = min(570, max(-570, body.velocity.dx + direction * 300 * frameDelta))
+            } else {
+                body.velocity.dx = direction * runSpeed
+            }
+            if !won, nextJump >= clock, onGround {
+                #if DEBUG
+                if smokeTest, onBridgeDeck { testBridgeJumped = true }
+                #endif
+                body.velocity.dy = 665
+                nextJump = -.infinity
+            }
         }
         if let hit = slashHitAt, clock >= hit {
             slashHitAt = nil
@@ -454,7 +505,66 @@ final class GameScene: AppSharedSceneBase {
             }
         }
         if !won { guardian?.update() }
-        setPose(clock < slashUntil ? .slash : !grounded ? .jump : direction == 0 ? .idle : .run)
+        setPose(clock < slashUntil ? .slash : !onGround ? .jump : direction == 0 ? .idle : .run)
+    }
+
+    /// Uses the rope's current pose after its SDK pendulum action has advanced.
+    private func updateRopeInteraction() {
+        guard !won, let climber else { return }
+
+        if !crossingPromptShown, let first = climbableSpans.first,
+           let point = first.point(at: 0, in: self),
+           player.position.x >= point.x - 220, player.position.x < point.x {
+            crossingPromptShown = true
+            show("JUMP TOWARD THE ROPE TO GRAB")
+        }
+
+        if climber.isAttached {
+            let up = held.values.contains(.up) || keys.contains(.keyboardUpArrow) || keys.contains(.keyboardW)
+            let down = held.values.contains(.down) || keys.contains(.keyboardDownArrow) || keys.contains(.keyboardS)
+            var axis: CGFloat = (down ? 1 : 0) - (up ? 1 : 0)
+            #if DEBUG
+            if smokeTest { axis = testClimb }
+            #endif
+            let boost: CGVector? = nextJump >= clock ? CGVector(dx: player.xScale * 235, dy: 480) : nil
+            climber.update(climbAxis: axis, jumpBoost: boost, in: self, at: clock, deltaTime: frameDelta)
+        } else if !grounded {
+            climber.grabNearest(among: climbableSpans, in: self, at: clock)
+        }
+    }
+
+    private func handleClimbEvent(_ event: ClimbableAttachmentController.Event) {
+        nextJump = -.infinity
+        switch event {
+        case .grabbed:
+            ropeFlight = false
+            slashUntil = -.infinity
+            slashHitAt = nil
+            setPose(.jump)
+            show("UP / DOWN TO CLIMB  •  JUMP TO RELEASE")
+        case .released(let release):
+            ropeFlight = release.launchVelocity != .zero
+            #if DEBUG
+            if smokeTest, climbableSpans.indices.contains(testRopeJumps),
+               release.span === climbableSpans[testRopeJumps] {
+                testRopeJumps += 1
+            }
+            #endif
+        case .detached:
+            ropeFlight = false
+        @unknown default:
+            break
+        }
+        updateClimbControls()
+    }
+
+    private func updateClimbControls() {
+        let attached = climber?.isAttached == true
+        buttons[.up]?.isHidden = !attached
+        buttons[.down]?.isHidden = !attached
+        if !attached {
+            held = held.filter { $0.value != .up && $0.value != .down }
+        }
     }
 
     /// Constrains the player to level bounds and updates the camera after physics.
@@ -480,6 +590,10 @@ final class GameScene: AppSharedSceneBase {
 
     /// Moves the player to a spawn point and clears transient movement and attack state.
     private func placePlayer(at position: CGPoint) {
+        climber?.reset()
+        ropeFlight = false
+        crossingPromptShown = false
+        updateClimbControls()
         player.position = position
         player.physicsBody?.velocity = .zero
         nextJump = -.infinity
@@ -505,7 +619,7 @@ final class GameScene: AppSharedSceneBase {
 
     /// Starts a slash animation and schedules damage to match the visible swing.
     private func slash() {
-        guard clock >= slashUntil, !won else { return }
+        guard clock >= slashUntil, !won, climber?.isAttached != true else { return }
         slashUntil = clock + Double(poses[.slash]?.count ?? 6) * (timings[.slash] ?? 0.07)
         slashHitAt = clock + 0.095
         data.play(attackSound)
@@ -655,6 +769,9 @@ final class GameScene: AppSharedSceneBase {
         let bottom = -size.height/2+49
         addButton(.left, "◀", at: CGPoint(x: -edge+51, y: bottom))
         addButton(.right, "▶", at: CGPoint(x: -edge+138, y: bottom))
+        addButton(.up, "▲ UP", at: CGPoint(x: -edge+231, y: bottom))
+        addButton(.down, "▼ DOWN", at: CGPoint(x: -edge+320, y: bottom))
+        updateClimbControls()
         addButton(.jump, "JUMP", at: CGPoint(x: edge-143, y: bottom))
         addButton(.slash, "SLASH", at: CGPoint(x: edge-52, y: bottom))
         addButton(.restart, "RESET", at: CGPoint(x: edge-49, y: size.height/2-29), compact: true)
@@ -695,7 +812,7 @@ final class GameScene: AppSharedSceneBase {
     /// Hit-tests a touch against the camera-attached control buttons.
     private func control(for touch: UITouch) -> Control? {
         let point = touch.location(in: hud)
-        return buttons.first { $0.value.frame.contains(point) }?.key
+        return buttons.first { !$0.value.isHidden && $0.value.frame.contains(point) }?.key
     }
 
     /// Starts touch controls or activates replay on the results screen.
@@ -710,7 +827,7 @@ final class GameScene: AppSharedSceneBase {
         for touch in touches {
             guard let input = control(for: touch) else { continue }
             switch input {
-            case .left, .right: held[ObjectIdentifier(touch)] = input
+            case .left, .right, .up, .down: held[ObjectIdentifier(touch)] = input
             case .jump: jump()
             case .slash: slash()
             case .restart: reset()
@@ -723,7 +840,7 @@ final class GameScene: AppSharedSceneBase {
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         for touch in touches {
             let id = ObjectIdentifier(touch)
-            if let next = control(for: touch), next == .left || next == .right {
+            if let next = control(for: touch), [.left, .right, .up, .down].contains(next) {
                 held[id] = next
             } else {
                 held.removeValue(forKey: id)
@@ -756,6 +873,7 @@ final class GameScene: AppSharedSceneBase {
     func key(_ usage: UIKeyboardHIDUsage, pressed: Bool) -> Bool {
         switch usage {
         case .keyboardLeftArrow, .keyboardRightArrow, .keyboardA, .keyboardD,
+             .keyboardUpArrow, .keyboardDownArrow, .keyboardW, .keyboardS,
              .keyboardSpacebar, .keyboardJ, .keyboardR, .keyboardM:
             if pressed {
                 guard keys.insert(usage).inserted else { return true }
@@ -794,12 +912,15 @@ final class GameScene: AppSharedSceneBase {
     /// Advances the automated gameplay smoke test and logs completion or timeout.
     private func verifyGameplay(at time: TimeInterval) {
         if testStart == nil { testStart = time }
-        guard testStage < 8, time-(testStart ?? time) < 16 else {
-            if testStage < 8 {
-                NSLog("DESERTRUINS_SMOKE_FAILED stage=%d x=%.1f y=%.1f deaths=%d", testStage,
-                      player.position.x, player.position.y, deaths)
-                testStage = 8
+        let movingRight = player.position.x > testPreviousX
+        defer { testPreviousX = player.position.x }
+        guard testStage < 15, time-(testStart ?? time) < 28 else {
+            if testStage < 15 {
+                NSLog("DESERTRUINS_SMOKE_FAILED stage=%d x=%.1f y=%.1f deaths=%d ropeJumps=%d",
+                      testStage, player.position.x, player.position.y, deaths, testRopeJumps)
+                testStage = 15
                 testDirection = 0
+                testClimb = 0
             }
             return
         }
@@ -822,13 +943,77 @@ final class GameScene: AppSharedSceneBase {
         case 6:
             if guardian == nil, player.position.x >= 688, grounded { jump(); testStage = 7 }
         case 7:
-            if won, deaths == 1, ending.parent != nil, replayButton != nil, relics == 1 {
-                NSLog("DESERTRUINS_SMOKE_PASSED checkpoint=lit deaths=%d coins=%d guardian=defeated relic=recovered levelEnd=shown replay=available", deaths, coins)
-                testStage = 8
+            if player.position.x >= 985, grounded { jump(); testStage = 8 }
+        case 8:
+            if let distance = testGripDistance(on: 0) {
+                testGripStart = distance
+                testClimb = -1
+                testStage = 9
+            }
+        case 9:
+            if let distance = testGripDistance(on: 0), distance < testGripStart - 12 {
+                testClimb = 1
+                testStage = 10
+            }
+        case 10:
+            if let distance = testGripDistance(on: 0), distance >= testGripStart - 1 {
+                testClimb = 0
+                if player.position.x >= 1195, movingRight { jump(); testStage = 11 }
+            }
+        case 11:
+            if testRopeJumps == 1, let distance = testGripDistance(on: 1) {
+                testGripStart = distance
+                testClimb = distance >= 20 ? -1 : 1
+                testStage = 12
+            }
+        case 12:
+            if let distance = testGripDistance(on: 1), abs(distance - testGripStart) >= 14 {
+                testClimb = 0
+                if player.position.x >= 1405, movingRight { jump(); testStage = 13 }
+            }
+        case 13:
+            if player.position.x >= 1860, onBridgeDeck, grounded { jump(); testStage = 14 }
+        case 14:
+            if won, deaths == 1, testRopeJumps == 2, testBridgeJumped, ending.parent != nil,
+               replayButton != nil, relics == 1 {
+                NSLog("DESERTRUINS_SMOKE_PASSED checkpoint=lit deaths=%d coins=%d ropeJumps=%d bridgeJump=verified guardian=defeated relic=recovered levelEnd=shown replay=available",
+                      deaths, coins, testRopeJumps)
+                testStage = 15
                 testDirection = 0
             }
         default: break
         }
+    }
+
+    /// Measures the hero's current grip along the expected rope in the simulator check.
+    private func testGripDistance(on index: Int) -> CGFloat? {
+        guard climber?.isAttached == true, climbableSpans.indices.contains(index) else { return nil }
+        let span = climbableSpans[index]
+        let position = world.convert(player.position, to: self)
+        let hand = CGPoint(x: position.x + gripOffset.dx, y: position.y + gripOffset.dy)
+        if index == 0, let top = span.point(at: 0, in: self),
+           let bottom = span.point(at: span.length, in: self) {
+            let dx = bottom.x - top.x, dy = bottom.y - top.y
+            let length = hypot(dx, dy)
+            guard length > 0 else { return nil }
+            let distance = ((hand.x - top.x) * dx + (hand.y - top.y) * dy) / length
+            let error = abs((hand.x - top.x) * dy - (hand.y - top.y) * dx) / length
+            return error < 2 && distance >= -2 && distance <= length + 2 ? distance : nil
+        }
+        let step: CGFloat = 4
+        var nearest: CGFloat?
+        var closest: CGFloat = 2.1
+        // Sample along the span rather than projecting across its endpoints,
+        // so the test also works while the second rope bends between links.
+        for distance in stride(from: 0, through: span.length, by: step) {
+            guard let point = span.point(at: distance, in: self) else { return nil }
+            let separation = hypot(hand.x - point.x, hand.y - point.y)
+            if separation < closest {
+                nearest = distance
+                closest = separation
+            }
+        }
+        return nearest
     }
     #endif
 }

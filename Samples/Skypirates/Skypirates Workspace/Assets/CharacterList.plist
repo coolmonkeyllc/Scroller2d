@@ -20,6 +20,20 @@
 			<string>pilot</string>
 			<key>image</key>
 			<string>hero_plane</string>
+			<key>projectiles</key>
+			<array>
+				<dict>
+					<key>impact</key>
+					<dict>
+						<key>targetMask</key>
+						<integer>2</integer>
+						<key>appliesHit</key>
+						<true/>
+						<key>consumeOnImpact</key>
+						<true/>
+					</dict>
+				</dict>
+			</array>
 		</dict>
 	</array>
 </dict>

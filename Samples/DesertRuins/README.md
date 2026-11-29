@@ -47,7 +47,9 @@ iOS simulators, and macOS; the demo app itself targets iOS.
 
 Jump the crate, activate the checkpoint beacon, and cross the first gap. Miss a jump to
 try respawning. Continue past the saw, slash the guardian, and recover the relic to
-show the Level End results and replay button.
+show the Level End results and replay button. At the wide gap, jump to grab the
+straight rope, transfer to the segmented rope, and cross the moving plank bridge.
+Use Up/Down or W/S to climb and Jump to release.
 
 ## Edit a coin and run again
 
@@ -74,13 +76,12 @@ for that workflow and the sample's category-prefixed asset names.
 ## Follow the implementation
 
 - **LevelData.swift** loads the level and catalogs using `LevelAssemblyHelper.Resources` and maps asset names.
-- **GameScene.swift** uses `LevelAssemblyHelper` to resolve defaults and create configured nodes, with `GroundConstructionHelper` constructing terrain and collision surfaces.
+- **GameScene.swift** uses `LevelAssemblyHelper` to resolve defaults and create configured nodes, with `CreateGroundHelper` constructing terrain and collision surfaces.
 - **CameraFollowHelper** follows the player with look-ahead and bounds. This sample follows horizontally; the helper also supports vertical-only and combined-axis following.
 - Existing Scroller2d obstacle, character, animation, scene-lifecycle, and contact helpers supply reusable runtime behavior.
 - The game supplies controls, player state selection, parallax wrapping, pickups, combat, checkpoint state, and Level End UI.
 
-Ground construction and assembly currently support flat horizontal terrain and gaps.
-Sloped, stacked, and hazard ground types require a custom ground builder.
+The terrain includes an angled sandstone ramp, stacked ground, and gaps. The rope crossing uses the SDK’s climbable attachment controller, and the flexible bridge uses the moving deck query for jumps.
 
 For an automated gameplay check, add `--verify-gameplay` to the scheme's Debug launch
 arguments. The console reports `DESERTRUINS_SMOKE_PASSED` or `DESERTRUINS_SMOKE_FAILED`.

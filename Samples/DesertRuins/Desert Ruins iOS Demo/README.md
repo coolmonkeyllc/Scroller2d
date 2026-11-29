@@ -4,44 +4,43 @@ Run the Scroller2D LevelEditor sample as a landscape SpriteKit game on iPhone or
 
 ## Build and run
 
-1. Keep this demo beside the supplied `Scroller2d Api` folder. The project references `../Scroller2d Api/Scroller2d.xcframework` using a relative path. Use the updated binary containing the three level helpers. If replacing an older API in an existing checkout, choose **Product → Clean Build Folder** before rebuilding.
+1. Keep this demo beside the supplied `Scroller2d Api` folder. The project references `../Scroller2d Api/Scroller2d.xcframework` using a relative path. Use the bundled binary containing `ClimbableAttachmentController`. If replacing an older API in an existing checkout, choose **Product → Clean Build Folder** before rebuilding.
 2. Open `DesertRuins.xcodeproj` in Xcode 27.2 or later. Select the **DesertRuins** scheme and an iPhone or iPad simulator, then Run. The target’s deployment setting is iOS 26.6.
 3. For hardware, select your development team under **Signing & Capabilities**, then choose your device. Use a unique bundle identifier if needed for signing.
 
-This repository includes the demo source, artwork, audio, and matching Scroller2d XCFramework in the sibling `Scroller2d Api` folder. The framework includes iOS device, iOS simulator, and macOS slices. This sample uses the SDK’s data models, scene class, and node helpers.
-
-## API license
-
-The demo Swift source is [MIT licensed](LICENSE) and may be reused commercially
-with the required notices. The API, LevelEditor, and assets have separate terms;
-see [component licensing](../LICENSING.md).
-
-The sample can run with a missing-license notice. To clear the notice, generate your own
-`api_license.plist` using **Generate api key** in a licensed copy of LevelEditor. Add it to
-the demo target's **Copy Bundle Resources** phase so it is copied to the app bundle root.
-Do not commit your license file; the repository ignores it. The API's data models are
-free to use; its scene classes and runtime helpers require an API license.
-See [downloads and licensing](https://scroller2d.com/Download#licensing).
+The ZIP contains the demo source, assets, editable workspace, and a matching Scroller2d XCFramework. This sample uses the SDK’s data models, scene class, and node helpers.
 
 ## Play
 
 | Action | Touch | Hardware keyboard or Simulator |
 |---|---|---|
 | Move | Hold either arrow | Left/right arrows or A/D |
-| Jump | Tap **JUMP** while moving | Space |
+| Jump or release a rope | Tap **JUMP** | Space |
+| Climb while hanging | Hold **UP** or **DOWN** | Up/down arrows or W/S |
 | Slash | Tap **SLASH** | J |
 | Reset the run | **RESET** | R |
 | Toggle audio | **SOUND** | M |
 
-Jump the crate and run past the beacon. Its teal flag and **BEACON LIT** indicator show that it saved your position. Walk into the gap to demonstrate respawning, then hold right and jump near the lip to clear it. Jump the saw, slash the guardian from a short distance, jump the spikes, run up the sandstone slope to the plateau, and follow the steps down to the Sun Relic at ground level to open the Level End results. **Play Again** or **R** restores coins, the beacon, and enemies for another take.
+Jump the crate and run past the beacon. Its teal flag and **BEACON LIT** indicator
+show that it saved your position. Miss the short gap to see the respawn, then
+jump it and continue past the saw, guardian, and spikes.
+
+At the wide gap, jump toward the first rope to grab it automatically. Use **UP**
+or **DOWN** to change your grip and **JUMP** to release. The first rope swings
+as a straight sprite. The second bends and stretches across six connected pieces.
+Transfer to the second rope, then jump to the far ledge. Walk onto the flexible
+plank bridge and try jumping from its moving deck before continuing to the Sun
+Relic. **Play Again** or **R** restores coins, the beacon, and enemies.
 
 ## Where Scroller2D is used
 
 - `LevelData.swift` loads the level and all three catalogs with `LevelAssemblyHelper.Resources`. The helper exposes the existing SDK models and throws decoding errors. Catalog defaults and non-nil placement overrides merge recursively, with device records matched by exact `deviceName`.
 - `GameScene` subclasses `AppSharedSceneBase`. Its lifecycle and contact delegates drive the demo. The scene’s ground-height helper seats the beacon and finds the respawn height. The scene also caches the animated textures.
 - `CreateObstacleHelper` places the obstacles, creates their physics bodies, and animates the saw. `CreateCharacterHelper` builds the guardian as an `SKSpriteNodeEnemy2dBase`, and the SDK’s enemy update handles its idle animation and facing. The player uses `SKSpriteNode2dBase` with the SDK’s rectangle physics helper and `SKAction.manualAnimate` for its poses.
-- `LevelAssemblyHelper.build` constructs a detached level root with ground, obstacles, and the configured guardian factory. The demo maps catalog image names in `configureObstacle`, supplies its physics masks, and keeps a two-point ground collision inset. `assembly.install` attaches the root, applies scene settings, and commits the ground lookup and end point. The demo explicitly selects `aspectFit` afterward for its complete touch HUD.
-- `GroundConstructionHelper` creates repeated ground tiles, gaps, and merged static collision surfaces. The demo uses the returned surfaces for grounded checks. Flat horizontal terrain is supported; slopes, stacked sections, and hazard ground types need a custom builder.
+- `LevelAssemblyHelper.build` constructs a detached level root with ground, obstacles, and the configured guardian factory. The demo maps catalog image names in `configureObstacle`, reads ground collision masks from the level plist, and keeps a two-point ground collision inset. `assembly.install` attaches the root, applies scene settings, and commits the ground lookup and end point. The demo explicitly selects `aspectFit` afterward for its complete touch HUD.
+- `CreateGroundHelper` creates repeated ground tiles, gaps, and merged static collision surfaces. The sandstone ramp uses the `angle` ground physics setting, which traces the top of the tile from its alpha channel. The plateau sets `stack` to true and lists its tiles bottom to top in the comma-separated `image` field (`sandstone_foundation,sandstone`). Its `angle` setting follows the top surface across both stacked columns. Each descending step stacks a collidable sandstone cap over a decorative foundation tile using `imageBottomLayer`. The device offset raises the cap and its collision body while the foundation fills in the space below. The demo samples the installed ground lookup across the player’s feet for grounded checks.
+- `CreateObstacleHelper` builds the straight pendulum and the segmented rope from their entries in `ObstacleList.plist` and their placements in the level. `ClimbableAttachmentController` handles grabbing, moving the hero along the span, and returning the rope’s momentum on release. The scene delegate’s `didEvaluateSceneActions()` hook supplies climb input and a jump boost after the pendulum advances. The controller’s grab, release, and detach events drive the touch controls and switch movement modes. The demo preserves the launch velocity in the air and resets the controller on respawn.
+- The walkable bridge is assembled from six child planks with a second anchor at the final joint. Its collision masks match the sample’s solid terrain and hero. The demo samples `bridgeSurfaceY(at:near:tolerance:)` across the hero’s feet so the ordinary jump logic also works on the moving deck.
 - `CameraFollowHelper` follows the player after physics with a 90-point look-ahead and level limits. Zero smoothing preserves the original camera response; the API also supports smoothing and vertical following. Refresh the visible world viewport size after resizing or camera zoom.
 - The demo supplies input, the controllable player, pickups, parallax wrapping, combat rules, checkpoint state, and the Level End UI. The API supplies assembly, catalog merging, ground construction, and camera-follow behavior.
 
@@ -63,9 +62,21 @@ Use **Available for** to assign each source to the relevant editor category, suc
 
 Match the names saved in the level to the names your game resolves at runtime. This demo’s generated catalog uses category-prefixed names such as `Characters_dune_explorer_Idle`, while its existing level refers to `dune_explorer_Idle`. When adopting the in-place workflow for this demo, keep that mapping in mind and manage the linked catalog directly. The sync script rebuilds `LevelArt.xcassets` from the workspace images, so use it only when you want to regenerate that catalog.
 
-For an automated simulator check, pass `--verify-gameplay` as a Debug launch argument. The app drives the controls and writes a `DESERTRUINS_SMOKE_PASSED` or `DESERTRUINS_SMOKE_FAILED` line to the console. Remove the argument to play or record manually.
+For an automated simulator check, pass `--verify-gameplay` as a Debug launch argument. The app deliberately misses the first jump, then completes the level using both ropes and checks that the hero climbs before releasing from both the straight and segmented ropes and can jump from a bridge plank. It writes a `DESERTRUINS_SMOKE_PASSED` or `DESERTRUINS_SMOKE_FAILED` line to the console. Remove the argument to play or record manually.
 
 The original sample art and audio may be reused without attribution. Scroller2D’s software and API license terms are separate.
 
-For asset provenance, source dimensions, reconstructed design briefs, and the audio
-inventory, see [ARTWORK.md](ARTWORK.md).
+## Licensing and artwork
+
+The demo Swift code is MIT licensed; see [LICENSE](LICENSE). That grant excludes the
+Scroller2d binary, LevelEditor, artwork, and other repository content. Scroller2d API
+and LevelEditor terms remain separate. The API's data models are free to use; its
+scene classes and runtime helpers require an API license. To clear the runtime
+license notice, generate your own `api_license.plist` in licensed LevelEditor and
+add it to the app target's **Copy Bundle Resources** at the bundle root. Personal
+license files should not be committed. See [product licensing](https://scroller2d.com/Download#licensing).
+
+The concept and sprite artwork were AI-generated specifically for Desert Ruins using
+OpenAI's built-in image-generation tool. No third-party asset pack was imported.
+See [ARTWORK.md](ARTWORK.md) for prompts and provenance. Do not describe the artwork
+as hand-drawn or guarantee that AI-generated images are unique or copyright-free.

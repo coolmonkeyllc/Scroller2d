@@ -293,7 +293,147 @@
 						</dict>
 					</array>
 					<key>repeatCount</key>
-					<integer>7</integer>
+					<integer>6</integer>
+					<key>zPosition</key>
+					<integer>50</integer>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>1E13DB1A-FEFA-57E1-82B8-99FE3E4BC78B</string>
+					<key>groundType</key>
+					<string>Ground</string>
+					<key>collisionMasks</key>
+					<dict>
+						<key>category</key>
+						<string>staticObjectBody</string>
+						<key>collision</key>
+						<string>humanPlayer</string>
+					</dict>
+					<key>image</key>
+					<string>sandstone_right</string>
+					<key>devices</key>
+					<array>
+						<dict>
+							<key>deviceName</key>
+							<string>defaultDevice</string>
+							<key>size</key>
+							<string>{96,56}</string>
+							<key>offset</key>
+							<string>{0,0}</string>
+						</dict>
+					</array>
+					<key>repeatCount</key>
+					<integer>1</integer>
+					<key>zPosition</key>
+					<integer>50</integer>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>FC4BA4CF-350B-5AC4-A1C9-11E8FBC8CA9A</string>
+					<key>groundType</key>
+					<string>None</string>
+					<key>distance</key>
+					<string>{580,0}</string>
+					<key>zPosition</key>
+					<integer>49</integer>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>9E4291BD-E317-5F0C-8B43-6E85CCD90F50</string>
+					<key>groundType</key>
+					<string>Ground</string>
+					<key>collisionMasks</key>
+					<dict>
+						<key>category</key>
+						<string>staticObjectBody</string>
+						<key>collision</key>
+						<string>humanPlayer</string>
+					</dict>
+					<key>image</key>
+					<string>sandstone_left</string>
+					<key>devices</key>
+					<array>
+						<dict>
+							<key>deviceName</key>
+							<string>defaultDevice</string>
+							<key>size</key>
+							<string>{96,56}</string>
+							<key>offset</key>
+							<string>{0,0}</string>
+						</dict>
+					</array>
+					<key>repeatCount</key>
+					<integer>1</integer>
+					<key>zPosition</key>
+					<integer>50</integer>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>887C6726-42D9-5FBD-99BB-E125D8C95FD7</string>
+					<key>groundType</key>
+					<string>Ground</string>
+					<key>collisionMasks</key>
+					<dict>
+						<key>category</key>
+						<string>staticObjectBody</string>
+						<key>collision</key>
+						<string>humanPlayer</string>
+					</dict>
+					<key>image</key>
+					<string>sandstone_right</string>
+					<key>devices</key>
+					<array>
+						<dict>
+							<key>deviceName</key>
+							<string>defaultDevice</string>
+							<key>size</key>
+							<string>{96,56}</string>
+							<key>offset</key>
+							<string>{0,0}</string>
+						</dict>
+					</array>
+					<key>repeatCount</key>
+					<integer>1</integer>
+					<key>zPosition</key>
+					<integer>50</integer>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>E96434FC-887D-5ACF-81AF-ADC145235A6F</string>
+					<key>groundType</key>
+					<string>None</string>
+					<key>distance</key>
+					<string>{238,0}</string>
+					<key>zPosition</key>
+					<integer>49</integer>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>0B07BC8E-A0AE-58D5-88CE-F516BCD1E2CF</string>
+					<key>groundType</key>
+					<string>Ground</string>
+					<key>collisionMasks</key>
+					<dict>
+						<key>category</key>
+						<string>staticObjectBody</string>
+						<key>collision</key>
+						<string>humanPlayer</string>
+					</dict>
+					<key>image</key>
+					<string>sandstone_left</string>
+					<key>devices</key>
+					<array>
+						<dict>
+							<key>deviceName</key>
+							<string>defaultDevice</string>
+							<key>size</key>
+							<string>{96,56}</string>
+							<key>offset</key>
+							<string>{0,0}</string>
+						</dict>
+					</array>
+					<key>repeatCount</key>
+					<integer>1</integer>
 					<key>zPosition</key>
 					<integer>50</integer>
 				</dict>
@@ -766,7 +906,7 @@
 								<key>offset</key>
 								<string>{0,0}</string>
 								<key>position</key>
-								<string>{1725,-67}</string>
+								<string>{2831,-67}</string>
 							</dict>
 						</array>
 						<key>useGravity</key>
@@ -777,6 +917,82 @@
 						<false/>
 						<key>id</key>
 						<string>A52DA0BF-24A6-431A-B808-99F8F6B2F829</string>
+					</dict>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>3558DDF2-0EF8-5ABC-8785-55C10DF67D40</string>
+					<key>elementName</key>
+					<string>crossing_rope</string>
+					<key>name</key>
+					<string>Straight crossing rope</string>
+					<key>zPosition</key>
+					<integer>95</integer>
+					<key>properties</key>
+					<dict>
+						<key>id</key>
+						<string>8F93545F-BBB5-5BC3-90A9-36C5B1B79923</string>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>offset</key>
+								<string>{0,0}</string>
+								<key>position</key>
+								<string>{1134,245}</string>
+							</dict>
+						</array>
+					</dict>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>D80601D4-7A70-5B7C-BBBE-AF2D4723C3D6</string>
+					<key>elementName</key>
+					<string>segmented_crossing_rope</string>
+					<key>name</key>
+					<string>Segmented crossing rope</string>
+					<key>zPosition</key>
+					<integer>95</integer>
+					<key>properties</key>
+					<dict>
+						<key>id</key>
+						<string>46905B2A-95DF-5C70-B07B-0DEA020CF80C</string>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>offset</key>
+								<string>{0,0}</string>
+								<key>position</key>
+								<string>{1412,239}</string>
+							</dict>
+						</array>
+					</dict>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>4305E048-AA83-567F-93A1-746131D1AB64</string>
+					<key>elementName</key>
+					<string>plank_bridge</string>
+					<key>name</key>
+					<string>Flexible rope bridge</string>
+					<key>zPosition</key>
+					<integer>95</integer>
+					<key>properties</key>
+					<dict>
+						<key>id</key>
+						<string>49B7FE70-E5A8-5610-A0D0-94BBDC0815E8</string>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{1799,-153}</string>
+							</dict>
+						</array>
 					</dict>
 				</dict>
 			</array>
@@ -1241,7 +1457,7 @@
 								<key>offset</key>
 								<string>{0,0}</string>
 								<key>position</key>
-								<string>{1162,-68}</string>
+								<string>{2268,-68}</string>
 							</dict>
 						</array>
 						<key>useGravity</key>
@@ -1266,7 +1482,7 @@
 								<key>offset</key>
 								<string>{0,0}</string>
 								<key>position</key>
-								<string>{1310,-60}</string>
+								<string>{2416,-60}</string>
 							</dict>
 						</array>
 						<key>useGravity</key>
@@ -1291,7 +1507,7 @@
 								<key>offset</key>
 								<string>{0,0}</string>
 								<key>position</key>
-								<string>{1459,-74}</string>
+								<string>{2565,-74}</string>
 							</dict>
 						</array>
 						<key>useGravity</key>
@@ -1316,7 +1532,7 @@
 								<key>offset</key>
 								<string>{0,0}</string>
 								<key>position</key>
-								<string>{1555,-90}</string>
+								<string>{2661,-90}</string>
 							</dict>
 						</array>
 						<key>useGravity</key>
@@ -1355,7 +1571,7 @@
 								<key>offset</key>
 								<string>{0,0}</string>
 								<key>position</key>
-								<string>{1725,-101}</string>
+								<string>{2831,-101}</string>
 							</dict>
 						</array>
 						<key>zPosition</key>
@@ -1437,6 +1653,8 @@
 						<string>4860DDD6-7525-5736-B7BB-4463647F33E2</string>
 						<key>type</key>
 						<string>window</string>
+						<key>image</key>
+						<string>desertruins_results_panel</string>
 						<key>zPosition</key>
 						<integer>0</integer>
 						<key>devices</key>
@@ -1473,6 +1691,8 @@
 						<dict>
 							<key>fontName</key>
 							<string>Menlo-Bold</string>
+							<key>fontColor</key>
+							<string>#FFC98C</string>
 							<key>fontSize</key>
 							<integer>34</integer>
 						</dict>
@@ -1499,6 +1719,8 @@
 						<dict>
 							<key>fontName</key>
 							<string>Menlo-Bold</string>
+							<key>fontColor</key>
+							<string>#FFC98C</string>
 							<key>fontSize</key>
 							<integer>17</integer>
 						</dict>
@@ -1525,6 +1747,8 @@
 						<dict>
 							<key>fontName</key>
 							<string>Menlo-Bold</string>
+							<key>fontColor</key>
+							<string>#FFC98C</string>
 							<key>fontSize</key>
 							<integer>17</integer>
 						</dict>
@@ -1551,6 +1775,8 @@
 						<dict>
 							<key>fontName</key>
 							<string>Menlo-Bold</string>
+							<key>fontColor</key>
+							<string>#FFC98C</string>
 							<key>fontSize</key>
 							<integer>17</integer>
 						</dict>
@@ -1577,6 +1803,8 @@
 						<dict>
 							<key>fontName</key>
 							<string>Menlo-Bold</string>
+							<key>fontColor</key>
+							<string>#FFC98C</string>
 							<key>fontSize</key>
 							<integer>17</integer>
 						</dict>
@@ -1586,6 +1814,8 @@
 						<string>5A01AA5F-66A0-5A07-93C1-D9F5E5952C54</string>
 						<key>type</key>
 						<string>replay</string>
+						<key>image</key>
+						<string>desertruins_replay_button</string>
 						<key>zPosition</key>
 						<integer>1</integer>
 						<key>devices</key>

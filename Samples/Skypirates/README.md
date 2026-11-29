@@ -12,9 +12,8 @@ directions, with propeller aircraft, enemy raiders, patrol boats, islands, and c
 3. Steer with the left joystick or WASD/arrows. Automatic firing starts enabled;
    tap AUTO to toggle it, hold FIRE/Space for manual shots, and use RESTART/R to replay.
 
-The project uses the matching API already included under
-`Samples/DesertRuins/Scroller2d Api` through a relative path. Keep the sample folders
-together when cloning or downloading the repository. No extra API copy is needed.
+The project uses the matching API in the sibling `Scroller2d.xcframework`.
+Keep it beside the demo and workspace folders when cloning or downloading the repository.
 
 ## Explore
 
@@ -25,8 +24,9 @@ together when cloning or downloading the repository. No extra API copy is needed
 - [Demo Swift MIT license](Skypirates%20iOS%20Demo/LICENSE)
 
 The API's data models, catalog resolver, object creation, scene/contact delegates,
-animation helpers, and both-axis camera follower are used directly. Flight and combat
-rules remain game code. The API's horizontal terrain builders are not used here.
+animation helpers, and both-axis camera follower are used directly. Configured
+projectile impacts handle hit counting and bullet removal. The demo supplies
+flight, hull protection, score, and feedback. The API's horizontal terrain builders are not used here.
 
 A runtime API license is separate from the MIT-licensed sample Swift code. The app
 can run with a missing-license notice; use your own generated API license to clear it.

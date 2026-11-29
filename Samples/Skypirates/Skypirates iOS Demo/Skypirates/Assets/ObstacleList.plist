@@ -41,6 +41,38 @@
 			</array>
 			<key>elementName</key>
 			<string>raider</string>
+			<key>rangedAttack</key>
+			<dict>
+				<key>targeting</key>
+				<string>radial</string>
+				<key>windup</key>
+				<real>0.3</real>
+				<key>recovery</key>
+				<real>0.2</real>
+				<key>cooldown</key>
+				<real>1.8</real>
+			</dict>
+			<key>targetDistances</key>
+			<dict>
+				<key>attack</key>
+				<string>{650,0}</string>
+			</dict>
+			<key>allowedTimesToHit</key>
+			<integer>2</integer>
+			<key>projectiles</key>
+			<array>
+				<dict>
+					<key>impact</key>
+					<dict>
+						<key>targetMask</key>
+						<integer>1</integer>
+						<key>appliesHit</key>
+						<false/>
+						<key>consumeOnImpact</key>
+						<true/>
+					</dict>
+				</dict>
+			</array>
 			<key>image</key>
 			<string>hero_plane</string>
 			<key>isDynamic</key>
@@ -64,6 +96,38 @@
 			</array>
 			<key>elementName</key>
 			<string>ship</string>
+			<key>rangedAttack</key>
+			<dict>
+				<key>targeting</key>
+				<string>radial</string>
+				<key>windup</key>
+				<real>0.3</real>
+				<key>recovery</key>
+				<real>0.2</real>
+				<key>cooldown</key>
+				<real>2.5</real>
+			</dict>
+			<key>targetDistances</key>
+			<dict>
+				<key>attack</key>
+				<string>{650,0}</string>
+			</dict>
+			<key>allowedTimesToHit</key>
+			<integer>5</integer>
+			<key>projectiles</key>
+			<array>
+				<dict>
+					<key>impact</key>
+					<dict>
+						<key>targetMask</key>
+						<integer>1</integer>
+						<key>appliesHit</key>
+						<false/>
+						<key>consumeOnImpact</key>
+						<true/>
+					</dict>
+				</dict>
+			</array>
 			<key>image</key>
 			<string>patrol_ship</string>
 			<key>isDynamic</key>

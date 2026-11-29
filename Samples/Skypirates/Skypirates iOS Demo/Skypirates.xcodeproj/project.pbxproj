@@ -25,7 +25,7 @@
 		000000000000000000000007 /* Skypirates.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Skypirates.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		00000000000000000000001C /* LevelArt.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = LevelArt.xcassets; sourceTree = "<group>"; };
 		C518A6BD30ABF6220085C1B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		C58437A130AA01210041DC30 /* Scroller2d.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Scroller2d.xcframework; path = "../../DesertRuins/Scroller2d Api/Scroller2d.xcframework"; sourceTree = "<group>"; };
+		C58437A130AA01210041DC30 /* Scroller2d.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Scroller2d.xcframework; path = "../Scroller2d.xcframework"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */

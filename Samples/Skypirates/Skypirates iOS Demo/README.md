@@ -9,13 +9,13 @@ three patrol boats, and replay the mission. The rounded artwork follows the incl
 
 ## Build and run
 
-1. Keep this folder beside `Skypirates Workspace`, inside `Samples/Skypirates`. The API is shared from `Samples/DesertRuins/Scroller2d Api`.
+1. Keep this folder beside `Scroller2d.xcframework` and `Skypirates Workspace`.
 2. Open `Skypirates.xcodeproj` using Xcode 27.2 or later.
 3. Select the **Skypirates** scheme and an iPhone or iPad simulator, then Run.
 4. For a physical device, choose your own signing team and bundle identifier.
 
 The deployment target is iOS 26.6. The framework is referenced relatively as
-`../../DesertRuins/Scroller2d Api/Scroller2d.xcframework`. No machine-specific framework path is needed.
+`../Scroller2d.xcframework`. No machine-specific framework path is needed.
 If replacing an older API, use **Product → Clean Build Folder** before rebuilding.
 
 ## Controls
@@ -52,16 +52,45 @@ plane can move away from screen center. `LevelData.worldBounds` defines the play
 | `CreateObstacleHelper` | Constructing islands, raiders, and boat nodes from resolved models |
 | `SKSpriteNode2dBase` | Player and configured world sprites |
 | `AppSharedSceneBase` and lifecycle delegates | Startup, updates, and camera updates after simulation |
-| Contact delegate | Routing real SpriteKit projectile and aircraft contacts into gameplay |
+| `RangedAttackController` | Radial target checks, windup, recovery, cooldown, and the enemy shot release callback |
+| Projectile impact helper | Target filtering, hit counting for raiders and boats, automatic bullet removal, and a post-physics event |
+| Contact delegate | Direct aircraft collisions |
 | `CameraFollowHelper` | Both-axis following, smoothing, look-ahead, and bounds |
 | `SKAction.manualAnimate` | Repeated propeller-frame playback |
 | `SKAction.blink` | Reusable player damage feedback |
 
-The demo supplies aircraft steering, enemy targeting, projectile creation, damage and
+The demo supplies aircraft steering, projectile creation, hull protection and
 score rules, cloud placement, controls, and result/replay UI. It does not use the
-horizontal-only `LevelAssemblyHelper.build` or `GroundConstructionHelper`; the camera
+terrain assembly in `LevelAssemblyHelper.build` or `CreateGroundHelper`. The camera
 helper works independently of those terrain assumptions. Aircraft AI uses flight
 steering rather than the platform-oriented enemy movement setup.
+
+## Configure enemy fire
+
+In Object Editor, open the raider or ship. **Target Distances → Attack** sets the
+range using the X field in scene points. Under **Ranged Attack**, set **Targeting**
+to `radial` to measure straight-line distance in any direction. Windup, recovery,
+and cooldown set the timing. The raider steers in Swift and the patrol boat stays
+in place. Both use the same Scroller2d controller to decide when to release a shot.
+
+## Configure projectile hits
+
+In Object Editor, open the pilot, raider, or ship and expand **Projectiles → Impact**.
+The pilot’s rounds target the enemy category and record hits against each enemy’s
+**Allowed Times To Hit**. Raider and ship rounds target the player category and
+leave **Applies Hit** off so the demo can enforce its brief hull protection period.
+All three definitions consume the projectile on impact.
+
+The demo keeps its twin-barrel and aimed firing patterns. After creating each bullet
+and its physics body, it calls the same helper for both teams:
+
+```swift
+registerProjectile(bullet, owner: node, impact: impact)
+```
+
+The scene receives `didResolveProjectileImpact(_:)` after physics. It uses
+`reachedHitLimit` to award points and trigger an explosion when an enemy goes down.
+The demo still controls hull damage, score, and feedback.
 
 ## Edit the level
 
