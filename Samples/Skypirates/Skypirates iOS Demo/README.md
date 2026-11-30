@@ -37,8 +37,8 @@ Destroy all targets to win, or restart after losing the aircraft.
 The ocean and islands have stable world coordinates. `CameraFollowHelper` follows
 both axes with smoothing and heading-relative look-ahead. Camera motion makes world
 objects move opposite to the plane's flight on screen, including diagonal flight.
-Clouds use a separate camera-relative offset controlled by the background model's
-`speed`, so the foreground moves at a different apparent rate. The camera stays
+Clouds use a separate camera-relative offset controlled by the cloud obstacle’s
+`parallaxSpeed`, so the foreground moves at a different apparent rate. The camera stays
 unrotated; the plane itself turns. Near the map boundary, the camera clamps and the
 plane can move away from screen center. `LevelData.worldBounds` defines the playable
 3,200 × 3,200 world; the scene's 960 × 540 design size defines the view and HUD.
@@ -47,9 +47,9 @@ plane can move away from screen center. `LevelData.worldBounds` defines the play
 
 | API | Used for |
 | --- | --- |
-| `Level`, `LevelSettings`, `ObstacleConfig`, `CharacterConfig`, `BackgroundImage`, and device properties | Editable placements, image names, sizes, layer speed, and the `both` scroll orientation |
+| `Level`, `LevelSettings`, `ObstacleConfig`, `CharacterConfig`, `BackgroundImage`, and device properties | Editable placements, image names, sizes, cloud speed, and the `both` scroll orientation |
 | `LevelAssemblyHelper.Resources` | Loading existing level and catalog formats and resolving catalog/placement overrides |
-| `CreateObstacleHelper` | Constructing islands, raiders, and boat nodes from resolved models |
+| `CreateObstacleHelper` | Constructing islands, raiders, boats, and clouds from resolved models |
 | `SKSpriteNode2dBase` | Player and configured world sprites |
 | `AppSharedSceneBase` and lifecycle delegates | Startup, updates, and camera updates after simulation |
 | `RangedAttackController` | Radial target checks, windup, recovery, cooldown, and the enemy shot release callback |
@@ -60,7 +60,7 @@ plane can move away from screen center. `LevelData.worldBounds` defines the play
 | `SKAction.blink` | Reusable player damage feedback |
 
 The demo supplies aircraft steering, projectile creation, hull protection and
-score rules, cloud placement, controls, and result/replay UI. It does not use the
+score rules, cloud parallax, controls, and result/replay UI. It does not use the
 terrain assembly in `LevelAssemblyHelper.build` or `CreateGroundHelper`. The camera
 helper works independently of those terrain assumptions. Aircraft AI uses flight
 steering rather than the platform-oriented enemy movement setup.
@@ -72,6 +72,11 @@ range using the X field in scene points. Under **Ranged Attack**, set **Targetin
 to `radial` to measure straight-line distance in any direction. Windup, recovery,
 and cooldown set the timing. The raider steers in Swift and the patrol boat stays
 in place. Both use the same Scroller2d controller to decide when to release a shot.
+
+To change just one boat, select its placement on the canvas. In the Primary
+inspector, open **Ranged Attack**, enable **Override base ranged attack**, and enter
+a **Cooldown (s)** value. Save the level and sync it into the demo. Other boats
+keep the catalog cooldown.
 
 ## Configure projectile hits
 
@@ -102,12 +107,12 @@ From this demo folder run:
 ./sync-level.sh "../Skypirates Workspace"
 ```
 
-The script copies the level and catalogs and updates four image sets in
+The script copies the level and catalogs and updates five image sets in
 `Skypirates/LevelArt.xcassets`. It requires Python 3. The hero and red-tinted enemy
 share the `hero_plane` image set; its canonical source is `Assets/Images/Characters`.
 The workspace also includes a matching copy under Obstacles for editor preview.
-The enemy tint and flight rules are game-specific. The fixed cloud distribution and
-map bounds are defined in Swift. The demo is silent; it includes no music or sounds.
+The enemy tint and flight rules are game-specific. Cloud placement and the ocean artwork
+come from the workspace. The playable map bounds are defined in Swift. The demo is silent; it includes no music or sounds.
 
 ## Verification
 

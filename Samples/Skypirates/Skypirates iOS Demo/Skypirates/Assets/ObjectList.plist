@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<array/>
+<array>
+	<dict>
+		<key>devices</key>
+		<array>
+			<dict>
+				<key>deviceName</key>
+				<string>defaultDevice</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{960,540}</string>
+			</dict>
+		</array>
+		<key>elementName</key>
+		<string>ocean</string>
+		<key>image</key>
+		<string>ocean</string>
+		<key>sceneObjectType</key>
+		<string>background</string>
+	</dict>
+</array>
 </plist>

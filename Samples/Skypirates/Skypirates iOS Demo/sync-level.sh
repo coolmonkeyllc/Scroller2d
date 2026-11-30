@@ -7,7 +7,7 @@ from pathlib import Path
 import sys,shutil,plistlib,json
 project=Path(sys.argv[1])/'Skypirates'; workspace=Path(sys.argv[2]).resolve()
 files=['Levels/Skypirates.plist','Assets/ObstacleList.plist','Assets/CharacterList.plist','Assets/ObjectList.plist']
-images={'hero_plane':'Characters','patrol_ship':'Obstacles','island':'Obstacles','cloud':'Backgrounds'}
+images={'hero_plane':'Characters','patrol_ship':'Obstacles','island':'Obstacles','cloud':'Obstacles','ocean':'Backgrounds'}
 # Validate everything before copying, so a missing input does not leave a partial sync.
 for file in files: plistlib.loads((workspace/file).read_bytes())
 for name,category in images.items():
@@ -17,5 +17,5 @@ for name,category in images.items():
     target=project/'LevelArt.xcassets'/f'{name}.imageset';target.mkdir(exist_ok=True)
     shutil.copy2(workspace/'Assets/Images'/category/f'{name}.png',target/f'{name}.png')
     (target/'Contents.json').write_text(json.dumps({'images':[{'filename':f'{name}.png','idiom':'universal'}],'info':{'author':'xcode','version':1}},indent=2)+'\n')
-print('Updated Skypirates level, catalogs, and four image sets. Build and run again.')
+print('Updated Skypirates level, catalogs, and five image sets. Build and run again.')
 PY

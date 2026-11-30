@@ -49,14 +49,14 @@ final class GameScene: AppSharedSceneBase {
     private var playerImpact = ProjectileImpactProperties()
     private var enemies: [Enemy] = []
     private var shots: [Shot] = []
-    private var clouds: [(SKSpriteNode, CGPoint)] = []
+    private var clouds: [(node: SKSpriteNode, origin: CGPoint, speed: CGFloat)] = []
     private var lastTime: TimeInterval?
     private var delta: TimeInterval = 0
     private var elapsed: TimeInterval = 0
     private var fireCooldown: TimeInterval = 0
     private var invulnerable: TimeInterval = 0
     private var health = 100, score = 0, kills = 0
-    private var totalTargets: Int { (data.resources.level.obstacles ?? []).filter { $0.isVisible != false && $0.elementName != "island" }.count }
+    private var totalTargets: Int { (data.resources.level.obstacles ?? []).filter { $0.isVisible != false && ["raider", "ship"].contains($0.elementName) }.count }
     private var ended = false
     private var heading = CGFloat.zero
     private var stick = CGPoint.zero
@@ -110,17 +110,13 @@ final class GameScene: AppSharedSceneBase {
         health = 100; score = 0; kills = 0; ended = false; heading = 0
         elapsed = 0; fireCooldown = 0; invulnerable = 0; lastTime = nil
         autoFire = true; shotsFired = 0; hits = 0; contacts = 0; hostileImpacts = 0; travelled = .zero; cameraTravelled = .zero; smokeReported = false
-        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 64, height: 64))
-        let ocean = renderer.image { context in
-            let colors = [UIColor(red: 0.01, green: 0.48, blue: 0.59, alpha: 1).cgColor,
-                          UIColor(red: 0.01, green: 0.68, blue: 0.73, alpha: 1).cgColor] as CFArray
-            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0,1]) {
-                context.cgContext.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 64, y: 64), options: [])
-            }
+        if let background = data.resources.level.background?.backgrounds?.first(where: { $0.isVisible != false }),
+           let image = background.image {
+            let water = SKSpriteNode(texture: try data.texture(image), size: data.worldBounds.size)
+            water.position = CGPoint(x: data.worldBounds.midX, y: data.worldBounds.midY)
+            water.zPosition = background.zPosition ?? -10
+            world.addChild(water)
         }
-        let water = SKSpriteNode(texture: SKTexture(image: ocean), size: data.worldBounds.size)
-        water.position = CGPoint(x: data.worldBounds.midX, y: data.worldBounds.midY)
-        water.zPosition = -10; world.addChild(water)
         // Deterministic ocean details make motion and direction readable.
         for row in -10...10 {
             for col in -10...10 {
@@ -133,7 +129,7 @@ final class GameScene: AppSharedSceneBase {
             }
         }
         // Use SDK catalog merging and object creation without horizontal-only assembly.
-        for (index, entry) in (data.resources.level.obstacles ?? []).enumerated() {
+        for entry in data.resources.level.obstacles ?? [] where entry.isVisible != false {
             let model = try data.resources.obstacle(for: entry)
             // The demo has its own HUD. Apply combat durability after building the sprite.
             var appearance = model
@@ -143,14 +139,19 @@ final class GameScene: AppSharedSceneBase {
             node.hitsRemaining = node.allowedTimesToHit
             node.isUserInteractionEnabled = false
             world.addChild(node)
-            if entry.elementName == "island" { continue }
+            if entry.elementName == "cloud" {
+                let setting = model.extraProperties?.first { $0.name == "parallaxSpeed" }
+                let speed = setting.flatMap { Double($0.value) }.map { CGFloat($0) } ?? 0.18
+                clouds.append((node, node.position, speed))
+                continue
+            }
+            guard ["raider", "ship"].contains(entry.elementName) else { continue }
             let ship = entry.elementName == "ship"
             if !ship {
                 node.color = UIColor(red: 0.85, green: 0.20, blue: 0.17, alpha: 1)
                 node.colorBlendFactor = 0.65
                 addPropeller(to: node)
             }
-            node.zRotation = CGFloat(index) * 1.7
             guard let impact = model.projectiles?.first?.impact else {
                 throw missingImpact(for: entry.elementName)
             }
@@ -179,13 +180,6 @@ final class GameScene: AppSharedSceneBase {
         player.isUserInteractionEnabled = false
         body(player, radius: 27, category: Mask.player, contacts: Mask.enemy)
         world.addChild(player); addPropeller(to: player)
-        let cloudTexture = try data.texture("cloud")
-        for i in 0..<18 {
-            let node = SKSpriteNode(texture: cloudTexture, size: CGSize(width: 280 + (i % 3)*50, height: 180))
-            let base = CGPoint(x: CGFloat((i * 677) % 3400) - 1700, y: CGFloat((i * 953) % 3400) - 1700)
-            node.position = base; node.alpha = 0.55; node.zPosition = 160
-            world.addChild(node); clouds.append((node, base))
-        }
         // Scroller2d API: both axes, smooth follow, dynamic heading-based look-ahead.
         follow = CameraFollowHelper(camera: lens, target: player, viewportSize: size, bounds: data.worldBounds)
         follow.followsHorizontal = true; follow.followsVertical = true; follow.smoothing = 7
@@ -297,9 +291,9 @@ final class GameScene: AppSharedSceneBase {
         follow.update(deltaTime: delta)
         cameraTravelled = cameraTravelled.union(CGRect(x: lens.position.x, y: lens.position.y, width: 1, height: 1))
         // Nearer cloud layer moves 18% faster across the view than the ocean below.
-        for (cloud, base) in clouds {
-            let speed = data.resources.level.background?.backgrounds?.first?.speed ?? 0.18
-            cloud.position = CGPoint(x: base.x-lens.position.x*speed, y: base.y-lens.position.y*speed)
+        for (cloud, origin, speed) in clouds {
+            cloud.position = CGPoint(x: origin.x - lens.position.x * speed,
+                                     y: origin.y - lens.position.y * speed)
         }
         minimapDot.position = CGPoint(x: player.position.x/data.worldBounds.width*90,
                                      y: player.position.y/data.worldBounds.height*90)

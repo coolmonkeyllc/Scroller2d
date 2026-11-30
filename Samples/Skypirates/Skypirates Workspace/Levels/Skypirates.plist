@@ -13,15 +13,17 @@
 						<key>id</key>
 						<string>88C83C12-8F4F-4DFE-BA04-E8DA1F5CCEF9</string>
 						<key>image</key>
-						<string>cloud</string>
+						<string>ocean</string>
 						<key>isVisible</key>
 						<true/>
+						<key>pinned</key>
+						<false/>
 						<key>scrollOrientation</key>
 						<string>both</string>
 						<key>speed</key>
-						<real>0.18</real>
+						<integer>0</integer>
 						<key>zPosition</key>
-						<integer>160</integer>
+						<integer>-10</integer>
 					</dict>
 				</array>
 			</dict>
@@ -38,6 +40,18 @@
 					<true/>
 					<key>name</key>
 					<string>Pilot</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{0,0}</string>
+							</dict>
+						</array>
+					</dict>
 					<key>zPosition</key>
 					<integer>100</integer>
 				</dict>
@@ -186,6 +200,11 @@
 								<string>{0,420}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>487.0141258611998</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>80</integer>
@@ -210,6 +229,11 @@
 								<string>{600,800}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>584.4169510334397</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>80</integer>
@@ -234,6 +258,11 @@
 								<string>{-550,750}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>681.8197762056797</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>80</integer>
@@ -258,6 +287,11 @@
 								<string>{950,-200}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>779.2226013779195</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>80</integer>
@@ -282,6 +316,11 @@
 								<string>{-850,-850}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>876.6254265501594</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>80</integer>
@@ -306,6 +345,11 @@
 								<string>{500,-1050}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>974.0282517223995</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>80</integer>
@@ -330,6 +374,11 @@
 								<string>{-430,50}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>1071.4310768946393</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>30</integer>
@@ -354,6 +403,11 @@
 								<string>{450,-500}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>1168.8339020668793</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>30</integer>
@@ -378,9 +432,482 @@
 								<string>{-500,1100}</string>
 							</dict>
 						</array>
+						<key>rotationProperties</key>
+						<dict>
+							<key>rotation</key>
+							<real>1266.2367272391193</real>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>30</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>26AFD051-5A74-52FC-8CB1-5C36094A25DC</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-0</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-1700,-1700}</string>
+								<key>size</key>
+								<string>{280,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>A312C438-90C3-550A-A0E7-EF3F73C5ACA0</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-1</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-1023,-747}</string>
+								<key>size</key>
+								<string>{330,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>D9DE7791-D853-52A4-B94B-5630E050F07C</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-2</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-346,206}</string>
+								<key>size</key>
+								<string>{380,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>A542DBE0-0438-53DD-A37E-CBB9029007EE</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-3</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{331,1159}</string>
+								<key>size</key>
+								<string>{280,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>9B2016D1-1582-5777-9B40-1DEA503F7AC6</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-4</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{1008,-1288}</string>
+								<key>size</key>
+								<string>{330,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>96ACE72C-22C5-554C-BE36-A1BA03F8A27F</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-5</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{1685,-335}</string>
+								<key>size</key>
+								<string>{380,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>5E24CAFF-FAF2-5379-8B71-2412513D6CD5</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-6</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-1038,618}</string>
+								<key>size</key>
+								<string>{280,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>033A1A1E-96BB-5809-89F8-934A331E3593</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-7</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-361,1571}</string>
+								<key>size</key>
+								<string>{330,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>5C0FB9FB-FA12-59AE-BC76-8CD238D97AA7</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-8</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{316,-876}</string>
+								<key>size</key>
+								<string>{380,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>7BDF3068-42D7-548B-8A86-74D25C486DF6</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-9</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{993,77}</string>
+								<key>size</key>
+								<string>{280,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>F033F969-CD95-5670-A38F-B247426CB2A6</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-10</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{1670,1030}</string>
+								<key>size</key>
+								<string>{330,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>8570326D-C8FC-529F-894A-C614C68FA184</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-11</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-1053,-1417}</string>
+								<key>size</key>
+								<string>{380,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>26A233C9-14D4-5ADF-AB55-5F6C33EC7FA2</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-12</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-376,-464}</string>
+								<key>size</key>
+								<string>{280,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>1A46FB10-77E5-5B30-9B8A-020C3F07DFC9</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-13</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{301,489}</string>
+								<key>size</key>
+								<string>{330,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>B9F00766-0E93-56D3-85AC-8291A13DEDB9</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-14</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{978,1442}</string>
+								<key>size</key>
+								<string>{380,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>E2DCBEC0-B36B-5792-A964-266A37A7E7B2</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-15</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{1655,-1005}</string>
+								<key>size</key>
+								<string>{280,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>9CAEA42D-1207-58D5-A97C-E6329982C1E5</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-16</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-1068,-52}</string>
+								<key>size</key>
+								<string>{330,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
+				</dict>
+				<dict>
+					<key>elementName</key>
+					<string>cloud</string>
+					<key>id</key>
+					<string>189CAEA1-0042-5052-B5F4-DD111020D874</string>
+					<key>isVisible</key>
+					<true/>
+					<key>name</key>
+					<string>cloud-17</string>
+					<key>properties</key>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-391,901}</string>
+								<key>size</key>
+								<string>{380,180}</string>
+							</dict>
+						</array>
+					</dict>
+					<key>zPosition</key>
+					<integer>-2</integer>
 				</dict>
 			</array>
 			<key>settings</key>
@@ -403,9 +930,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.00.00</string>
+		<string>1.40.00</string>
 		<key>schemaVersion</key>
-		<string>1.00.00</string>
+		<string>1.40.00</string>
 	</dict>
 </dict>
 </plist>

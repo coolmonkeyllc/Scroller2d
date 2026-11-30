@@ -20,20 +20,26 @@
 			<string>pilot</string>
 			<key>image</key>
 			<string>hero_plane</string>
+			<key>isDynamic</key>
+			<false/>
 			<key>projectiles</key>
 			<array>
 				<dict>
 					<key>impact</key>
 					<dict>
-						<key>targetMask</key>
-						<integer>2</integer>
 						<key>appliesHit</key>
 						<true/>
 						<key>consumeOnImpact</key>
 						<true/>
+						<key>targetMask</key>
+						<integer>2</integer>
 					</dict>
 				</dict>
 			</array>
+			<key>sceneObjectType</key>
+			<string>character</string>
+			<key>useGravity</key>
+			<false/>
 		</dict>
 	</array>
 </dict>

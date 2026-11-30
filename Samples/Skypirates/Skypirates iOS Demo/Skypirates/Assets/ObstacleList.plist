@@ -22,12 +22,16 @@
 			<string>island</string>
 			<key>isDynamic</key>
 			<false/>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
 			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
 			<false/>
 		</dict>
 		<dict>
+			<key>allowedTimesToHit</key>
+			<integer>2</integer>
 			<key>devices</key>
 			<array>
 				<dict>
@@ -41,48 +45,50 @@
 			</array>
 			<key>elementName</key>
 			<string>raider</string>
-			<key>rangedAttack</key>
-			<dict>
-				<key>targeting</key>
-				<string>radial</string>
-				<key>windup</key>
-				<real>0.3</real>
-				<key>recovery</key>
-				<real>0.2</real>
-				<key>cooldown</key>
-				<real>1.8</real>
-			</dict>
-			<key>targetDistances</key>
-			<dict>
-				<key>attack</key>
-				<string>{650,0}</string>
-			</dict>
-			<key>allowedTimesToHit</key>
-			<integer>2</integer>
+			<key>image</key>
+			<string>hero_plane</string>
+			<key>isDynamic</key>
+			<false/>
 			<key>projectiles</key>
 			<array>
 				<dict>
 					<key>impact</key>
 					<dict>
-						<key>targetMask</key>
-						<integer>1</integer>
 						<key>appliesHit</key>
 						<false/>
 						<key>consumeOnImpact</key>
 						<true/>
+						<key>targetMask</key>
+						<integer>1</integer>
 					</dict>
 				</dict>
 			</array>
-			<key>image</key>
-			<string>hero_plane</string>
-			<key>isDynamic</key>
-			<false/>
+			<key>rangedAttack</key>
+			<dict>
+				<key>cooldown</key>
+				<real>1.8</real>
+				<key>recovery</key>
+				<real>0.2</real>
+				<key>targeting</key>
+				<string>radial</string>
+				<key>windup</key>
+				<real>0.3</real>
+			</dict>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
+			<key>targetDistances</key>
+			<dict>
+				<key>attack</key>
+				<string>{650,0}</string>
+			</dict>
 			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
 			<false/>
 		</dict>
 		<dict>
+			<key>allowedTimesToHit</key>
+			<integer>5</integer>
 			<key>devices</key>
 			<array>
 				<dict>
@@ -96,42 +102,76 @@
 			</array>
 			<key>elementName</key>
 			<string>ship</string>
-			<key>rangedAttack</key>
-			<dict>
-				<key>targeting</key>
-				<string>radial</string>
-				<key>windup</key>
-				<real>0.3</real>
-				<key>recovery</key>
-				<real>0.2</real>
-				<key>cooldown</key>
-				<real>2.5</real>
-			</dict>
-			<key>targetDistances</key>
-			<dict>
-				<key>attack</key>
-				<string>{650,0}</string>
-			</dict>
-			<key>allowedTimesToHit</key>
-			<integer>5</integer>
+			<key>image</key>
+			<string>patrol_ship</string>
+			<key>isDynamic</key>
+			<false/>
 			<key>projectiles</key>
 			<array>
 				<dict>
 					<key>impact</key>
 					<dict>
-						<key>targetMask</key>
-						<integer>1</integer>
 						<key>appliesHit</key>
 						<false/>
 						<key>consumeOnImpact</key>
 						<true/>
+						<key>targetMask</key>
+						<integer>1</integer>
 					</dict>
 				</dict>
 			</array>
+			<key>rangedAttack</key>
+			<dict>
+				<key>cooldown</key>
+				<real>2.5</real>
+				<key>recovery</key>
+				<real>0.2</real>
+				<key>targeting</key>
+				<string>radial</string>
+				<key>windup</key>
+				<real>0.3</real>
+			</dict>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
+			<key>targetDistances</key>
+			<dict>
+				<key>attack</key>
+				<string>{650,0}</string>
+			</dict>
+			<key>useGravity</key>
+			<false/>
+			<key>usePhysics</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>alpha</key>
+			<real>0.55</real>
+			<key>devices</key>
+			<array>
+				<dict>
+					<key>deviceName</key>
+					<string>defaultDevice</string>
+					<key>size</key>
+					<string>{280,180}</string>
+				</dict>
+			</array>
+			<key>elementName</key>
+			<string>cloud</string>
+			<key>extraProperties</key>
+			<array>
+				<dict>
+					<key>name</key>
+					<string>parallaxSpeed</string>
+					<key>value</key>
+					<string>0.18</string>
+				</dict>
+			</array>
 			<key>image</key>
-			<string>patrol_ship</string>
+			<string>cloud</string>
 			<key>isDynamic</key>
 			<false/>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
 			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
