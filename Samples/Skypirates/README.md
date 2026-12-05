@@ -17,6 +17,8 @@ Keep it beside the demo and workspace folders when cloning or downloading the re
 
 ## Explore
 
+- [Watch the firing cooldown edit and follow along](https://www.scroller2d.com/Articles/spritekit-ranged-enemies-projectiles#firing-cooldown-demo)
+
 - [Full setup, controls, API integration, and verification](Skypirates%20iOS%20Demo/README.md)
 - [Editable LevelEditor workspace](Skypirates%20Workspace/README.md)
 - [Artwork provenance and prompts](Skypirates%20iOS%20Demo/ARTWORK.md)
