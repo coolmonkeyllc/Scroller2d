@@ -5,6 +5,11 @@
 	<key>levels</key>
 	<array>
 		<dict>
+			<key>artifacts</key>
+			<dict>
+				<key>artifacts</key>
+				<array/>
+			</dict>
 			<key>background</key>
 			<dict>
 				<key>backgrounds</key>
@@ -21,9 +26,9 @@
 						<key>scrollOrientation</key>
 						<string>both</string>
 						<key>speed</key>
-						<integer>0</integer>
+						<real>0</real>
 						<key>zPosition</key>
-						<integer>-10</integer>
+						<real>-10</real>
 					</dict>
 				</array>
 			</dict>
@@ -34,10 +39,8 @@
 					<string>friendly</string>
 					<key>elementName</key>
 					<string>pilot</string>
-					<key>id</key>
-					<string>203877E8-8B2E-4673-8C51-EA518B0FFC20</string>
-					<key>isVisible</key>
-					<true/>
+					<key>hidesBehindObject</key>
+					<string></string>
 					<key>name</key>
 					<string>Pilot</string>
 					<key>properties</key>
@@ -51,13 +54,31 @@
 								<string>{0,0}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>03711637-EFA0-4BC6-94F1-B485350C5CA8</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>100</integer>
+					<real>100</real>
 				</dict>
 			</array>
+			<key>checkpoints</key>
+			<dict>
+				<key>image</key>
+				<string></string>
+				<key>locations</key>
+				<array/>
+			</dict>
+			<key>coins</key>
+			<dict>
+				<key>coins</key>
+				<array/>
+			</dict>
+			<key>ground</key>
+			<array/>
 			<key>id</key>
-			<string>EE53EF7C-F3A8-4E86-A24B-2171E64B6433</string>
+			<string>8F50CC14-97B4-4925-8121-D2A5452DEB7D</string>
 			<key>obstacles</key>
 			<array>
 				<dict>
@@ -65,8 +86,6 @@
 					<string>island</string>
 					<key>id</key>
 					<string>E25A0329-C362-4008-A5B2-DEB6C217257F</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>island-0</string>
 					<key>properties</key>
@@ -80,17 +99,19 @@
 								<string>{-550,450}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>95570EDE-93CA-4095-BF2F-336EE32ED1A0</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>5</integer>
+					<real>5</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>island</string>
 					<key>id</key>
 					<string>77F262E9-6019-474B-9303-36040D5FB9E1</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>island-1</string>
 					<key>properties</key>
@@ -104,17 +125,19 @@
 								<string>{720,650}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>6A89E4EE-8464-4EC2-9E2A-33D96637578D</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>5</integer>
+					<real>5</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>island</string>
 					<key>id</key>
 					<string>E3987A51-D2C0-4195-AE51-54E52879D5CB</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>island-2</string>
 					<key>properties</key>
@@ -128,17 +151,19 @@
 								<string>{-900,-550}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>256E7983-21FC-4E0B-A9F2-544326A739E7</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>5</integer>
+					<real>5</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>island</string>
 					<key>id</key>
 					<string>3D0CDE8E-C58E-4BDE-B640-3D1C58F3B8AB</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>island-3</string>
 					<key>properties</key>
@@ -152,17 +177,19 @@
 								<string>{800,-700}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>53838E6C-B222-4B49-9251-2C0900677C29</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>5</integer>
+					<real>5</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>island</string>
 					<key>id</key>
 					<string>86439992-4EAA-40F0-980A-E7F7A455384B</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>island-4</string>
 					<key>properties</key>
@@ -176,17 +203,19 @@
 								<string>{0,1150}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>B36DED49-745E-40B8-9C7F-19102A412524</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>5</integer>
+					<real>5</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>raider</string>
 					<key>id</key>
 					<string>BA4FC39B-CABC-4234-AF20-589276DEC817</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>raider-0</string>
 					<key>properties</key>
@@ -200,22 +229,24 @@
 								<string>{0,420}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>22AF61CD-1350-4C30-99EF-41C3B1BBCD3A</string>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>487.0141258611998</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>80</integer>
+					<real>80</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>raider</string>
 					<key>id</key>
 					<string>5884740C-A371-463A-9DD1-A3B735DF3EA8</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>raider-1</string>
 					<key>properties</key>
@@ -229,22 +260,24 @@
 								<string>{600,800}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>8676B036-6B80-4D1A-9F7A-E03A9E4B7C8B</string>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>584.4169510334397</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>80</integer>
+					<real>80</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>raider</string>
 					<key>id</key>
 					<string>E85D444B-12E7-4DDB-925F-294ADEC6B368</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>raider-2</string>
 					<key>properties</key>
@@ -258,22 +291,24 @@
 								<string>{-550,750}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>5D0F3998-37E4-4EC9-A795-77CE760F803D</string>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>681.8197762056797</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>80</integer>
+					<real>80</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>raider</string>
 					<key>id</key>
 					<string>FA36C006-162D-4E33-A139-16B6F9D7AD18</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>raider-3</string>
 					<key>properties</key>
@@ -287,22 +322,24 @@
 								<string>{950,-200}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>484002DF-77A2-4F70-93CC-5EB9A8599587</string>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>779.2226013779195</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>80</integer>
+					<real>80</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>raider</string>
 					<key>id</key>
 					<string>AD527D45-1C2A-4B7A-855D-9A6E8FD12DEB</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>raider-4</string>
 					<key>properties</key>
@@ -316,22 +353,24 @@
 								<string>{-850,-850}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>DFB0B819-26C6-480B-9657-4D57FFF30AD8</string>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>876.6254265501594</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>80</integer>
+					<real>80</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>raider</string>
 					<key>id</key>
 					<string>AC28D35F-9EFA-47B7-8572-DFACF347F3F2</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>raider-5</string>
 					<key>properties</key>
@@ -345,22 +384,24 @@
 								<string>{500,-1050}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>E02F9CD1-9A32-496B-8C08-63E57739FFD3</string>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>974.0282517223995</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>80</integer>
+					<real>80</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>ship</string>
 					<key>id</key>
 					<string>849BE3A8-E03A-4B4A-B28A-30732A7C94E1</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>ship-0</string>
 					<key>properties</key>
@@ -371,25 +412,41 @@
 								<key>deviceName</key>
 								<string>defaultDevice</string>
 								<key>position</key>
-								<string>{-430,50}</string>
+								<string>{-150,470}</string>
 							</dict>
 						</array>
+						<key>extraProperties</key>
+						<array>
+							<dict>
+								<key>name</key>
+								<string>walkthroughkey</string>
+								<key>value</key>
+								<string>sky-pirates.patrol-boat</string>
+							</dict>
+						</array>
+						<key>id</key>
+						<string>DCEE6568-FB39-4089-B5C8-0CBBBC014920</string>
+						<key>rangedAttack</key>
+						<dict>
+							<key>cooldown</key>
+							<real>2.5</real>
+						</dict>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>1071.4310768946393</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>30</integer>
+					<real>30</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>ship</string>
 					<key>id</key>
 					<string>6E4CE461-593E-4F45-A803-D20A5264BBE8</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>ship-1</string>
 					<key>properties</key>
@@ -403,22 +460,24 @@
 								<string>{450,-500}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>5BE60C91-5D02-4EE0-994A-EDC5AD56429D</string>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>1168.8339020668793</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>30</integer>
+					<real>30</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>ship</string>
 					<key>id</key>
 					<string>0416F30E-91EA-4D2F-9341-C433747B2DCD</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>ship-2</string>
 					<key>properties</key>
@@ -432,22 +491,24 @@
 								<string>{-500,1100}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>5B2EB91C-7109-4F7D-A3AF-976B9536FA0C</string>
 						<key>rotationProperties</key>
 						<dict>
 							<key>rotation</key>
 							<real>1266.2367272391193</real>
 						</dict>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>30</integer>
+					<real>30</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>26AFD051-5A74-52FC-8CB1-5C36094A25DC</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-0</string>
 					<key>properties</key>
@@ -463,17 +524,19 @@
 								<string>{280,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>A62ECAF7-96D0-4B25-8F98-D5D01EA50F10</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>A312C438-90C3-550A-A0E7-EF3F73C5ACA0</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-1</string>
 					<key>properties</key>
@@ -489,17 +552,19 @@
 								<string>{330,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>19CBBD92-6B2B-4CC6-9083-5223811ECA0F</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>D9DE7791-D853-52A4-B94B-5630E050F07C</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-2</string>
 					<key>properties</key>
@@ -515,17 +580,19 @@
 								<string>{380,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>A37D82F5-EB50-4641-B47F-0401B40F423C</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>A542DBE0-0438-53DD-A37E-CBB9029007EE</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-3</string>
 					<key>properties</key>
@@ -541,17 +608,19 @@
 								<string>{280,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>B11FE50D-69D7-4270-B8D4-366618F56600</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>9B2016D1-1582-5777-9B40-1DEA503F7AC6</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-4</string>
 					<key>properties</key>
@@ -567,17 +636,19 @@
 								<string>{330,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>3DBD4ECE-2E7D-4904-BC12-EC35FE4ACD8C</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>96ACE72C-22C5-554C-BE36-A1BA03F8A27F</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-5</string>
 					<key>properties</key>
@@ -593,17 +664,19 @@
 								<string>{380,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>DFEA8A92-48C0-48EE-A242-BE4ED528EE23</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>5E24CAFF-FAF2-5379-8B71-2412513D6CD5</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-6</string>
 					<key>properties</key>
@@ -619,17 +692,19 @@
 								<string>{280,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>7EEC5417-3B5D-41D2-9A06-E98CDA6E44CD</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>033A1A1E-96BB-5809-89F8-934A331E3593</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-7</string>
 					<key>properties</key>
@@ -645,17 +720,19 @@
 								<string>{330,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>DB26EF28-1450-46BF-8EDC-236DADA23C05</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>5C0FB9FB-FA12-59AE-BC76-8CD238D97AA7</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-8</string>
 					<key>properties</key>
@@ -671,17 +748,19 @@
 								<string>{380,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>CF81E5E3-B914-466D-9884-CDA9E3B21CAE</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>7BDF3068-42D7-548B-8A86-74D25C486DF6</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-9</string>
 					<key>properties</key>
@@ -697,17 +776,19 @@
 								<string>{280,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>7F103981-9478-4C74-8D95-890B54065FE8</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>F033F969-CD95-5670-A38F-B247426CB2A6</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-10</string>
 					<key>properties</key>
@@ -723,17 +804,19 @@
 								<string>{330,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>B1F05A1E-334D-464D-B564-44C410CCE859</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>8570326D-C8FC-529F-894A-C614C68FA184</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-11</string>
 					<key>properties</key>
@@ -749,17 +832,19 @@
 								<string>{380,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>1B423B5E-DA7F-4481-9D91-5361DB489593</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>26A233C9-14D4-5ADF-AB55-5F6C33EC7FA2</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-12</string>
 					<key>properties</key>
@@ -775,17 +860,19 @@
 								<string>{280,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>B49EFA19-D1C6-4D67-9EC7-940B03D721FF</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>1A46FB10-77E5-5B30-9B8A-020C3F07DFC9</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-13</string>
 					<key>properties</key>
@@ -801,17 +888,19 @@
 								<string>{330,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>A5BFE1E1-346B-4C8F-A667-681CC3C17893</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>B9F00766-0E93-56D3-85AC-8291A13DEDB9</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-14</string>
 					<key>properties</key>
@@ -827,17 +916,19 @@
 								<string>{380,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>962D206F-BB48-4CB6-9FF7-F8F17D999D1C</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>E2DCBEC0-B36B-5792-A964-266A37A7E7B2</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-15</string>
 					<key>properties</key>
@@ -853,17 +944,19 @@
 								<string>{280,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>13948AEC-E404-4FB8-87F6-1AEFB6DDA3DE</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>9CAEA42D-1207-58D5-A97C-E6329982C1E5</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-16</string>
 					<key>properties</key>
@@ -879,17 +972,19 @@
 								<string>{330,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>1F021AA7-B566-4467-AA6F-645FB8EADD8A</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
 					<string>cloud</string>
 					<key>id</key>
 					<string>189CAEA1-0042-5052-B5F4-DD111020D874</string>
-					<key>isVisible</key>
-					<true/>
 					<key>name</key>
 					<string>cloud-17</string>
 					<key>properties</key>
@@ -905,9 +1000,13 @@
 								<string>{380,180}</string>
 							</dict>
 						</array>
+						<key>id</key>
+						<string>8CEEEA3E-BA2C-4C5D-984F-60A662B22F72</string>
+						<key>soundEffects</key>
+						<array/>
 					</dict>
 					<key>zPosition</key>
-					<integer>-2</integer>
+					<real>-2</real>
 				</dict>
 			</array>
 			<key>settings</key>
@@ -915,7 +1014,7 @@
 				<key>anchorPoint</key>
 				<string>{0.5,0.5}</string>
 				<key>id</key>
-				<string>E93492B6-2AC8-4DA6-A5DE-1D9C8CFBBCCC</string>
+				<string>94E20A68-A10F-4A7C-A52F-231FD76B7710</string>
 				<key>scaleMode</key>
 				<string>aspectFit</string>
 				<key>sceneOrientation</key>
@@ -923,16 +1022,21 @@
 				<key>scrollOrientation</key>
 				<string>both</string>
 				<key>size</key>
-				<string>{960,540}</string>
+				<string>{960.0,540.0}</string>
+			</dict>
+			<key>shields</key>
+			<dict>
+				<key>shields</key>
+				<array/>
 			</dict>
 		</dict>
 	</array>
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.40.00</string>
+		<string>1.42.00</string>
 		<key>schemaVersion</key>
-		<string>1.40.00</string>
+		<string>1.42.00</string>
 	</dict>
 </dict>
 </plist>

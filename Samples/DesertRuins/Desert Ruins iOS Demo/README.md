@@ -10,6 +10,18 @@ Run the Scroller2D LevelEditor sample as a landscape SpriteKit game on iPhone or
 
 The ZIP contains the demo source, assets, editable workspace, and a matching Scroller2d XCFramework. This sample uses the SDK’s data models, scene class, and node helpers.
 
+## Preview a synced level in Xcode
+
+Select the **DesertRuins** scheme and an iOS simulator destination. Open
+`DesertRuinsApp.swift`, show **Editor → Canvas**, and resume **Synced Desert
+Ruins Level**. The preview uses the game’s SpriteKit scene and mutes audio.
+
+Open the Desert Ruins workspace in LevelEditor and link it to this Xcode target.
+Move or add a coin near the start, save the level, then choose **Sync Level to
+Xcode…** and confirm. The running preview checks the Xcode project’s level plist
+and object lists about once per second and rebuilds the scene after a change.
+Resume the canvas first if Xcode has paused it.
+
 ## Play
 
 | Action | Touch | Hardware keyboard or Simulator |
@@ -42,7 +54,9 @@ Relic. **Play Again** or **R** restores coins, the beacon, and enemies.
 - `CreateObstacleHelper` builds the straight pendulum and the segmented rope from their entries in `ObstacleList.plist` and their placements in the level. `ClimbableAttachmentController` handles grabbing, moving the hero along the span, and returning the rope’s momentum on release. The scene delegate’s `didEvaluateSceneActions()` hook supplies climb input and a jump boost after the pendulum advances. The controller’s grab, release, and detach events drive the touch controls and switch movement modes. The demo preserves the launch velocity in the air and resets the controller on respawn.
 - The walkable bridge is assembled from six child planks with a second anchor at the final joint. Its collision masks match the sample’s solid terrain and hero. The demo samples `bridgeSurfaceY(at:near:tolerance:)` across the hero’s feet so the ordinary jump logic also works on the moving deck.
 - `CameraFollowHelper` follows the player after physics with a 90-point look-ahead and level limits. Zero smoothing preserves the original camera response; the API also supports smoothing and vertical following. Refresh the visible world viewport size after resizing or camera zoom.
-- The demo supplies input, the controllable player, pickups, parallax wrapping, combat rules, checkpoint state, and the Level End UI. The API supplies assembly, catalog merging, ground construction, and camera-follow behavior.
+- `ParallaxLayer` shifts three camera-attached tiles at the exported speed and wraps the shift at one tile width.
+- `GameInputState` tracks keyboard and touch bindings independently, combines held walking and climbing actions, and clears them when the game loses focus.
+- The demo supplies the controls, the controllable player, pickups, combat rules, checkpoint state, and the Level End UI. The API supplies assembly, catalog merging, ground construction, and camera-follow behavior.
 
 ## Level End
 

@@ -1268,6 +1268,15 @@
 					<dict>
 						<key>id</key>
 						<string>F02C11E1-B708-41DE-A5EB-D622C11726D5</string>
+						<key>extraProperties</key>
+						<array>
+							<dict>
+								<key>name</key>
+								<string>walkthroughkey</string>
+								<key>value</key>
+								<string>desert-ruins.first-coin</string>
+							</dict>
+						</array>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>image</key>

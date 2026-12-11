@@ -44,11 +44,6 @@ final class GameScene: AppSharedSceneBase {
 
     private enum Control { case left, right, up, down, jump, slash, restart, sound }
     private enum Pose: String { case idle, run, jump, slash }
-    private struct BackgroundLayer {
-        let tiles: [SKSpriteNode]
-        let speed: CGFloat
-    }
-
     private let data: LevelData
     private var world = SKNode()
     private var cameraFollow: CameraFollowHelper?
@@ -62,9 +57,12 @@ final class GameScene: AppSharedSceneBase {
     private let status = SKLabelNode(fontNamed: "Menlo-Bold")
     private let counter = SKLabelNode(fontNamed: "Menlo-Bold")
     private var buttons: [Control: SKShapeNode] = [:]
-    private var keys: Set<UIKeyboardHIDUsage> = []
-    private var held: [ObjectIdentifier: Control] = [:]
-    private var backdrop: [BackgroundLayer] = []
+    private enum InputSource: Hashable {
+        case key(UIKeyboardHIDUsage)
+        case touch(ObjectIdentifier)
+    }
+    private var inputState = GameInputState<Control, InputSource>()
+    private var backdrop: [ParallaxLayer] = []
     private var surfaces: [CGRect] = []
     private var solidObstacleSurfaces: [CGRect] = []
     private var endX: CGFloat = 0
@@ -150,12 +148,11 @@ final class GameScene: AppSharedSceneBase {
         replayButton = nil
         runStarted = nil
         relics = 0
-        for layer in backdrop { layer.tiles.forEach { $0.removeFromParent() } }
+        for layer in backdrop { layer.nodes.forEach { $0.removeFromParent() } }
         backdrop.removeAll()
         surfaces.removeAll()
         solidObstacleSurfaces.removeAll()
-        held.removeAll()
-        keys.removeAll()
+        inputState.reset()
         pose = nil
         coins = 0
         coinTotal = 0
@@ -167,11 +164,14 @@ final class GameScene: AppSharedSceneBase {
         beacon = nil
         for layer in data.level.background?.backgrounds ?? [] where layer.isVisible != false {
             guard let image = layer.image else { continue }
-            let tiles = try (0..<3).map { _ in
-                try data.sprite(image, in: "Backgrounds", size: size, at: .zero, z: layer.zPosition ?? 1)
+            let tiles = try (-1...1).map { index in
+                try data.sprite(image, in: "Backgrounds", size: size,
+                                at: CGPoint(x: CGFloat(index) * size.width, y: 0),
+                                z: layer.zPosition ?? 1)
             }
             tiles.forEach { lens.addChild($0) }
-            backdrop.append(BackgroundLayer(tiles: tiles, speed: layer.speed ?? 0))
+            backdrop.append(ParallaxLayer(nodes: tiles, factor: CGVector(dx: layer.speed ?? 0, dy: 0),
+                                          wrapPeriod: CGSize(width: size.width, height: 0)))
         }
 
         try buildPlayer()
@@ -466,8 +466,8 @@ final class GameScene: AppSharedSceneBase {
             placePlayer(at: respawn)
             show(checkpointReached ? "RESPAWNED AT THE BEACON" : "TRY AGAIN")
         }
-        let right = held.values.contains(.right) || keys.contains(.keyboardRightArrow) || keys.contains(.keyboardD)
-        let left = held.values.contains(.left) || keys.contains(.keyboardLeftArrow) || keys.contains(.keyboardA)
+        let right = inputState.isHeld(.right)
+        let left = inputState.isHeld(.left)
         var direction: CGFloat = (right ? 1 : 0) - (left ? 1 : 0)
         #if DEBUG
         if smokeTest { direction = testDirection }
@@ -520,8 +520,8 @@ final class GameScene: AppSharedSceneBase {
         }
 
         if climber.isAttached {
-            let up = held.values.contains(.up) || keys.contains(.keyboardUpArrow) || keys.contains(.keyboardW)
-            let down = held.values.contains(.down) || keys.contains(.keyboardDownArrow) || keys.contains(.keyboardS)
+            let up = inputState.isHeld(.up)
+            let down = inputState.isHeld(.down)
             var axis: CGFloat = (down ? 1 : 0) - (up ? 1 : 0)
             #if DEBUG
             if smokeTest { axis = testClimb }
@@ -563,7 +563,10 @@ final class GameScene: AppSharedSceneBase {
         buttons[.up]?.isHidden = !attached
         buttons[.down]?.isHidden = !attached
         if !attached {
-            held = held.filter { $0.value != .up && $0.value != .down }
+            inputState.clearActions { source, action in
+                if case .touch = source { return action == .up || action == .down }
+                return false
+            }
         }
     }
 
@@ -580,12 +583,7 @@ final class GameScene: AppSharedSceneBase {
         // Scroller2d API: follow and constrain the camera after physics.
         cameraFollow?.viewportSize = size
         cameraFollow?.update(deltaTime: frameDelta)
-        for layer in backdrop {
-            let shift = (lens.position.x*layer.speed).truncatingRemainder(dividingBy: size.width)
-            for (index, tile) in layer.tiles.enumerated() {
-                tile.position.x = CGFloat(index-1)*size.width - shift
-            }
-        }
+        backdrop.forEach { $0.update(cameraDisplacement: lens.position) }
     }
 
     /// Moves the player to a spawn point and clears transient movement and attack state.
@@ -827,7 +825,7 @@ final class GameScene: AppSharedSceneBase {
         for touch in touches {
             guard let input = control(for: touch) else { continue }
             switch input {
-            case .left, .right, .up, .down: held[ObjectIdentifier(touch)] = input
+            case .left, .right, .up, .down: inputState.setAction(input, for: .touch(ObjectIdentifier(touch)))
             case .jump: jump()
             case .slash: slash()
             case .restart: reset()
@@ -841,16 +839,16 @@ final class GameScene: AppSharedSceneBase {
         for touch in touches {
             let id = ObjectIdentifier(touch)
             if let next = control(for: touch), [.left, .right, .up, .down].contains(next) {
-                held[id] = next
+                inputState.setAction(next, for: .touch(id))
             } else {
-                held.removeValue(forKey: id)
+                inputState.setAction(nil, for: .touch(id))
             }
         }
     }
 
     /// Releases directional controls associated with ended touches.
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        touches.forEach { held.removeValue(forKey: ObjectIdentifier($0)) }
+        touches.forEach { inputState.setAction(nil, for: .touch(ObjectIdentifier($0))) }
     }
 
     /// Releases cancelled touches through the normal ending path.
@@ -871,25 +869,26 @@ final class GameScene: AppSharedSceneBase {
 
     /// Maps supported hardware keys to controls and reports whether each was consumed.
     func key(_ usage: UIKeyboardHIDUsage, pressed: Bool) -> Bool {
+        let action: Control
         switch usage {
-        case .keyboardLeftArrow, .keyboardRightArrow, .keyboardA, .keyboardD,
-             .keyboardUpArrow, .keyboardDownArrow, .keyboardW, .keyboardS,
-             .keyboardSpacebar, .keyboardJ, .keyboardR, .keyboardM:
-            if pressed {
-                guard keys.insert(usage).inserted else { return true }
-                switch usage {
-                case .keyboardSpacebar: jump()
-                case .keyboardJ: slash()
-                case .keyboardR: reset()
-                case .keyboardM: toggleSound()
-                default: break
-                }
-            } else {
-                keys.remove(usage)
-            }
-            return true
+        case .keyboardLeftArrow, .keyboardA: action = .left
+        case .keyboardRightArrow, .keyboardD: action = .right
+        case .keyboardUpArrow, .keyboardW: action = .up
+        case .keyboardDownArrow, .keyboardS: action = .down
+        case .keyboardSpacebar: action = .jump
+        case .keyboardJ: action = .slash
+        case .keyboardR: action = .restart
+        case .keyboardM: action = .sound
         default: return false
         }
+        switch inputState.setAction(pressed ? action : nil, for: .key(usage)).pressed {
+        case .jump: jump()
+        case .slash: slash()
+        case .restart: reset()
+        case .sound: toggleSound()
+        default: break
+        }
+        return true
     }
 
     /// Stops frame updates, input, actions, and audio when the simulator scene disconnects.
@@ -903,8 +902,7 @@ final class GameScene: AppSharedSceneBase {
 
     /// Clears held touch and keyboard movement when input focus is lost.
     func releaseControls() {
-        keys.removeAll()
-        held.removeAll()
+        inputState.reset()
     }
 
     #if DEBUG

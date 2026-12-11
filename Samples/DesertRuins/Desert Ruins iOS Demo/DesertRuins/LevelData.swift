@@ -30,6 +30,7 @@ final class LevelData {
     let sceneSize: CGSize
     private let assets: URL
     private let audio = GameAudio()
+    private let audioEnabled: Bool
     var muted = false {
         didSet {
             let muted = muted
@@ -38,8 +39,9 @@ final class LevelData {
     }
 
     /// Loads the level and catalogs, using Scroller2d's config loader for its native data formats.
-    init() throws {
-        guard let root = Bundle.main.resourceURL else { throw LevelError.missing("App resources") }
+    init(resourceRoot: URL? = Bundle.main.resourceURL, audioEnabled: Bool = true) throws {
+        self.audioEnabled = audioEnabled
+        guard let root = resourceRoot else { throw LevelError.missing("App resources") }
         assets = root.appendingPathComponent("Assets", isDirectory: true)
         let levelURL = root.appendingPathComponent("Levels/DesertRuins.plist")
         // Scroller2d API: load the level and its catalogs through one throwing API.
@@ -99,7 +101,7 @@ final class LevelData {
 
     /// Resolves a Scroller2d `GameSound` model to its bundled audio file and starts playback.
     func play(_ sound: GameSound?, looping: Bool = false) {
-        guard let sound else { return }
+        guard audioEnabled, let sound else { return }
         let file = assets.appendingPathComponent("Sounds/\(sound.filename)")
             .appendingPathExtension(sound.soundExtension)
         let volume = Float(sound.volume ?? 0.5)

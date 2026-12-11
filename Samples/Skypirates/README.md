@@ -30,6 +30,7 @@ animation helpers, and both-axis camera follower are used directly. Configured
 projectile impacts handle hit counting and bullet removal. The demo supplies
 flight, hull protection, score, and feedback. The API's horizontal terrain builders are not used here.
 
-A runtime API license is separate from the MIT-licensed sample Swift code. The app
-can run with a missing-license notice; use your own generated API license to clear it.
+The sample includes a signed runtime SDK license for the Skypirates demo bundle
+identifier. If you change the bundle identifier for your own game, generate a
+license for that identifier in LevelEditor.
 The artwork is AI-generated and is separate from the demo code's MIT license.

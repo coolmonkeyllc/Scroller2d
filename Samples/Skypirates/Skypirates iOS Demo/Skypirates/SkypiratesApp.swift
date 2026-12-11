@@ -149,3 +149,12 @@ final class GameInputView: SKView {
         }
     }
 }
+
+
+#if DEBUG && targetEnvironment(simulator)
+import SwiftUI
+
+#Preview("Synced Sky Pirates Level", traits: .landscapeLeft) {
+    Scroller2dLevelPreview(levelPath: "Levels/Skypirates.plist") { try GameScene(data: LevelData(resourceRoot: $0)) }
+}
+#endif

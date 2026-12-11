@@ -12,8 +12,8 @@ final class LevelData {
     let worldBounds = CGRect(x: -1600, y: -1600, width: 3200, height: 3200)
     var sceneSize: CGSize { resources.level.settings.size?.toCGSize() ?? CGSize(width: 960, height: 540) }
 
-    init() throws {
-        guard let root = Bundle.main.resourceURL else { throw CocoaError(.fileNoSuchFile) }
+    init(resourceRoot: URL? = Bundle.main.resourceURL) throws {
+        guard let root = resourceRoot else { throw CocoaError(.fileNoSuchFile) }
         // Scroller2d API: existing level and catalog formats also describe a free-roaming level.
         resources = try LevelAssemblyHelper.Resources(
             levelURL: root.appendingPathComponent("Levels/Skypirates.plist"),

@@ -61,6 +61,48 @@
 						<key>targetMask</key>
 						<integer>1</integer>
 					</dict>
+					<key>image</key>
+					<string>enemy_round</string>
+					<key>imageDirection</key>
+					<string>up</string>
+					<key>flight</key>
+					<string>straight</string>
+					<key>launchSpeed</key>
+					<integer>270</integer>
+					<key>lifetime</key>
+					<real>2.6</real>
+					<key>zPosition</key>
+					<integer>110</integer>
+					<key>categoryMask</key>
+					<integer>8</integer>
+					<key>collisionMask</key>
+					<integer>0</integer>
+					<key>devices</key>
+					<array>
+						<dict>
+							<key>deviceName</key>
+							<string>defaultDevice</string>
+							<key>size</key>
+							<string>{7,16}</string>
+						</dict>
+					</array>
+					<key>physics</key>
+					<dict>
+						<key>radiuses</key>
+						<array>
+							<dict>
+								<key>radius</key>
+								<integer>6</integer>
+							</dict>
+						</array>
+					</dict>
+					<key>muzzles</key>
+					<array>
+						<dict>
+							<key>offset</key>
+							<string>{0,50}</string>
+						</dict>
+					</array>
 				</dict>
 			</array>
 			<key>rangedAttack</key>
@@ -118,6 +160,48 @@
 						<key>targetMask</key>
 						<integer>1</integer>
 					</dict>
+					<key>image</key>
+					<string>enemy_round</string>
+					<key>imageDirection</key>
+					<string>up</string>
+					<key>flight</key>
+					<string>straight</string>
+					<key>launchSpeed</key>
+					<integer>270</integer>
+					<key>lifetime</key>
+					<real>2.6</real>
+					<key>zPosition</key>
+					<integer>110</integer>
+					<key>categoryMask</key>
+					<integer>8</integer>
+					<key>collisionMask</key>
+					<integer>0</integer>
+					<key>devices</key>
+					<array>
+						<dict>
+							<key>deviceName</key>
+							<string>defaultDevice</string>
+							<key>size</key>
+							<string>{7,16}</string>
+						</dict>
+					</array>
+					<key>physics</key>
+					<dict>
+						<key>radiuses</key>
+						<array>
+							<dict>
+								<key>radius</key>
+								<integer>6</integer>
+							</dict>
+						</array>
+					</dict>
+					<key>muzzles</key>
+					<array>
+						<dict>
+							<key>offset</key>
+							<string>{0,50}</string>
+						</dict>
+					</array>
 				</dict>
 			</array>
 			<key>rangedAttack</key>

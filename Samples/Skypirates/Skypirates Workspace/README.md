@@ -23,3 +23,5 @@ available. Use **Relink** for any unavailable source.
 
 The artwork is AI-generated; provenance and software licensing are documented in the
 sibling demo's README and ARTWORK.md. No personal API license is included.
+
+In Base Objects Editor, open **Characters → pilot → Projectiles**. The first entry fires twin bullets, and the second fires a powered rocket with a 135% visual peak over a 1.2-second scale cycle. The third entry fires an orange homing rocket with splash damage. All three use the same fire control and have independent firing intervals.

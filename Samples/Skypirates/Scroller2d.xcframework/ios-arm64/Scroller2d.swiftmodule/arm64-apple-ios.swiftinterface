@@ -1,8 +1,9 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-compiler-version: Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
 // swift-module-flags: -target arm64-apple-ios18.6 -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature DebugDescriptionMacro -module-name Scroller2d
-// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.4
 import AppIntents
+import CoreGraphics
 import CryptoKit
 import Foundation
 import FoundationModels
@@ -15,6 +16,50 @@ import _Concurrency
 import _SpriteKit_SwiftUI
 import _StringProcessing
 import _SwiftConcurrencyShims
+public enum SDKLicenseError : Swift::Error, Foundation::LocalizedError, Swift::Equatable, Swift::Sendable {
+  case verificationKeyUnavailable
+  case licenseFileMissing
+  case invalidLicense
+  case bundleIdentifierMismatch
+  case sdkVersionNotCovered
+  public var errorDescription: Swift::String? {
+    get
+  }
+  public static func == (a: Scroller2d::SDKLicenseError, b: Scroller2d::SDKLicenseError) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum SDKLicense {
+  public static func validate() throws
+}
+@_Concurrency::MainActor public struct Scroller2dLevelPreview : SwiftUICore::View {
+  @_Concurrency::MainActor public init(levelPath: Swift::String, sourceFile: Swift::String = #filePath, resourceDirectory: Swift::String? = nil, catalogPaths: [Swift::String] = ["Assets/ObjectList.plist", "Assets/CharacterList.plist", "Assets/ObstacleList.plist"], makeScene: @escaping (Foundation::URL) throws -> SpriteKit::SKScene)
+  @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s10Scroller2d0A12LevelPreviewV4bodyQrvp", 0) __
+}
+@_Concurrency::MainActor public struct ParallaxLayer {
+  @_Concurrency::MainActor public let nodes: [SpriteKit::SKNode]
+  @_Concurrency::MainActor public init(nodes: [SpriteKit::SKNode], factor: CoreFoundation::CGVector, wrapPeriod: CoreFoundation::CGSize = .zero)
+  @_Concurrency::MainActor public func update(cameraDisplacement: CoreFoundation::CGPoint)
+}
+public struct GameInputState<Action, Source> where Action : Swift::Hashable, Source : Swift::Hashable {
+  public struct Change {
+    public let released: Action?
+    public let pressed: Action?
+  }
+  public init()
+  @discardableResult
+  public mutating func setAction(_ action: Action?, for source: Source) -> Scroller2d::GameInputState<Action, Source>.Scroller2d::Change
+  public func isHeld(_ action: Action) -> Swift::Bool
+  public mutating func clearActions(where shouldClear: (Source, Action) -> Swift::Bool)
+  public mutating func setDirection(_ direction: CoreFoundation::CGPoint?, for source: Source)
+  public func movement(left: Action, right: Action, up: Action, down: Action) -> CoreFoundation::CGPoint
+  public mutating func reset()
+}
 public protocol SceneBaseCustomDelegate : AnyObject {
   func didMoveScene(to view: SpriteKit::SKView)
   func manageSceneCallbacks(action: Scroller2d::callbackType, function: Swift::String, object: Any?)
@@ -33,7 +78,9 @@ public protocol SceneBaseContactDelegate : AnyObject {
   func didBeginContact(_ contact: SpriteKit::SKPhysicsContact)
   func didEndContact(_ contact: SpriteKit::SKPhysicsContact)
 }
-@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency open class AppSharedSceneBase : SpriteKit::SKScene, @_Concurrency::MainActor SpriteKit::SKPhysicsContactDelegate {
+@objc @_Concurrency::MainActor @preconcurrency open class AppSharedSceneBase : SpriteKit::SKScene, @_Concurrency::MainActor SpriteKit::SKPhysicsContactDelegate {
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(size: CoreFoundation::CGSize = CGSize(width: 1, height: 1))
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
   @_Concurrency::MainActor @preconcurrency public var groundBaseVariants: [CoreFoundation::CGRect] {
     get
     set
@@ -54,6 +101,8 @@ public protocol SceneBaseContactDelegate : AnyObject {
   @_Concurrency::MainActor @preconcurrency @objc override dynamic open func didEvaluateActions()
   @_Concurrency::MainActor @preconcurrency @objc override dynamic open func didSimulatePhysics()
   @_Concurrency::MainActor @preconcurrency public func registerProjectile(_ projectile: Scroller2d::SKSpriteNodeSharedBase, owner: SpriteKit::SKNode?, impact: Scroller2d::ProjectileImpactProperties)
+  @discardableResult
+  @_Concurrency::MainActor @preconcurrency public func spawnProjectile(_ projectile: Scroller2d::SKSpriteNodeSharedBase, from owner: SpriteKit::SKNode, in parent: SpriteKit::SKNode, rotation: CoreFoundation::CGFloat, muzzleOffset: CoreFoundation::CGPoint = .zero, speed: CoreFoundation::CGFloat, lifetime: Foundation::TimeInterval, impact: Scroller2d::ProjectileImpactProperties) -> Swift::Bool
   @_Concurrency::MainActor @preconcurrency @objc final override public func didFinishUpdate()
   @_Concurrency::MainActor @preconcurrency public func retrieveTexture(atlasName: Swift::String) -> SpriteKit::SKTexture
   @_Concurrency::MainActor @preconcurrency public func retrieveTexture(atlasName: Swift::String) -> [SpriteKit::SKTexture]
@@ -63,18 +112,7 @@ public protocol SceneBaseContactDelegate : AnyObject {
   @_Concurrency::MainActor @preconcurrency public func bridgeSurfaceY(at x: CoreFoundation::CGFloat, near footY: CoreFoundation::CGFloat, tolerance: CoreFoundation::CGFloat = 8) -> CoreFoundation::CGFloat?
   @available(*, deprecated, message: "Use groundSurfaceY(at:) and handle nil when no surface exists.")
   @_Concurrency::MainActor @preconcurrency public func determineGroundBaseY(x: CoreFoundation::CGFloat) -> CoreFoundation::CGFloat
-  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(size: CoreFoundation::CGSize)
-  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init()
-  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation::NSCoder)
   @objc deinit
-}
-@_Concurrency::MainActor public struct ProjectileImpact {
-  @_Concurrency::MainActor public let projectile: Scroller2d::SKSpriteNodeSharedBase
-  @_Concurrency::MainActor public let owner: SpriteKit::SKNode?
-  @_Concurrency::MainActor public let target: SpriteKit::SKNode
-  @_Concurrency::MainActor public let point: CoreFoundation::CGPoint
-  @_Concurrency::MainActor public let reachedHitLimit: Swift::Bool?
-  @_Concurrency::MainActor public func consume()
 }
 @objc @_Concurrency::MainActor @preconcurrency open class SKSpriteNode2dBase : Scroller2d::SKSpriteNodeSharedBase {
   @_Concurrency::MainActor @preconcurrency public var checkpointValue: CoreFoundation::CGFloat
@@ -833,6 +871,40 @@ public enum projectileType : Swift::String, Swift::CaseIterable, Swift::Codable,
     get
   }
 }
+public enum RangedAttackTargeting : Swift::String, Swift::Codable {
+  case horizontal
+  case radial
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum ProjectileFlight : Swift::String, Swift::Codable {
+  case ballistic
+  case straight
+  case powered
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum ProjectileHomingTargeting : Swift::String, Swift::Codable, Swift::CaseIterable {
+  case closest
+  case closestInAimCone
+  case selected
+  case custom
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [Scroller2d::ProjectileHomingTargeting]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [Scroller2d::ProjectileHomingTargeting] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
 public enum rotationType : Swift::String, Swift::CaseIterable, Swift::Codable, Scroller2d::EnumListProvider {
   case clockwise
   case counterClockwise
@@ -1250,6 +1322,16 @@ public enum LevelAssemblyError : Swift::Error, Foundation::LocalizedError {
     @_Concurrency::MainActor public func install(in scene: Scroller2d::AppSharedSceneBase)
   }
   @_Concurrency::MainActor public static func build(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, scene: Scroller2d::AppSharedSceneBase, groundTexture: (Swift::String) throws -> SpriteKit::SKTexture, groundCollisionTopInset: CoreFoundation::CGFloat = 0, target: SpriteKit::SKSpriteNode? = nil, configureObstacle: (inout Scroller2d::Obstacle) throws -> Swift::Void = { _ in }, createCharacter: ((Scroller2d::CharacterLevelItem, Scroller2d::Character, SpriteKit::SKNode, Scroller2d::AppSharedSceneBase) throws -> Scroller2d::SKSpriteNodeEnemy2dBase?)? = nil, gapAnimationTextures: ((Swift::String) throws -> [SpriteKit::SKTexture])? = nil, addContent: (Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, SpriteKit::SKNode, Scroller2d::GroundCreationResult) throws -> Swift::Void = { _, _, _ in }) throws -> Scroller2d::LevelAssemblyHelper.Scroller2d::Result
+  @_Concurrency::MainActor public struct WorldResult {
+    @_Concurrency::MainActor public let root: SpriteKit::SKNode
+    @_Concurrency::MainActor public let sceneSize: CoreFoundation::CGSize
+    @_Concurrency::MainActor public let anchorPoint: CoreFoundation::CGPoint
+    @_Concurrency::MainActor public let scaleMode: SpriteKit::SKSceneScaleMode
+    @_Concurrency::MainActor public let obstacles: [Scroller2d::SKSpriteNode2dBase]
+    @_Concurrency::MainActor public let characters: [Scroller2d::SKSpriteNodeEnemy2dBase]
+    @_Concurrency::MainActor public func install(in scene: Scroller2d::AppSharedSceneBase, parent: SpriteKit::SKNode? = nil)
+  }
+  @_Concurrency::MainActor public static func buildWorld(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, scene: Scroller2d::AppSharedSceneBase, target: SpriteKit::SKSpriteNode? = nil, configureObstacle: (inout Scroller2d::Obstacle) throws -> Swift::Void = { _ in }, didCreateObstacle: (Scroller2d::SKSpriteNode2dBase, Scroller2d::Obstacle) throws -> Swift::Void = { _, _ in }, createCharacter: ((Scroller2d::CharacterLevelItem, Scroller2d::Character, SpriteKit::SKNode, Scroller2d::AppSharedSceneBase) throws -> Scroller2d::SKSpriteNodeEnemy2dBase?)? = nil) throws -> Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult
 }
 @_Concurrency::MainActor public func CreateObstacleHelper(ld: Scroller2d::Obstacle, node: SpriteKit::SKNode, scene: Scroller2d::AppSharedSceneBase) -> Scroller2d::SKSpriteNode2dBase
 @_Concurrency::MainActor public func CreateCharacterHelper(levelItem: Scroller2d::CharacterLevelItem, element: Scroller2d::Character, target: SpriteKit::SKSpriteNode?, node: SpriteKit::SKNode, scene: Scroller2d::AppSharedSceneBase) -> Scroller2d::SKSpriteNodeEnemy2dBase
@@ -1279,22 +1361,22 @@ public struct SceneConfig : Swift::Codable {
   public init()
   public var schema: Scroller2d::Schema?
   public var levels: [Scroller2d::Level]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct ObstacleConfig : Swift::Codable {
   public init()
   public var schema: Scroller2d::Schema?
   public var obstacles: [Scroller2d::Obstacle]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct CharacterConfig : Swift::Codable {
   public init()
   public var schema: Scroller2d::Schema?
   public var characters: [Scroller2d::Character]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct Schema : Swift::Codable {
   public init()
@@ -1307,8 +1389,8 @@ public struct TitleSceneConfig : Swift::Codable {
   public init()
   public var backgroundSounds: [Scroller2d::GameSound]?
   public var titleSceneCharacters: [Scroller2d::CharacterLevelItem]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct Level : Swift::Codable, Scroller2d::Reflectable {
   public init()
@@ -1324,8 +1406,8 @@ public struct Level : Swift::Codable, Scroller2d::Reflectable {
   public var coins: Scroller2d::Coins?
   public var shields: Scroller2d::Shields?
   public var artifacts: Scroller2d::Artifacts?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct LevelSettings : Swift::Codable, Swift::Hashable, Scroller2d::Reflectable {
   public init()
@@ -1336,25 +1418,25 @@ public struct LevelSettings : Swift::Codable, Swift::Hashable, Scroller2d::Refle
   public var scaleMode: Swift::String
   public var size: Swift::String?
   public var anchorPoint: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::LevelSettings, b: Scroller2d::LevelSettings) -> Swift::Bool
   public func encode(to encoder: any Swift::Encoder) throws
   public func hash(into hasher: inout Swift::Hasher)
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct Background : Swift::Codable, Swift::Hashable, Swift::Equatable, Scroller2d::Reflectable {
   public init()
   public var backgrounds: [Scroller2d::BackgroundImage]?
   public var soundEffects: [Scroller2d::GameSound]?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::Background, b: Scroller2d::Background) -> Swift::Bool
   public func encode(to encoder: any Swift::Encoder) throws
   public func hash(into hasher: inout Swift::Hasher)
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct BackgroundImage : Swift::Codable, Swift::Hashable, Swift::Equatable, Scroller2d::Reflectable {
   public init()
@@ -1367,26 +1449,26 @@ public struct BackgroundImage : Swift::Codable, Swift::Hashable, Swift::Equatabl
   public var pinned: Swift::Bool?
   public var pinnedRanges: [Scroller2d::PinnedRange]?
   public var zPosition: CoreFoundation::CGFloat?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::BackgroundImage, b: Scroller2d::BackgroundImage) -> Swift::Bool
   public func encode(to encoder: any Swift::Encoder) throws
   public func hash(into hasher: inout Swift::Hasher)
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct PinnedRange : Swift::Codable, Swift::Hashable, Swift::Comparable, Scroller2d::Reflectable {
   public static func < (lhs: Scroller2d::PinnedRange, rhs: Scroller2d::PinnedRange) -> Swift::Bool
   public init()
   public var id: Foundation::UUID?
   public var range: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::PinnedRange, b: Scroller2d::PinnedRange) -> Swift::Bool
   public func encode(to encoder: any Swift::Encoder) throws
   public func hash(into hasher: inout Swift::Hasher)
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct GroundSection : Swift::Codable, Scroller2d::Reflectable {
   public init()
@@ -1406,8 +1488,8 @@ public struct GroundSection : Swift::Codable, Scroller2d::Reflectable {
   public var collisionMasks: Scroller2d::CollisionDetection?
   public var devices: [Scroller2d::DeviceProperties]?
   public var extraProperties: [Scroller2d::ExtraProperties]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct GameSound : Swift::Codable, Swift::Identifiable, Swift::Equatable, Swift::Hashable, Scroller2d::Reflectable {
   public init()
@@ -1418,6 +1500,7 @@ public struct GameSound : Swift::Codable, Swift::Identifiable, Swift::Equatable,
   public var soundExtension: Swift::String
   public var volume: CoreFoundation::CGFloat?
   public var waitForCompletion: Swift::Bool?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::GameSound, b: Scroller2d::GameSound) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1425,7 +1508,6 @@ public struct GameSound : Swift::Codable, Swift::Identifiable, Swift::Equatable,
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct ObstacleLevelItem : Swift::Codable, Scroller2d::Reflectable, Swift::Identifiable, Swift::Equatable {
   public static func == (lhs: Scroller2d::ObstacleLevelItem, rhs: Scroller2d::ObstacleLevelItem) -> Swift::Bool
@@ -1437,9 +1519,9 @@ public struct ObstacleLevelItem : Swift::Codable, Scroller2d::Reflectable, Swift
   public var zPosition: CoreFoundation::CGFloat
   public var isVisible: Swift::Bool?
   public var properties: Scroller2d::Obstacle?
+  public init(from decoder: any Swift::Decoder) throws
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct DeviceProperties : Swift::Codable, Swift::Hashable, Scroller2d::Reflectable {
   public init()
@@ -1456,13 +1538,13 @@ public struct DeviceProperties : Swift::Codable, Swift::Hashable, Scroller2d::Re
   public var randomPositionRange: Swift::String?
   public var selectorSize: Swift::String?
   public var size: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::DeviceProperties, b: Scroller2d::DeviceProperties) -> Swift::Bool
   public func encode(to encoder: any Swift::Encoder) throws
   public func hash(into hasher: inout Swift::Hasher)
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct Obstacle : Swift::Codable, Swift::Identifiable, Scroller2d::Reflectable {
   public init()
@@ -1507,9 +1589,9 @@ public struct Obstacle : Swift::Codable, Swift::Identifiable, Scroller2d::Reflec
   public var soundEffects: [Scroller2d::GameSound]?
   public var targetDistances: Scroller2d::TargetDistances?
   public var rangedAttack: Scroller2d::RangedAttackProperties?
+  public init(from decoder: any Swift::Decoder) throws
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct CharacterLevelItem : Swift::Codable, Swift::Identifiable, Swift::Equatable, Scroller2d::Reflectable {
   public static func == (lhs: Scroller2d::CharacterLevelItem, rhs: Scroller2d::CharacterLevelItem) -> Swift::Bool
@@ -1524,9 +1606,9 @@ public struct CharacterLevelItem : Swift::Codable, Swift::Identifiable, Swift::E
   public var isVisible: Swift::Bool?
   public var hidesBehindObject: Swift::String?
   public var properties: Scroller2d::Character?
+  public init(from decoder: any Swift::Decoder) throws
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct Character : Swift::Codable, Swift::Identifiable, Scroller2d::Reflectable {
   public init()
@@ -1556,9 +1638,9 @@ public struct Character : Swift::Codable, Swift::Identifiable, Scroller2d::Refle
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public var projectiles: [Scroller2d::ProjectileProperties]?
   public var soundEffects: [Scroller2d::GameSound]?
+  public init(from decoder: any Swift::Decoder) throws
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct CollisionDetection : Swift::Codable, Swift::Identifiable, Swift::Equatable, Swift::Hashable, Scroller2d::Reflectable {
   public init()
@@ -1566,6 +1648,7 @@ public struct CollisionDetection : Swift::Codable, Swift::Identifiable, Swift::E
   public var category: Swift::String?
   public var contact: Swift::String?
   public var collision: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::CollisionDetection, b: Scroller2d::CollisionDetection) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1573,7 +1656,6 @@ public struct CollisionDetection : Swift::Codable, Swift::Identifiable, Swift::E
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct AnimationProperty : Swift::Codable, Swift::Identifiable, Swift::Equatable, Swift::Hashable, Scroller2d::Reflectable {
   public init()
@@ -1591,6 +1673,8 @@ public struct AnimationProperty : Swift::Codable, Swift::Identifiable, Swift::Eq
   public var delays: Scroller2d::Delays?
   public var cycleEndProperties: [Scroller2d::CycleEndProperties]?
   public var physics: Scroller2d::PhysicsProperty?
+  public var extraProperties: [Scroller2d::ExtraProperties]?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::AnimationProperty, b: Scroller2d::AnimationProperty) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1598,7 +1682,6 @@ public struct AnimationProperty : Swift::Codable, Swift::Identifiable, Swift::Eq
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct Actions : Swift::Codable {
   public init()
@@ -1609,8 +1692,8 @@ public struct Actions : Swift::Codable {
   public var attack: Swift::String?
   public var toss: Swift::String?
   public var death: Swift::String?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct WaitPerAnimationFrame : Swift::Codable, Swift::Identifiable, Swift::Equatable, Swift::Hashable {
   public init()
@@ -1621,6 +1704,7 @@ public struct WaitPerAnimationFrame : Swift::Codable, Swift::Identifiable, Swift
   public var attack: CoreFoundation::CGFloat?
   public var toss: CoreFoundation::CGFloat?
   public var cycleEnd: CoreFoundation::CGFloat?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::WaitPerAnimationFrame, b: Scroller2d::WaitPerAnimationFrame) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1628,7 +1712,6 @@ public struct WaitPerAnimationFrame : Swift::Codable, Swift::Identifiable, Swift
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct TargetDistances : Swift::Codable, Swift::Identifiable, Swift::Equatable, Swift::Hashable {
   public init()
@@ -1639,6 +1722,7 @@ public struct TargetDistances : Swift::Codable, Swift::Identifiable, Swift::Equa
   public var attack: Swift::String?
   public var toss: Swift::String?
   public var moveSpeed: CoreFoundation::CGFloat?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::TargetDistances, b: Scroller2d::TargetDistances) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1646,7 +1730,6 @@ public struct TargetDistances : Swift::Codable, Swift::Identifiable, Swift::Equa
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct Delays : Swift::Codable, Swift::Identifiable, Swift::Equatable, Swift::Hashable {
   public init()
@@ -1661,6 +1744,7 @@ public struct Delays : Swift::Codable, Swift::Identifiable, Swift::Equatable, Sw
   public var idleRange: Swift::String?
   public var movementRange: Swift::String?
   public var cycleEndRange: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::Delays, b: Scroller2d::Delays) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1668,7 +1752,6 @@ public struct Delays : Swift::Codable, Swift::Identifiable, Swift::Equatable, Sw
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct PhysicsProperty : Swift::Codable, Swift::Identifiable, Swift::Equatable, Swift::Hashable {
   public init()
@@ -1677,6 +1760,7 @@ public struct PhysicsProperty : Swift::Codable, Swift::Identifiable, Swift::Equa
   public var radiuses: [Scroller2d::RadiusPhysics]?
   public var rectangles: [Scroller2d::RectanglePhysics]?
   public var polygons: [Scroller2d::PolyPhysics]?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::PhysicsProperty, b: Scroller2d::PhysicsProperty) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1684,7 +1768,6 @@ public struct PhysicsProperty : Swift::Codable, Swift::Identifiable, Swift::Equa
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct EdgePhysics : Swift::Codable, Swift::Hashable, Swift::Identifiable, Scroller2d::Reflectable {
   public init()
@@ -1694,6 +1777,7 @@ public struct EdgePhysics : Swift::Codable, Swift::Hashable, Swift::Identifiable
   public var startPoint: Swift::String
   public var endPoint: Swift::String
   public var framesAffected: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::EdgePhysics, b: Scroller2d::EdgePhysics) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1701,7 +1785,6 @@ public struct EdgePhysics : Swift::Codable, Swift::Hashable, Swift::Identifiable
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct PolyPhysics : Swift::Codable, Swift::Hashable, Swift::Identifiable, Scroller2d::Reflectable {
   public init()
@@ -1711,6 +1794,7 @@ public struct PolyPhysics : Swift::Codable, Swift::Hashable, Swift::Identifiable
   public var direction: Swift::String
   public var points: [Scroller2d::Point]
   public var framesAffected: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::PolyPhysics, b: Scroller2d::PolyPhysics) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1718,7 +1802,6 @@ public struct PolyPhysics : Swift::Codable, Swift::Hashable, Swift::Identifiable
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct Point : Swift::Codable, Swift::Hashable, Swift::Identifiable {
   public init()
@@ -1726,6 +1809,7 @@ public struct Point : Swift::Codable, Swift::Hashable, Swift::Identifiable {
   public var id: Foundation::UUID?
   public var action: Swift::String?
   public var point: Swift::String
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::Point, b: Scroller2d::Point) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1733,7 +1817,6 @@ public struct Point : Swift::Codable, Swift::Hashable, Swift::Identifiable {
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct RadiusPhysics : Swift::Codable, Swift::Hashable, Swift::Identifiable, Scroller2d::Reflectable {
   public init()
@@ -1743,6 +1826,7 @@ public struct RadiusPhysics : Swift::Codable, Swift::Hashable, Swift::Identifiab
   public var radius: CoreFoundation::CGFloat
   public var center: Swift::String?
   public var framesAffected: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::RadiusPhysics, b: Scroller2d::RadiusPhysics) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1750,7 +1834,6 @@ public struct RadiusPhysics : Swift::Codable, Swift::Hashable, Swift::Identifiab
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct RectanglePhysics : Swift::Codable, Swift::Hashable, Swift::Identifiable, Scroller2d::Reflectable {
   public init()
@@ -1760,6 +1843,7 @@ public struct RectanglePhysics : Swift::Codable, Swift::Hashable, Swift::Identif
   public var size: Swift::String
   public var center: Swift::String?
   public var framesAffected: Swift::String?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::RectanglePhysics, b: Scroller2d::RectanglePhysics) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1767,7 +1851,6 @@ public struct RectanglePhysics : Swift::Codable, Swift::Hashable, Swift::Identif
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct CheckPointData : Swift::Codable {
   public init()
@@ -1776,8 +1859,8 @@ public struct CheckPointData : Swift::Codable {
   public var animateFromImage: Swift::Int?
   public var soundEffects: [Scroller2d::GameSound]?
   public var locations: [Scroller2d::CheckPointLocation]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct CheckPointLocation : Swift::Codable {
   public init()
@@ -1789,8 +1872,9 @@ public struct CheckPointLocation : Swift::Codable {
   public var isVisible: Swift::Bool?
   public var zPosition: CoreFoundation::CGFloat
   public var devices: [Scroller2d::DeviceProperties]?
-  public func encode(to encoder: any Swift::Encoder) throws
+  public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct LevelEndData : Swift::Codable, Swift::Equatable, Scroller2d::Reflectable, Swift::Identifiable {
   public init()
@@ -1801,10 +1885,11 @@ public struct LevelEndData : Swift::Codable, Swift::Equatable, Scroller2d::Refle
   public var characters: [Scroller2d::CharacterLevelItem]?
   public var obstacles: [Scroller2d::ObstacleLevelItem]?
   public var soundEffects: [Scroller2d::GameSound]?
+  public var extraProperties: [Scroller2d::ExtraProperties]?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::LevelEndData, b: Scroller2d::LevelEndData) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct WindowItem : Swift::Codable, Swift::Equatable, Scroller2d::Reflectable, Swift::Identifiable {
   public static func == (lhs: Scroller2d::WindowItem, rhs: Scroller2d::WindowItem) -> Swift::Bool
@@ -1817,24 +1902,30 @@ public struct WindowItem : Swift::Codable, Swift::Equatable, Scroller2d::Reflect
   public var fontInfo: Scroller2d::FontInfo?
   public var zPosition: CoreFoundation::CGFloat
   public var devices: [Scroller2d::DeviceProperties]?
+  public var extraProperties: [Scroller2d::ExtraProperties]?
+  public init(from decoder: any Swift::Decoder) throws
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct FontInfo : Swift::Codable {
   public init()
   public var fontName: Swift::String?
   public var fontSize: CoreFoundation::CGFloat?
   public var fontColor: Swift::String?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
-public struct ExtraProperties : Swift::Codable {
+public struct ExtraProperties : Swift::Codable, Swift::Hashable {
   public init()
   public var name: Swift::String
   public var value: Swift::String
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public static func == (a: Scroller2d::ExtraProperties, b: Scroller2d::ExtraProperties) -> Swift::Bool
+  public func encode(to encoder: any Swift::Encoder) throws
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
 }
 public struct RotationProperties : Swift::Codable, Scroller2d::Reflectable {
   public init()
@@ -1845,8 +1936,8 @@ public struct RotationProperties : Swift::Codable, Scroller2d::Reflectable {
   public var rotateType: Swift::String?
   public var rotateDelay: CoreFoundation::CGFloat?
   public var rotateCount: CoreFoundation::CGFloat?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct SegmentedMotionProperties : Swift::Codable {
   public init()
@@ -1856,22 +1947,22 @@ public struct SegmentedMotionProperties : Swift::Codable {
   public var connections: [Scroller2d::SegmentConnection]?
   public var anchors: [Scroller2d::SegmentAnchorProperties]?
   public var isWalkable: Swift::Bool?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct SegmentAnchorProperties : Swift::Codable {
   public init(jointIndex: Swift::Int, position: CoreFoundation::CGPoint)
   public var jointIndex: Swift::Int
   public var position: CoreFoundation::CGPoint
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct SegmentConnection : Swift::Codable {
   public init(top: CoreFoundation::CGPoint, bottom: CoreFoundation::CGPoint)
   public var top: CoreFoundation::CGPoint
   public var bottom: CoreFoundation::CGPoint
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct CycleEndProperties : Swift::Codable, Swift::Identifiable, Swift::Equatable, Swift::Hashable {
   public init()
@@ -1887,21 +1978,13 @@ public struct CycleEndProperties : Swift::Codable, Swift::Identifiable, Swift::E
   public var zPosition: CoreFoundation::CGFloat?
   public var devices: [Scroller2d::DeviceProperties]?
   public var physics: Scroller2d::PhysicsProperty?
+  public var extraProperties: [Scroller2d::ExtraProperties]?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::CycleEndProperties, b: Scroller2d::CycleEndProperties) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
   public func hash(into hasher: inout Swift::Hasher)
   public var hashValue: Swift::Int {
-    get
-  }
-  public init(from decoder: any Swift::Decoder) throws
-}
-public enum RangedAttackTargeting : Swift::String, Swift::Codable {
-  case horizontal
-  case radial
-  public init?(rawValue: Swift::String)
-  public typealias RawValue = Swift::String
-  public var rawValue: Swift::String {
     get
   }
 }
@@ -1914,26 +1997,32 @@ public struct RangedAttackProperties : Swift::Codable {
   public var windup: Foundation::TimeInterval?
   public var recovery: Foundation::TimeInterval?
   public var cooldown: Foundation::TimeInterval?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
-public enum ProjectileFlight : Swift::String, Swift::Codable {
-  case ballistic
-  case straight
-  case powered
-  public init?(rawValue: Swift::String)
-  public typealias RawValue = Swift::String
-  public var rawValue: Swift::String {
-    get
-  }
+@_Concurrency::MainActor public struct ProjectileImpact {
+  @_Concurrency::MainActor public let projectile: Scroller2d::SKSpriteNodeSharedBase
+  @_Concurrency::MainActor public let owner: SpriteKit::SKNode?
+  @_Concurrency::MainActor public let target: SpriteKit::SKNode
+  @_Concurrency::MainActor public let point: CoreFoundation::CGPoint
+  @_Concurrency::MainActor public let reachedHitLimit: Swift::Bool?
+  @_Concurrency::MainActor public let isSplash: Swift::Bool
+  @_Concurrency::MainActor public func consume()
 }
 public struct ProjectileImpactProperties : Swift::Codable {
+  public var splashRadius: CoreFoundation::CGFloat?
   public var targetMask: Swift::UInt32?
   public var appliesHit: Swift::Bool?
   public var consumeOnImpact: Swift::Bool?
   public init()
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
+}
+public struct ProjectileMuzzle : Swift::Codable {
+  public var offset: Swift::String
+  public init(offset: Swift::String)
+  public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct ProjectileProperties : Swift::Codable {
   public var impact: Scroller2d::ProjectileImpactProperties?
@@ -1950,15 +2039,29 @@ public struct ProjectileProperties : Swift::Codable {
   public var launchSpeed: CoreFoundation::CGFloat?
   public var thrust: CoreFoundation::CGFloat?
   public var lifetime: Foundation::TimeInterval?
-  public func encode(to encoder: any Swift::Encoder) throws
+  public var muzzles: [Scroller2d::ProjectileMuzzle]?
+  public var categoryMask: Swift::UInt32?
+  public var collisionMask: Swift::UInt32?
+  public var fireInterval: Foundation::TimeInterval?
+  public var automaticFire: Swift::Bool?
+  public var gravity: CoreFoundation::CGFloat?
+  public var peakScale: CoreFoundation::CGFloat?
+  public var scaleDuration: Foundation::TimeInterval?
+  public var homingTurnRate: CoreFoundation::CGFloat?
+  public var homingTargeting: Scroller2d::ProjectileHomingTargeting?
+  public var homingAcquisitionRange: CoreFoundation::CGFloat?
+  public var homingAimCone: CoreFoundation::CGFloat?
+  public var homingReacquire: Swift::Bool?
+  public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct VelocityRangeProperties : Swift::Codable {
   public init()
   public var range: Swift::String?
   public var velocity: Swift::String?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct SiblingProperties : Swift::Codable {
   public init()
@@ -1966,8 +2069,8 @@ public struct SiblingProperties : Swift::Codable {
   public var zPosition: CoreFoundation::CGFloat?
   public var siblingType: Swift::String?
   public var devices: [Scroller2d::DeviceProperties]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct Shields : Swift::Codable {
   public init()
@@ -1975,8 +2078,8 @@ public struct Shields : Swift::Codable {
   public var image: Swift::String?
   public var shields: [Scroller2d::Shield]?
   public var soundEffects: [Scroller2d::GameSound]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct Shield : Swift::Codable {
   public init()
@@ -1989,8 +2092,9 @@ public struct Shield : Swift::Codable {
   public var isVisible: Swift::Bool?
   public var timed: CoreFoundation::CGFloat?
   public var zPosition: CoreFoundation::CGFloat?
-  public func encode(to encoder: any Swift::Encoder) throws
+  public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct Artifacts : Swift::Codable {
   public init()
@@ -1999,8 +2103,8 @@ public struct Artifacts : Swift::Codable {
   public var image: Swift::String?
   public var soundEffects: [Scroller2d::GameSound]?
   public var startArtifactNumber: Swift::Int?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct Artifact : Swift::Codable {
   public init()
@@ -2014,8 +2118,9 @@ public struct Artifact : Swift::Codable {
   public var isVisible: Swift::Bool?
   public var objectClassType: Swift::String?
   public var zPosition: CoreFoundation::CGFloat?
-  public func encode(to encoder: any Swift::Encoder) throws
+  public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct Coins : Swift::Codable {
   public init()
@@ -2024,12 +2129,13 @@ public struct Coins : Swift::Codable {
   public var startCoinNumber: Swift::Int?
   public var repeatDistance: Swift::String?
   public var soundEffects: [Scroller2d::GameSound]?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct Coin : Swift::Codable {
   public init()
   public init(id: Foundation::UUID)
+  public var extraProperties: [Scroller2d::ExtraProperties]?
   public var id: Foundation::UUID?
   public var devices: [Scroller2d::DeviceProperties]?
   public var elementName: Swift::String?
@@ -2039,8 +2145,8 @@ public struct Coin : Swift::Codable {
   public var stack: Swift::Bool?
   public var useGravity: Swift::Bool?
   public var zPosition: CoreFoundation::CGFloat?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
 public struct TotalCoins {
   public init()
@@ -2062,6 +2168,7 @@ public struct GenericObject : Swift::Codable, Swift::Identifiable, Scroller2d::R
   public var devices: [Scroller2d::DeviceProperties]?
   public var physics: Scroller2d::PhysicsProperty?
   public var animation: Scroller2d::AnimationProperty?
+  public init(from decoder: any Swift::Decoder) throws
   public static func == (a: Scroller2d::GenericObject, b: Scroller2d::GenericObject) -> Swift::Bool
   public typealias ID = Foundation::UUID?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -2069,7 +2176,6 @@ public struct GenericObject : Swift::Codable, Swift::Identifiable, Scroller2d::R
   public var hashValue: Swift::Int {
     get
   }
-  public init(from decoder: any Swift::Decoder) throws
 }
 public struct ClimbableProperties : Swift::Codable, Scroller2d::Reflectable {
   public init()
@@ -2077,10 +2183,25 @@ public struct ClimbableProperties : Swift::Codable, Scroller2d::Reflectable {
   public var bottom: CoreFoundation::CGPoint?
   public var grabRadius: CoreFoundation::CGFloat?
   public var climbSpeed: CoreFoundation::CGFloat?
-  public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
-extension Scroller2d::ProjectileImpact : Swift::Sendable {}
+@_Concurrency::MainActor final public class ProjectileWeapon {
+  @_Concurrency::MainActor final public let projectile: Scroller2d::ProjectileProperties
+  @_Concurrency::MainActor final public var automaticFire: Swift::Bool
+  @_Concurrency::MainActor public init(projectile: Scroller2d::ProjectileProperties)
+  @discardableResult
+  @_Concurrency::MainActor final public func update(at time: Foundation::TimeInterval, triggerHeld: Swift::Bool, in scene: Scroller2d::AppSharedSceneBase, owner: SpriteKit::SKNode, parent: SpriteKit::SKNode, rotation: CoreFoundation::CGFloat, selectedTarget: SpriteKit::SKNode? = nil, candidates: (() -> [SpriteKit::SKNode])? = nil, acquireTarget: (() -> SpriteKit::SKNode?)? = nil) -> Swift::Int
+  @_Concurrency::MainActor final public func reset()
+  @objc deinit
+}
+extension Scroller2d::AppSharedSceneBase {
+  @discardableResult
+  @_Concurrency::MainActor @preconcurrency public func fireProjectile(_ config: Scroller2d::ProjectileProperties, from owner: SpriteKit::SKNode, in parent: SpriteKit::SKNode, rotation: CoreFoundation::CGFloat, target: SpriteKit::SKNode? = nil, homingTarget: SpriteKit::SKNode? = nil, candidates: (() -> [SpriteKit::SKNode])? = nil, acquireTarget: (() -> SpriteKit::SKNode?)? = nil) -> Swift::Int
+}
+extension Scroller2d::SDKLicenseError : Swift::Hashable {}
+extension Scroller2d::Scroller2dLevelPreview : Swift::Sendable {}
+extension Scroller2d::ParallaxLayer : Swift::Sendable {}
 extension Scroller2d::RangedAttackController : Swift::Sendable {}
 extension Swift::String.Scroller2d::typeList : Swift::Equatable {}
 extension Swift::String.Scroller2d::typeList : Swift::Hashable {}
@@ -2127,6 +2248,15 @@ extension Scroller2d::animationMoveDirection : Swift::RawRepresentable {}
 extension Scroller2d::projectileType : Swift::Equatable {}
 extension Scroller2d::projectileType : Swift::Hashable {}
 extension Scroller2d::projectileType : Swift::RawRepresentable {}
+extension Scroller2d::RangedAttackTargeting : Swift::Equatable {}
+extension Scroller2d::RangedAttackTargeting : Swift::Hashable {}
+extension Scroller2d::RangedAttackTargeting : Swift::RawRepresentable {}
+extension Scroller2d::ProjectileFlight : Swift::Equatable {}
+extension Scroller2d::ProjectileFlight : Swift::Hashable {}
+extension Scroller2d::ProjectileFlight : Swift::RawRepresentable {}
+extension Scroller2d::ProjectileHomingTargeting : Swift::Equatable {}
+extension Scroller2d::ProjectileHomingTargeting : Swift::Hashable {}
+extension Scroller2d::ProjectileHomingTargeting : Swift::RawRepresentable {}
 extension Scroller2d::rotationType : Swift::Equatable {}
 extension Scroller2d::rotationType : Swift::Hashable {}
 extension Scroller2d::rotationType : Swift::RawRepresentable {}
@@ -2155,9 +2285,6 @@ extension Scroller2d::GroundCreationResult : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper.Scroller2d::Resources : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper.Scroller2d::Result : Swift::Sendable {}
-extension Scroller2d::RangedAttackTargeting : Swift::Equatable {}
-extension Scroller2d::RangedAttackTargeting : Swift::Hashable {}
-extension Scroller2d::RangedAttackTargeting : Swift::RawRepresentable {}
-extension Scroller2d::ProjectileFlight : Swift::Equatable {}
-extension Scroller2d::ProjectileFlight : Swift::Hashable {}
-extension Scroller2d::ProjectileFlight : Swift::RawRepresentable {}
+extension Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult : Swift::Sendable {}
+extension Scroller2d::ProjectileImpact : Swift::Sendable {}
+extension Scroller2d::ProjectileWeapon : Swift::Sendable {}

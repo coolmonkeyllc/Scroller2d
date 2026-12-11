@@ -150,3 +150,12 @@ final class GameInputView: SKView {
         }
     }
 }
+
+
+#if DEBUG && targetEnvironment(simulator)
+import SwiftUI
+
+#Preview("Synced Desert Ruins Level", traits: .landscapeLeft) {
+    Scroller2dLevelPreview(levelPath: "Levels/DesertRuins.plist") { try GameScene(data: LevelData(resourceRoot: $0, audioEnabled: false)) }
+}
+#endif
