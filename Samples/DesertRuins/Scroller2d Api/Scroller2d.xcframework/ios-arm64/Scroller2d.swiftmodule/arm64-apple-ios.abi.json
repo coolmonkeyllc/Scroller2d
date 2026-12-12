@@ -3441,6 +3441,156 @@
               "Override"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "fireProjectile",
+            "printedName": "fireProjectile(_:from:in:rotation:target:homingTarget:candidates:acquireTarget:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProjectileProperties",
+                "printedName": "Scroller2d.ProjectileProperties",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SKNode",
+                "printedName": "SpriteKit.SKNode",
+                "usr": "c:objc(cs)SKNode"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SKNode",
+                "printedName": "SpriteKit.SKNode",
+                "usr": "c:objc(cs)SKNode"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:14CoreFoundation7CGFloatV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SpriteKit.SKNode?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SKNode",
+                    "printedName": "SpriteKit.SKNode",
+                    "usr": "c:objc(cs)SKNode"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SpriteKit.SKNode?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SKNode",
+                    "printedName": "SpriteKit.SKNode",
+                    "usr": "c:objc(cs)SKNode"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(() -> [SpriteKit.SKNode])?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "() -> [SpriteKit.SKNode]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[SpriteKit.SKNode]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SKNode",
+                            "printedName": "SpriteKit.SKNode",
+                            "usr": "c:objc(cs)SKNode"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(() -> SpriteKit.SKNode?)?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "() -> SpriteKit.SKNode?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "SpriteKit.SKNode?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SKNode",
+                            "printedName": "SpriteKit.SKNode",
+                            "usr": "c:objc(cs)SKNode"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Scroller2d18AppSharedSceneBaseC14fireProjectile_4from2in8rotation6target12homingTarget10candidates07acquireM0SiAA0G10PropertiesV_So6SKNodeCAO14CoreFoundation7CGFloatVAOSgASSayAOGycSgASycSgtF",
+            "mangledName": "$s10Scroller2d18AppSharedSceneBaseC14fireProjectile_4from2in8rotation6target12homingTarget10candidates07acquireM0SiAA0G10PropertiesV_So6SKNodeCAO12CoreGraphics7CGFloatVAOSgASSayAOGycSgASycSgtF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Preconcurrency",
+              "Custom",
+              "AccessControl",
+              "DiscardableResult",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -3526,329 +3676,6 @@
             "printedName": "Hashable",
             "usr": "s:SH",
             "mangledName": "$sSH"
-          }
-        ]
-      },
-      {
-        "kind": "TypeDecl",
-        "name": "ProjectileImpact",
-        "printedName": "ProjectileImpact",
-        "children": [
-          {
-            "kind": "Var",
-            "name": "projectile",
-            "printedName": "projectile",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "SKSpriteNodeSharedBase",
-                "printedName": "Scroller2d.SKSpriteNodeSharedBase",
-                "usr": "c:@M@Scroller2d@objc(cs)SKSpriteNodeSharedBase"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:10Scroller2d16ProjectileImpactV10projectileAA22SKSpriteNodeSharedBaseCvp",
-            "mangledName": "$s10Scroller2d16ProjectileImpactV10projectileAA22SKSpriteNodeSharedBaseCvp",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "Custom",
-              "HasStorage",
-              "AccessControl",
-              "RawDocComment"
-            ],
-            "isLet": true,
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "SKSpriteNodeSharedBase",
-                    "printedName": "Scroller2d.SKSpriteNodeSharedBase",
-                    "usr": "c:@M@Scroller2d@objc(cs)SKSpriteNodeSharedBase"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:10Scroller2d16ProjectileImpactV10projectileAA22SKSpriteNodeSharedBaseCvg",
-                "mangledName": "$s10Scroller2d16ProjectileImpactV10projectileAA22SKSpriteNodeSharedBaseCvg",
-                "moduleName": "Scroller2d",
-                "implicit": true,
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "owner",
-            "printedName": "owner",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "SpriteKit.SKNode?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "SKNode",
-                    "printedName": "SpriteKit.SKNode",
-                    "usr": "c:objc(cs)SKNode"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:10Scroller2d16ProjectileImpactV5ownerSo6SKNodeCSgvp",
-            "mangledName": "$s10Scroller2d16ProjectileImpactV5ownerSo6SKNodeCSgvp",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "Custom",
-              "HasStorage",
-              "AccessControl",
-              "RawDocComment"
-            ],
-            "isLet": true,
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "SpriteKit.SKNode?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "SKNode",
-                        "printedName": "SpriteKit.SKNode",
-                        "usr": "c:objc(cs)SKNode"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:10Scroller2d16ProjectileImpactV5ownerSo6SKNodeCSgvg",
-                "mangledName": "$s10Scroller2d16ProjectileImpactV5ownerSo6SKNodeCSgvg",
-                "moduleName": "Scroller2d",
-                "implicit": true,
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "target",
-            "printedName": "target",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "SKNode",
-                "printedName": "SpriteKit.SKNode",
-                "usr": "c:objc(cs)SKNode"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:10Scroller2d16ProjectileImpactV6targetSo6SKNodeCvp",
-            "mangledName": "$s10Scroller2d16ProjectileImpactV6targetSo6SKNodeCvp",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "Custom",
-              "HasStorage",
-              "AccessControl",
-              "RawDocComment"
-            ],
-            "isLet": true,
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "SKNode",
-                    "printedName": "SpriteKit.SKNode",
-                    "usr": "c:objc(cs)SKNode"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:10Scroller2d16ProjectileImpactV6targetSo6SKNodeCvg",
-                "mangledName": "$s10Scroller2d16ProjectileImpactV6targetSo6SKNodeCvg",
-                "moduleName": "Scroller2d",
-                "implicit": true,
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "point",
-            "printedName": "point",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "CGPoint",
-                "printedName": "CoreFoundation.CGPoint",
-                "usr": "c:@S@CGPoint"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:10Scroller2d16ProjectileImpactV5pointSo7CGPointVvp",
-            "mangledName": "$s10Scroller2d16ProjectileImpactV5pointSo7CGPointVvp",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "Custom",
-              "HasStorage",
-              "AccessControl",
-              "RawDocComment"
-            ],
-            "isLet": true,
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "CGPoint",
-                    "printedName": "CoreFoundation.CGPoint",
-                    "usr": "c:@S@CGPoint"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:10Scroller2d16ProjectileImpactV5pointSo7CGPointVvg",
-                "mangledName": "$s10Scroller2d16ProjectileImpactV5pointSo7CGPointVvg",
-                "moduleName": "Scroller2d",
-                "implicit": true,
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "reachedHitLimit",
-            "printedName": "reachedHitLimit",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Swift.Bool?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:10Scroller2d16ProjectileImpactV15reachedHitLimitSbSgvp",
-            "mangledName": "$s10Scroller2d16ProjectileImpactV15reachedHitLimitSbSgvp",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "Custom",
-              "HasStorage",
-              "AccessControl",
-              "RawDocComment"
-            ],
-            "isLet": true,
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Swift.Bool?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Bool",
-                        "printedName": "Swift.Bool",
-                        "usr": "s:Sb"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:10Scroller2d16ProjectileImpactV15reachedHitLimitSbSgvg",
-                "mangledName": "$s10Scroller2d16ProjectileImpactV15reachedHitLimitSbSgvg",
-                "moduleName": "Scroller2d",
-                "implicit": true,
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Function",
-            "name": "consume",
-            "printedName": "consume()",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:10Scroller2d16ProjectileImpactV7consumeyyF",
-            "mangledName": "$s10Scroller2d16ProjectileImpactV7consumeyyF",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "Custom",
-              "AccessControl",
-              "RawDocComment"
-            ],
-            "funcSelfKind": "NonMutating"
-          }
-        ],
-        "declKind": "Struct",
-        "usr": "s:10Scroller2d16ProjectileImpactV",
-        "mangledName": "$s10Scroller2d16ProjectileImpactV",
-        "moduleName": "Scroller2d",
-        "declAttributes": [
-          "AccessControl",
-          "Custom",
-          "RawDocComment"
-        ],
-        "conformances": [
-          {
-            "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Sendable",
-            "printedName": "Sendable",
-            "usr": "s:s8SendableP",
-            "mangledName": "$ss8SendableP"
           }
         ]
       },
@@ -26429,6 +26256,918 @@
             "printedName": "Equatable",
             "usr": "s:SQ",
             "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "RangedAttackTargeting",
+        "printedName": "RangedAttackTargeting",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "horizontal",
+            "printedName": "horizontal",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.RangedAttackTargeting.Type) -> Scroller2d.RangedAttackTargeting",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RangedAttackTargeting",
+                    "printedName": "Scroller2d.RangedAttackTargeting",
+                    "usr": "s:10Scroller2d21RangedAttackTargetingO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.RangedAttackTargeting.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "RangedAttackTargeting",
+                        "printedName": "Scroller2d.RangedAttackTargeting",
+                        "usr": "s:10Scroller2d21RangedAttackTargetingO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d21RangedAttackTargetingO10horizontalyA2CmF",
+            "mangledName": "$s10Scroller2d21RangedAttackTargetingO10horizontalyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "radial",
+            "printedName": "radial",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.RangedAttackTargeting.Type) -> Scroller2d.RangedAttackTargeting",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RangedAttackTargeting",
+                    "printedName": "Scroller2d.RangedAttackTargeting",
+                    "usr": "s:10Scroller2d21RangedAttackTargetingO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.RangedAttackTargeting.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "RangedAttackTargeting",
+                        "printedName": "Scroller2d.RangedAttackTargeting",
+                        "usr": "s:10Scroller2d21RangedAttackTargetingO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d21RangedAttackTargetingO6radialyA2CmF",
+            "mangledName": "$s10Scroller2d21RangedAttackTargetingO6radialyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Scroller2d.RangedAttackTargeting?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RangedAttackTargeting",
+                    "printedName": "Scroller2d.RangedAttackTargeting",
+                    "usr": "s:10Scroller2d21RangedAttackTargetingO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Scroller2d21RangedAttackTargetingO8rawValueACSgSS_tcfc",
+            "mangledName": "$s10Scroller2d21RangedAttackTargetingO8rawValueACSgSS_tcfc",
+            "moduleName": "Scroller2d",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d21RangedAttackTargetingO8rawValueSSvp",
+            "mangledName": "$s10Scroller2d21RangedAttackTargetingO8rawValueSSvp",
+            "moduleName": "Scroller2d",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d21RangedAttackTargetingO8rawValueSSvg",
+                "mangledName": "$s10Scroller2d21RangedAttackTargetingO8rawValueSSvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:10Scroller2d21RangedAttackTargetingO",
+        "mangledName": "$s10Scroller2d21RangedAttackTargetingO",
+        "moduleName": "Scroller2d",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "String",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ProjectileFlight",
+        "printedName": "ProjectileFlight",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "ballistic",
+            "printedName": "ballistic",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.ProjectileFlight.Type) -> Scroller2d.ProjectileFlight",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileFlight",
+                    "printedName": "Scroller2d.ProjectileFlight",
+                    "usr": "s:10Scroller2d16ProjectileFlightO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.ProjectileFlight.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileFlight",
+                        "printedName": "Scroller2d.ProjectileFlight",
+                        "usr": "s:10Scroller2d16ProjectileFlightO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d16ProjectileFlightO9ballisticyA2CmF",
+            "mangledName": "$s10Scroller2d16ProjectileFlightO9ballisticyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "straight",
+            "printedName": "straight",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.ProjectileFlight.Type) -> Scroller2d.ProjectileFlight",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileFlight",
+                    "printedName": "Scroller2d.ProjectileFlight",
+                    "usr": "s:10Scroller2d16ProjectileFlightO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.ProjectileFlight.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileFlight",
+                        "printedName": "Scroller2d.ProjectileFlight",
+                        "usr": "s:10Scroller2d16ProjectileFlightO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d16ProjectileFlightO8straightyA2CmF",
+            "mangledName": "$s10Scroller2d16ProjectileFlightO8straightyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "powered",
+            "printedName": "powered",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.ProjectileFlight.Type) -> Scroller2d.ProjectileFlight",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileFlight",
+                    "printedName": "Scroller2d.ProjectileFlight",
+                    "usr": "s:10Scroller2d16ProjectileFlightO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.ProjectileFlight.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileFlight",
+                        "printedName": "Scroller2d.ProjectileFlight",
+                        "usr": "s:10Scroller2d16ProjectileFlightO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d16ProjectileFlightO7poweredyA2CmF",
+            "mangledName": "$s10Scroller2d16ProjectileFlightO7poweredyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Scroller2d.ProjectileFlight?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileFlight",
+                    "printedName": "Scroller2d.ProjectileFlight",
+                    "usr": "s:10Scroller2d16ProjectileFlightO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Scroller2d16ProjectileFlightO8rawValueACSgSS_tcfc",
+            "mangledName": "$s10Scroller2d16ProjectileFlightO8rawValueACSgSS_tcfc",
+            "moduleName": "Scroller2d",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileFlightO8rawValueSSvp",
+            "mangledName": "$s10Scroller2d16ProjectileFlightO8rawValueSSvp",
+            "moduleName": "Scroller2d",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileFlightO8rawValueSSvg",
+                "mangledName": "$s10Scroller2d16ProjectileFlightO8rawValueSSvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:10Scroller2d16ProjectileFlightO",
+        "mangledName": "$s10Scroller2d16ProjectileFlightO",
+        "moduleName": "Scroller2d",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "String",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ProjectileHomingTargeting",
+        "printedName": "ProjectileHomingTargeting",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "closest",
+            "printedName": "closest",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.ProjectileHomingTargeting.Type) -> Scroller2d.ProjectileHomingTargeting",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileHomingTargeting",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting",
+                    "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileHomingTargeting",
+                        "printedName": "Scroller2d.ProjectileHomingTargeting",
+                        "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d25ProjectileHomingTargetingO7closestyA2CmF",
+            "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO7closestyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "closestInAimCone",
+            "printedName": "closestInAimCone",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.ProjectileHomingTargeting.Type) -> Scroller2d.ProjectileHomingTargeting",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileHomingTargeting",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting",
+                    "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileHomingTargeting",
+                        "printedName": "Scroller2d.ProjectileHomingTargeting",
+                        "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d25ProjectileHomingTargetingO16closestInAimConeyA2CmF",
+            "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO16closestInAimConeyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "selected",
+            "printedName": "selected",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.ProjectileHomingTargeting.Type) -> Scroller2d.ProjectileHomingTargeting",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileHomingTargeting",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting",
+                    "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileHomingTargeting",
+                        "printedName": "Scroller2d.ProjectileHomingTargeting",
+                        "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d25ProjectileHomingTargetingO8selectedyA2CmF",
+            "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO8selectedyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "custom",
+            "printedName": "custom",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Scroller2d.ProjectileHomingTargeting.Type) -> Scroller2d.ProjectileHomingTargeting",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileHomingTargeting",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting",
+                    "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileHomingTargeting",
+                        "printedName": "Scroller2d.ProjectileHomingTargeting",
+                        "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:10Scroller2d25ProjectileHomingTargetingO6customyA2CmF",
+            "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO6customyA2CmF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Scroller2d.ProjectileHomingTargeting?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileHomingTargeting",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting",
+                    "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Scroller2d25ProjectileHomingTargetingO8rawValueACSgSS_tcfc",
+            "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO8rawValueACSgSS_tcfc",
+            "moduleName": "Scroller2d",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d25ProjectileHomingTargetingO8rawValueSSvp",
+            "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO8rawValueSSvp",
+            "moduleName": "Scroller2d",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d25ProjectileHomingTargetingO8rawValueSSvg",
+                "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO8rawValueSSvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "allCases",
+            "printedName": "allCases",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Scroller2d.ProjectileHomingTargeting]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileHomingTargeting",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting",
+                    "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d25ProjectileHomingTargetingO8allCasesSayACGvpZ",
+            "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO8allCasesSayACGvpZ",
+            "moduleName": "Scroller2d",
+            "static": true,
+            "implicit": true,
+            "declAttributes": [
+              "Nonisolated"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Scroller2d.ProjectileHomingTargeting]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileHomingTargeting",
+                        "printedName": "Scroller2d.ProjectileHomingTargeting",
+                        "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d25ProjectileHomingTargetingO8allCasesSayACGvgZ",
+                "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO8allCasesSayACGvgZ",
+                "moduleName": "Scroller2d",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:10Scroller2d25ProjectileHomingTargetingO",
+        "mangledName": "$s10Scroller2d25ProjectileHomingTargetingO",
+        "moduleName": "Scroller2d",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "String",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "CaseIterable",
+            "printedName": "CaseIterable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "AllCases",
+                "printedName": "AllCases",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Scroller2d.ProjectileHomingTargeting]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileHomingTargeting",
+                        "printedName": "Scroller2d.ProjectileHomingTargeting",
+                        "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s12CaseIterableP",
+            "mangledName": "$ss12CaseIterableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
           },
           {
             "kind": "Conformance",
@@ -83567,240 +84306,6 @@
       },
       {
         "kind": "TypeDecl",
-        "name": "RangedAttackTargeting",
-        "printedName": "RangedAttackTargeting",
-        "children": [
-          {
-            "kind": "Var",
-            "name": "horizontal",
-            "printedName": "horizontal",
-            "children": [
-              {
-                "kind": "TypeFunc",
-                "name": "Function",
-                "printedName": "(Scroller2d.RangedAttackTargeting.Type) -> Scroller2d.RangedAttackTargeting",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "RangedAttackTargeting",
-                    "printedName": "Scroller2d.RangedAttackTargeting",
-                    "usr": "s:10Scroller2d21RangedAttackTargetingO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Metatype",
-                    "printedName": "Scroller2d.RangedAttackTargeting.Type",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "RangedAttackTargeting",
-                        "printedName": "Scroller2d.RangedAttackTargeting",
-                        "usr": "s:10Scroller2d21RangedAttackTargetingO"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "declKind": "EnumElement",
-            "usr": "s:10Scroller2d21RangedAttackTargetingO10horizontalyA2CmF",
-            "mangledName": "$s10Scroller2d21RangedAttackTargetingO10horizontalyA2CmF",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "RawDocComment"
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "radial",
-            "printedName": "radial",
-            "children": [
-              {
-                "kind": "TypeFunc",
-                "name": "Function",
-                "printedName": "(Scroller2d.RangedAttackTargeting.Type) -> Scroller2d.RangedAttackTargeting",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "RangedAttackTargeting",
-                    "printedName": "Scroller2d.RangedAttackTargeting",
-                    "usr": "s:10Scroller2d21RangedAttackTargetingO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Metatype",
-                    "printedName": "Scroller2d.RangedAttackTargeting.Type",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "RangedAttackTargeting",
-                        "printedName": "Scroller2d.RangedAttackTargeting",
-                        "usr": "s:10Scroller2d21RangedAttackTargetingO"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "declKind": "EnumElement",
-            "usr": "s:10Scroller2d21RangedAttackTargetingO6radialyA2CmF",
-            "mangledName": "$s10Scroller2d21RangedAttackTargetingO6radialyA2CmF",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "RawDocComment"
-            ]
-          },
-          {
-            "kind": "Constructor",
-            "name": "init",
-            "printedName": "init(rawValue:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Scroller2d.RangedAttackTargeting?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "RangedAttackTargeting",
-                    "printedName": "Scroller2d.RangedAttackTargeting",
-                    "usr": "s:10Scroller2d21RangedAttackTargetingO"
-                  }
-                ],
-                "usr": "s:Sq"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Constructor",
-            "usr": "s:10Scroller2d21RangedAttackTargetingO8rawValueACSgSS_tcfc",
-            "mangledName": "$s10Scroller2d21RangedAttackTargetingO8rawValueACSgSS_tcfc",
-            "moduleName": "Scroller2d",
-            "implicit": true,
-            "init_kind": "Designated"
-          },
-          {
-            "kind": "Var",
-            "name": "rawValue",
-            "printedName": "rawValue",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:10Scroller2d21RangedAttackTargetingO8rawValueSSvp",
-            "mangledName": "$s10Scroller2d21RangedAttackTargetingO8rawValueSSvp",
-            "moduleName": "Scroller2d",
-            "implicit": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:10Scroller2d21RangedAttackTargetingO8rawValueSSvg",
-                "mangledName": "$s10Scroller2d21RangedAttackTargetingO8rawValueSSvg",
-                "moduleName": "Scroller2d",
-                "implicit": true,
-                "accessorKind": "get"
-              }
-            ]
-          }
-        ],
-        "declKind": "Enum",
-        "usr": "s:10Scroller2d21RangedAttackTargetingO",
-        "mangledName": "$s10Scroller2d21RangedAttackTargetingO",
-        "moduleName": "Scroller2d",
-        "declAttributes": [
-          "AccessControl",
-          "RawDocComment"
-        ],
-        "enumRawTypeName": "String",
-        "conformances": [
-          {
-            "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Equatable",
-            "printedName": "Equatable",
-            "usr": "s:SQ",
-            "mangledName": "$sSQ"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Hashable",
-            "printedName": "Hashable",
-            "usr": "s:SH",
-            "mangledName": "$sSH"
-          },
-          {
-            "kind": "Conformance",
-            "name": "RawRepresentable",
-            "printedName": "RawRepresentable",
-            "children": [
-              {
-                "kind": "TypeWitness",
-                "name": "RawValue",
-                "printedName": "RawValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ]
-              }
-            ],
-            "usr": "s:SY",
-            "mangledName": "$sSY"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Decodable",
-            "printedName": "Decodable",
-            "usr": "s:Se",
-            "mangledName": "$sSe"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Encodable",
-            "printedName": "Encodable",
-            "usr": "s:SE",
-            "mangledName": "$sSE"
-          }
-        ]
-      },
-      {
-        "kind": "TypeDecl",
         "name": "RangedAttackProperties",
         "printedName": "RangedAttackProperties",
         "children": [
@@ -84699,179 +85204,33 @@
       },
       {
         "kind": "TypeDecl",
-        "name": "ProjectileFlight",
-        "printedName": "ProjectileFlight",
+        "name": "ProjectileImpact",
+        "printedName": "ProjectileImpact",
         "children": [
           {
             "kind": "Var",
-            "name": "ballistic",
-            "printedName": "ballistic",
-            "children": [
-              {
-                "kind": "TypeFunc",
-                "name": "Function",
-                "printedName": "(Scroller2d.ProjectileFlight.Type) -> Scroller2d.ProjectileFlight",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ProjectileFlight",
-                    "printedName": "Scroller2d.ProjectileFlight",
-                    "usr": "s:10Scroller2d16ProjectileFlightO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Metatype",
-                    "printedName": "Scroller2d.ProjectileFlight.Type",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "ProjectileFlight",
-                        "printedName": "Scroller2d.ProjectileFlight",
-                        "usr": "s:10Scroller2d16ProjectileFlightO"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "declKind": "EnumElement",
-            "usr": "s:10Scroller2d16ProjectileFlightO9ballisticyA2CmF",
-            "mangledName": "$s10Scroller2d16ProjectileFlightO9ballisticyA2CmF",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "RawDocComment"
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "straight",
-            "printedName": "straight",
-            "children": [
-              {
-                "kind": "TypeFunc",
-                "name": "Function",
-                "printedName": "(Scroller2d.ProjectileFlight.Type) -> Scroller2d.ProjectileFlight",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ProjectileFlight",
-                    "printedName": "Scroller2d.ProjectileFlight",
-                    "usr": "s:10Scroller2d16ProjectileFlightO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Metatype",
-                    "printedName": "Scroller2d.ProjectileFlight.Type",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "ProjectileFlight",
-                        "printedName": "Scroller2d.ProjectileFlight",
-                        "usr": "s:10Scroller2d16ProjectileFlightO"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "declKind": "EnumElement",
-            "usr": "s:10Scroller2d16ProjectileFlightO8straightyA2CmF",
-            "mangledName": "$s10Scroller2d16ProjectileFlightO8straightyA2CmF",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "RawDocComment"
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "powered",
-            "printedName": "powered",
-            "children": [
-              {
-                "kind": "TypeFunc",
-                "name": "Function",
-                "printedName": "(Scroller2d.ProjectileFlight.Type) -> Scroller2d.ProjectileFlight",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ProjectileFlight",
-                    "printedName": "Scroller2d.ProjectileFlight",
-                    "usr": "s:10Scroller2d16ProjectileFlightO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Metatype",
-                    "printedName": "Scroller2d.ProjectileFlight.Type",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "ProjectileFlight",
-                        "printedName": "Scroller2d.ProjectileFlight",
-                        "usr": "s:10Scroller2d16ProjectileFlightO"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "declKind": "EnumElement",
-            "usr": "s:10Scroller2d16ProjectileFlightO7poweredyA2CmF",
-            "mangledName": "$s10Scroller2d16ProjectileFlightO7poweredyA2CmF",
-            "moduleName": "Scroller2d",
-            "declAttributes": [
-              "RawDocComment"
-            ]
-          },
-          {
-            "kind": "Constructor",
-            "name": "init",
-            "printedName": "init(rawValue:)",
+            "name": "projectile",
+            "printedName": "projectile",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Scroller2d.ProjectileFlight?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ProjectileFlight",
-                    "printedName": "Scroller2d.ProjectileFlight",
-                    "usr": "s:10Scroller2d16ProjectileFlightO"
-                  }
-                ],
-                "usr": "s:Sq"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Constructor",
-            "usr": "s:10Scroller2d16ProjectileFlightO8rawValueACSgSS_tcfc",
-            "mangledName": "$s10Scroller2d16ProjectileFlightO8rawValueACSgSS_tcfc",
-            "moduleName": "Scroller2d",
-            "implicit": true,
-            "init_kind": "Designated"
-          },
-          {
-            "kind": "Var",
-            "name": "rawValue",
-            "printedName": "rawValue",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
+                "name": "SKSpriteNodeSharedBase",
+                "printedName": "Scroller2d.SKSpriteNodeSharedBase",
+                "usr": "c:@M@Scroller2d@objc(cs)SKSpriteNodeSharedBase"
               }
             ],
             "declKind": "Var",
-            "usr": "s:10Scroller2d16ProjectileFlightO8rawValueSSvp",
-            "mangledName": "$s10Scroller2d16ProjectileFlightO8rawValueSSvp",
+            "usr": "s:10Scroller2d16ProjectileImpactV10projectileAA22SKSpriteNodeSharedBaseCvp",
+            "mangledName": "$s10Scroller2d16ProjectileImpactV10projectileAA22SKSpriteNodeSharedBaseCvp",
             "moduleName": "Scroller2d",
-            "implicit": true,
+            "declAttributes": [
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
             "accessors": [
               {
                 "kind": "Accessor",
@@ -84880,30 +85239,314 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
+                    "name": "SKSpriteNodeSharedBase",
+                    "printedName": "Scroller2d.SKSpriteNodeSharedBase",
+                    "usr": "c:@M@Scroller2d@objc(cs)SKSpriteNodeSharedBase"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:10Scroller2d16ProjectileFlightO8rawValueSSvg",
-                "mangledName": "$s10Scroller2d16ProjectileFlightO8rawValueSSvg",
+                "usr": "s:10Scroller2d16ProjectileImpactV10projectileAA22SKSpriteNodeSharedBaseCvg",
+                "mangledName": "$s10Scroller2d16ProjectileImpactV10projectileAA22SKSpriteNodeSharedBaseCvg",
                 "moduleName": "Scroller2d",
                 "implicit": true,
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Var",
+            "name": "owner",
+            "printedName": "owner",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SpriteKit.SKNode?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SKNode",
+                    "printedName": "SpriteKit.SKNode",
+                    "usr": "c:objc(cs)SKNode"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileImpactV5ownerSo6SKNodeCSgvp",
+            "mangledName": "$s10Scroller2d16ProjectileImpactV5ownerSo6SKNodeCSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "SpriteKit.SKNode?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SKNode",
+                        "printedName": "SpriteKit.SKNode",
+                        "usr": "c:objc(cs)SKNode"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileImpactV5ownerSo6SKNodeCSgvg",
+                "mangledName": "$s10Scroller2d16ProjectileImpactV5ownerSo6SKNodeCSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "target",
+            "printedName": "target",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SKNode",
+                "printedName": "SpriteKit.SKNode",
+                "usr": "c:objc(cs)SKNode"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileImpactV6targetSo6SKNodeCvp",
+            "mangledName": "$s10Scroller2d16ProjectileImpactV6targetSo6SKNodeCvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SKNode",
+                    "printedName": "SpriteKit.SKNode",
+                    "usr": "c:objc(cs)SKNode"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileImpactV6targetSo6SKNodeCvg",
+                "mangledName": "$s10Scroller2d16ProjectileImpactV6targetSo6SKNodeCvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "point",
+            "printedName": "point",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGPoint",
+                "printedName": "CoreFoundation.CGPoint",
+                "usr": "c:@S@CGPoint"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileImpactV5pointSo7CGPointVvp",
+            "mangledName": "$s10Scroller2d16ProjectileImpactV5pointSo7CGPointVvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGPoint",
+                    "printedName": "CoreFoundation.CGPoint",
+                    "usr": "c:@S@CGPoint"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileImpactV5pointSo7CGPointVvg",
+                "mangledName": "$s10Scroller2d16ProjectileImpactV5pointSo7CGPointVvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "reachedHitLimit",
+            "printedName": "reachedHitLimit",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Bool?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileImpactV15reachedHitLimitSbSgvp",
+            "mangledName": "$s10Scroller2d16ProjectileImpactV15reachedHitLimitSbSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Bool?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileImpactV15reachedHitLimitSbSgvg",
+                "mangledName": "$s10Scroller2d16ProjectileImpactV15reachedHitLimitSbSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isSplash",
+            "printedName": "isSplash",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileImpactV8isSplashSbvp",
+            "mangledName": "$s10Scroller2d16ProjectileImpactV8isSplashSbvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileImpactV8isSplashSbvg",
+                "mangledName": "$s10Scroller2d16ProjectileImpactV8isSplashSbvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "consume",
+            "printedName": "consume()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Scroller2d16ProjectileImpactV7consumeyyF",
+            "mangledName": "$s10Scroller2d16ProjectileImpactV7consumeyyF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
           }
         ],
-        "declKind": "Enum",
-        "usr": "s:10Scroller2d16ProjectileFlightO",
-        "mangledName": "$s10Scroller2d16ProjectileFlightO",
+        "declKind": "Struct",
+        "usr": "s:10Scroller2d16ProjectileImpactV",
+        "mangledName": "$s10Scroller2d16ProjectileImpactV",
         "moduleName": "Scroller2d",
         "declAttributes": [
           "AccessControl",
+          "Custom",
           "RawDocComment"
         ],
-        "enumRawTypeName": "String",
         "conformances": [
           {
             "kind": "Conformance",
@@ -84914,13 +85557,6 @@
           },
           {
             "kind": "Conformance",
-            "name": "Equatable",
-            "printedName": "Equatable",
-            "usr": "s:SQ",
-            "mangledName": "$sSQ"
-          },
-          {
-            "kind": "Conformance",
             "name": "Escapable",
             "printedName": "Escapable",
             "usr": "s:s9EscapableP",
@@ -84928,46 +85564,10 @@
           },
           {
             "kind": "Conformance",
-            "name": "Hashable",
-            "printedName": "Hashable",
-            "usr": "s:SH",
-            "mangledName": "$sSH"
-          },
-          {
-            "kind": "Conformance",
-            "name": "RawRepresentable",
-            "printedName": "RawRepresentable",
-            "children": [
-              {
-                "kind": "TypeWitness",
-                "name": "RawValue",
-                "printedName": "RawValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ]
-              }
-            ],
-            "usr": "s:SY",
-            "mangledName": "$sSY"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Decodable",
-            "printedName": "Decodable",
-            "usr": "s:Se",
-            "mangledName": "$sSe"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Encodable",
-            "printedName": "Encodable",
-            "usr": "s:SE",
-            "mangledName": "$sSE"
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
           }
         ]
       },
@@ -84976,6 +85576,117 @@
         "name": "ProjectileImpactProperties",
         "printedName": "ProjectileImpactProperties",
         "children": [
+          {
+            "kind": "Var",
+            "name": "splashRadius",
+            "printedName": "splashRadius",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreGraphics.CGFloat?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d26ProjectileImpactPropertiesV12splashRadius14CoreFoundation7CGFloatVSgvp",
+            "mangledName": "$s10Scroller2d26ProjectileImpactPropertiesV12splashRadius12CoreGraphics7CGFloatVSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d26ProjectileImpactPropertiesV12splashRadius14CoreFoundation7CGFloatVSgvg",
+                "mangledName": "$s10Scroller2d26ProjectileImpactPropertiesV12splashRadius12CoreGraphics7CGFloatVSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d26ProjectileImpactPropertiesV12splashRadius14CoreFoundation7CGFloatVSgvs",
+                "mangledName": "$s10Scroller2d26ProjectileImpactPropertiesV12splashRadius12CoreGraphics7CGFloatVSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d26ProjectileImpactPropertiesV12splashRadius14CoreFoundation7CGFloatVSgvM",
+                "mangledName": "$s10Scroller2d26ProjectileImpactPropertiesV12splashRadius12CoreGraphics7CGFloatVSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
           {
             "kind": "Var",
             "name": "targetMask",
@@ -85388,6 +86099,219 @@
         "declKind": "Struct",
         "usr": "s:10Scroller2d26ProjectileImpactPropertiesV",
         "mangledName": "$s10Scroller2d26ProjectileImpactPropertiesV",
+        "moduleName": "Scroller2d",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ProjectileMuzzle",
+        "printedName": "ProjectileMuzzle",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "offset",
+            "printedName": "offset",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileMuzzleV6offsetSSvp",
+            "mangledName": "$s10Scroller2d16ProjectileMuzzleV6offsetSSvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileMuzzleV6offsetSSvg",
+                "mangledName": "$s10Scroller2d16ProjectileMuzzleV6offsetSSvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileMuzzleV6offsetSSvs",
+                "mangledName": "$s10Scroller2d16ProjectileMuzzleV6offsetSSvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileMuzzleV6offsetSSvM",
+                "mangledName": "$s10Scroller2d16ProjectileMuzzleV6offsetSSvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(offset:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ProjectileMuzzle",
+                "printedName": "Scroller2d.ProjectileMuzzle",
+                "usr": "s:10Scroller2d16ProjectileMuzzleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Scroller2d16ProjectileMuzzleV6offsetACSS_tcfc",
+            "mangledName": "$s10Scroller2d16ProjectileMuzzleV6offsetACSS_tcfc",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ProjectileMuzzle",
+                "printedName": "Scroller2d.ProjectileMuzzle",
+                "usr": "s:10Scroller2d16ProjectileMuzzleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decoder",
+                "printedName": "any Swift.Decoder",
+                "usr": "s:s7DecoderP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Scroller2d16ProjectileMuzzleV4fromACs7Decoder_p_tKcfc",
+            "mangledName": "$s10Scroller2d16ProjectileMuzzleV4fromACs7Decoder_p_tKcfc",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Scroller2d16ProjectileMuzzleV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s10Scroller2d16ProjectileMuzzleV6encode2toys7Encoder_p_tKF",
+            "moduleName": "Scroller2d",
+            "implicit": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:10Scroller2d16ProjectileMuzzleV",
+        "mangledName": "$s10Scroller2d16ProjectileMuzzleV",
         "moduleName": "Scroller2d",
         "declAttributes": [
           "AccessControl",
@@ -86944,6 +87868,1473 @@
           },
           {
             "kind": "Var",
+            "name": "muzzles",
+            "printedName": "muzzles",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Scroller2d.ProjectileMuzzle]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Scroller2d.ProjectileMuzzle]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileMuzzle",
+                        "printedName": "Scroller2d.ProjectileMuzzle",
+                        "usr": "s:10Scroller2d16ProjectileMuzzleV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV7muzzlesSayAA0B6MuzzleVGSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV7muzzlesSayAA0B6MuzzleVGSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "[Scroller2d.ProjectileMuzzle]?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[Scroller2d.ProjectileMuzzle]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "ProjectileMuzzle",
+                            "printedName": "Scroller2d.ProjectileMuzzle",
+                            "usr": "s:10Scroller2d16ProjectileMuzzleV"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV7muzzlesSayAA0B6MuzzleVGSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV7muzzlesSayAA0B6MuzzleVGSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "[Scroller2d.ProjectileMuzzle]?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[Scroller2d.ProjectileMuzzle]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "ProjectileMuzzle",
+                            "printedName": "Scroller2d.ProjectileMuzzle",
+                            "usr": "s:10Scroller2d16ProjectileMuzzleV"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV7muzzlesSayAA0B6MuzzleVGSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV7muzzlesSayAA0B6MuzzleVGSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV7muzzlesSayAA0B6MuzzleVGSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV7muzzlesSayAA0B6MuzzleVGSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "categoryMask",
+            "printedName": "categoryMask",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UInt32?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt32",
+                    "printedName": "Swift.UInt32",
+                    "usr": "s:s6UInt32V"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV12categoryMasks6UInt32VSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV12categoryMasks6UInt32VSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.UInt32?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt32",
+                        "printedName": "Swift.UInt32",
+                        "usr": "s:s6UInt32V"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV12categoryMasks6UInt32VSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV12categoryMasks6UInt32VSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.UInt32?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt32",
+                        "printedName": "Swift.UInt32",
+                        "usr": "s:s6UInt32V"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV12categoryMasks6UInt32VSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV12categoryMasks6UInt32VSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV12categoryMasks6UInt32VSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV12categoryMasks6UInt32VSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "collisionMask",
+            "printedName": "collisionMask",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UInt32?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt32",
+                    "printedName": "Swift.UInt32",
+                    "usr": "s:s6UInt32V"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV13collisionMasks6UInt32VSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV13collisionMasks6UInt32VSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.UInt32?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt32",
+                        "printedName": "Swift.UInt32",
+                        "usr": "s:s6UInt32V"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13collisionMasks6UInt32VSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13collisionMasks6UInt32VSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.UInt32?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt32",
+                        "printedName": "Swift.UInt32",
+                        "usr": "s:s6UInt32V"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13collisionMasks6UInt32VSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13collisionMasks6UInt32VSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13collisionMasks6UInt32VSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13collisionMasks6UInt32VSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "fireInterval",
+            "printedName": "fireInterval",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV12fireIntervalSdSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV12fireIntervalSdSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV12fireIntervalSdSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV12fireIntervalSdSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV12fireIntervalSdSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV12fireIntervalSdSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV12fireIntervalSdSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV12fireIntervalSdSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "automaticFire",
+            "printedName": "automaticFire",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Bool?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV13automaticFireSbSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV13automaticFireSbSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Bool?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13automaticFireSbSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13automaticFireSbSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Bool?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13automaticFireSbSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13automaticFireSbSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13automaticFireSbSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13automaticFireSbSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "gravity",
+            "printedName": "gravity",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreGraphics.CGFloat?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV7gravity14CoreFoundation7CGFloatVSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV7gravity12CoreGraphics7CGFloatVSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV7gravity14CoreFoundation7CGFloatVSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV7gravity12CoreGraphics7CGFloatVSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV7gravity14CoreFoundation7CGFloatVSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV7gravity12CoreGraphics7CGFloatVSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV7gravity14CoreFoundation7CGFloatVSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV7gravity12CoreGraphics7CGFloatVSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "peakScale",
+            "printedName": "peakScale",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreGraphics.CGFloat?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV9peakScale14CoreFoundation7CGFloatVSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV9peakScale12CoreGraphics7CGFloatVSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV9peakScale14CoreFoundation7CGFloatVSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV9peakScale12CoreGraphics7CGFloatVSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV9peakScale14CoreFoundation7CGFloatVSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV9peakScale12CoreGraphics7CGFloatVSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV9peakScale14CoreFoundation7CGFloatVSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV9peakScale12CoreGraphics7CGFloatVSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "scaleDuration",
+            "printedName": "scaleDuration",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV13scaleDurationSdSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV13scaleDurationSdSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13scaleDurationSdSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13scaleDurationSdSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13scaleDurationSdSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13scaleDurationSdSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13scaleDurationSdSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13scaleDurationSdSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "homingTurnRate",
+            "printedName": "homingTurnRate",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreGraphics.CGFloat?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV14homingTurnRate14CoreFoundation7CGFloatVSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV14homingTurnRate12CoreGraphics7CGFloatVSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV14homingTurnRate14CoreFoundation7CGFloatVSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV14homingTurnRate12CoreGraphics7CGFloatVSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV14homingTurnRate14CoreFoundation7CGFloatVSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV14homingTurnRate12CoreGraphics7CGFloatVSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV14homingTurnRate14CoreFoundation7CGFloatVSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV14homingTurnRate12CoreGraphics7CGFloatVSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "homingTargeting",
+            "printedName": "homingTargeting",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Scroller2d.ProjectileHomingTargeting?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileHomingTargeting",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting",
+                    "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV15homingTargetingAA0b6HomingE0OSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV15homingTargetingAA0b6HomingE0OSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileHomingTargeting",
+                        "printedName": "Scroller2d.ProjectileHomingTargeting",
+                        "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV15homingTargetingAA0b6HomingE0OSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV15homingTargetingAA0b6HomingE0OSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Scroller2d.ProjectileHomingTargeting?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProjectileHomingTargeting",
+                        "printedName": "Scroller2d.ProjectileHomingTargeting",
+                        "usr": "s:10Scroller2d25ProjectileHomingTargetingO"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV15homingTargetingAA0b6HomingE0OSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV15homingTargetingAA0b6HomingE0OSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV15homingTargetingAA0b6HomingE0OSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV15homingTargetingAA0b6HomingE0OSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "homingAcquisitionRange",
+            "printedName": "homingAcquisitionRange",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreGraphics.CGFloat?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV22homingAcquisitionRange14CoreFoundation7CGFloatVSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV22homingAcquisitionRange12CoreGraphics7CGFloatVSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV22homingAcquisitionRange14CoreFoundation7CGFloatVSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV22homingAcquisitionRange12CoreGraphics7CGFloatVSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV22homingAcquisitionRange14CoreFoundation7CGFloatVSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV22homingAcquisitionRange12CoreGraphics7CGFloatVSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV22homingAcquisitionRange14CoreFoundation7CGFloatVSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV22homingAcquisitionRange12CoreGraphics7CGFloatVSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "homingAimCone",
+            "printedName": "homingAimCone",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreGraphics.CGFloat?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV13homingAimCone14CoreFoundation7CGFloatVSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV13homingAimCone12CoreGraphics7CGFloatVSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13homingAimCone14CoreFoundation7CGFloatVSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13homingAimCone12CoreGraphics7CGFloatVSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13homingAimCone14CoreFoundation7CGFloatVSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13homingAimCone12CoreGraphics7CGFloatVSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV13homingAimCone14CoreFoundation7CGFloatVSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV13homingAimCone12CoreGraphics7CGFloatVSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "homingReacquire",
+            "printedName": "homingReacquire",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Bool?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d20ProjectilePropertiesV15homingReacquireSbSgvp",
+            "mangledName": "$s10Scroller2d20ProjectilePropertiesV15homingReacquireSbSgvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Bool?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV15homingReacquireSbSgvg",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV15homingReacquireSbSgvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Bool?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV15homingReacquireSbSgvs",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV15homingReacquireSbSgvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV15homingReacquireSbSgvM",
+                "mangledName": "$s10Scroller2d20ProjectilePropertiesV15homingReacquireSbSgvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "extraProperties",
             "printedName": "extraProperties",
             "children": [
@@ -87137,7 +89528,8 @@
         "mangledName": "$s10Scroller2d20ProjectilePropertiesV",
         "moduleName": "Scroller2d",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "conformances": [
           {
@@ -96449,6 +98841,405 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "Scroller2d"
+      },
+      {
+        "kind": "Import",
+        "name": "SpriteKit",
+        "printedName": "SpriteKit",
+        "declKind": "Import",
+        "moduleName": "Scroller2d"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ProjectileWeapon",
+        "printedName": "ProjectileWeapon",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "projectile",
+            "printedName": "projectile",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ProjectileProperties",
+                "printedName": "Scroller2d.ProjectileProperties",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileWeaponC10projectileAA0B10PropertiesVvp",
+            "mangledName": "$s10Scroller2d16ProjectileWeaponC10projectileAA0B10PropertiesVvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProjectileProperties",
+                    "printedName": "Scroller2d.ProjectileProperties",
+                    "usr": "s:10Scroller2d20ProjectilePropertiesV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileWeaponC10projectileAA0B10PropertiesVvg",
+                "mangledName": "$s10Scroller2d16ProjectileWeaponC10projectileAA0B10PropertiesVvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "automaticFire",
+            "printedName": "automaticFire",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Scroller2d16ProjectileWeaponC13automaticFireSbvp",
+            "mangledName": "$s10Scroller2d16ProjectileWeaponC13automaticFireSbvp",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileWeaponC13automaticFireSbvg",
+                "mangledName": "$s10Scroller2d16ProjectileWeaponC13automaticFireSbvg",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileWeaponC13automaticFireSbvs",
+                "mangledName": "$s10Scroller2d16ProjectileWeaponC13automaticFireSbvs",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Scroller2d16ProjectileWeaponC13automaticFireSbvM",
+                "mangledName": "$s10Scroller2d16ProjectileWeaponC13automaticFireSbvM",
+                "moduleName": "Scroller2d",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(projectile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ProjectileWeapon",
+                "printedName": "Scroller2d.ProjectileWeapon",
+                "usr": "s:10Scroller2d16ProjectileWeaponC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProjectileProperties",
+                "printedName": "Scroller2d.ProjectileProperties",
+                "usr": "s:10Scroller2d20ProjectilePropertiesV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Scroller2d16ProjectileWeaponC10projectileAcA0B10PropertiesV_tcfc",
+            "mangledName": "$s10Scroller2d16ProjectileWeaponC10projectileAcA0B10PropertiesV_tcfc",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "update",
+            "printedName": "update(at:triggerHeld:in:owner:parent:rotation:selectedTarget:candidates:acquireTarget:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AppSharedSceneBase",
+                "printedName": "Scroller2d.AppSharedSceneBase",
+                "usr": "c:@M@Scroller2d@objc(cs)AppSharedSceneBase"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SKNode",
+                "printedName": "SpriteKit.SKNode",
+                "usr": "c:objc(cs)SKNode"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SKNode",
+                "printedName": "SpriteKit.SKNode",
+                "usr": "c:objc(cs)SKNode"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:14CoreFoundation7CGFloatV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SpriteKit.SKNode?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SKNode",
+                    "printedName": "SpriteKit.SKNode",
+                    "usr": "c:objc(cs)SKNode"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(() -> [SpriteKit.SKNode])?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "() -> [SpriteKit.SKNode]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[SpriteKit.SKNode]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SKNode",
+                            "printedName": "SpriteKit.SKNode",
+                            "usr": "c:objc(cs)SKNode"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(() -> SpriteKit.SKNode?)?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "() -> SpriteKit.SKNode?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "SpriteKit.SKNode?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SKNode",
+                            "printedName": "SpriteKit.SKNode",
+                            "usr": "c:objc(cs)SKNode"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Scroller2d16ProjectileWeaponC6update2at11triggerHeld2in5owner6parent8rotation14selectedTarget10candidates07acquireM0SiSd_SbAA18AppSharedSceneBaseCSo6SKNodeCAQ14CoreFoundation7CGFloatVAQSgSayAQGycSgAUycSgtF",
+            "mangledName": "$s10Scroller2d16ProjectileWeaponC6update2at11triggerHeld2in5owner6parent8rotation14selectedTarget10candidates07acquireM0SiSd_SbAA18AppSharedSceneBaseCSo6SKNodeCAQ12CoreGraphics7CGFloatVAQSgSayAQGycSgAUycSgtF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "AccessControl",
+              "DiscardableResult",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "reset",
+            "printedName": "reset()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Scroller2d16ProjectileWeaponC5resetyyF",
+            "mangledName": "$s10Scroller2d16ProjectileWeaponC5resetyyF",
+            "moduleName": "Scroller2d",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:10Scroller2d16ProjectileWeaponC",
+        "mangledName": "$s10Scroller2d16ProjectileWeaponC",
+        "moduleName": "Scroller2d",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "Custom",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
         "kind": "TypeDecl",
         "name": "CaseIterable",
         "printedName": "CaseIterable",
@@ -103155,16 +105946,16 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/tmp\/scroller-input.bNWFYs\/device-obj\/Scroller2d.build\/Release-iphoneos\/Scroller2d.build\/DerivedSources\/EmbeddedReleaseHistory.swift",
+      "filePath": "\/tmp\/skypirates-projectile-override.pzHB0s\/iphoneos-obj\/Scroller2d.build\/Release-iphoneos\/Scroller2d.build\/DerivedSources\/EmbeddedReleaseHistory.swift",
       "kind": "StringLiteral",
       "offset": 168,
-      "length": 4026,
-      "value": "\"djEuMTAuMDAKLSBJbml0aWFsIFJlbGVhc2Ugb2YgQXBpCgp2MS4yMC4wMAotIFVwZGF0ZWQgQXBpIHdpdGggZm9sbG93aW5nIGNoYW5nZXM6CiAgICAxLiBJbnRlcm5hbCBjaGFuZ2VzIHRvIG9iamVjdHMgdG8gc3VwcG9ydCBBcHBsZSBJbnRlbGxpZ2VuY2UuCiAgICAyLiBBZGRlZCB0YXJnZXREaXN0YW5jZXMgb2JqZWN0IHR5cGUgaW4gT2JzdGFjbGVzIHRvIGFsbG93IGFuIG9ic3RhY2xlIHRvIGRldGVybWluZSBhY3Rpb24gYWdhaW5zdCBjaGFyYWN0ZXIuCiAgICAzLiBNaW5vciBkb2N1bWVudGF0aW9uIHVwZGF0ZXMuCgp2MS4yMS4wMAotIFVwZGF0ZWQgQXBpIHdpdGggZm9sbG93aW5nIGNoYW5nZXM6CiAgICAxLiBJbnRlcm5hbCBjaGFuZ2VzIHRvIG9iamVjdHMgdG8gc3VwcG9ydCBTY3JvbGxlcjJkIC0gTGV2ZWxFZGl0b3IuCiAgICAyLiBSZW1vdmVkIGZsaXBJbWFnZSBmcm9tIEFuaW1hdGlvblByb3BlcnR5LgoKdjEuMjIuMDAKLSBVcGRhdGVkIEFwaSB3aXRoIGZvbGxvd2luZyBjaGFuZ2VzOgogICAgMS4gQ2hhbmdlcyB0byBvYmplY3RzLCBHYW1lU291bmQgYW5kIFByb2plY3RpbGVQcm9wZXJ0aWVzLCB0byB1bmlxdWVseSBkZWZpbmUgcHJvcGVydHkgdHlwZS4KICAgIDIuIFVwZGF0ZWQgZG9jdW1lbnRhdGlvbiBmb3IgdGhlIG5hbWluZyBjaGFuZ2VzIGZvciB0aGUgcHJvcGVydGllcy4KICAgIDMuIEdhbWVTb3VuZDogcmVuYW1lZCBmaWxlRXh0ZW5zaW9uIHRvIHNvdW5kRXh0ZW5zaW9uLgogICAgNC4gRW51bTogcmVuYW1lZCBmaWxlRXh0ZW5zaW9uIHRvIHNvdW5kRXh0ZW5zaW9uLgogICAgNS4gRW51bTogcmVuYW1lZCBzb3VuZEJpdGVUeXBlIHRvIHNvdW5kVHlwZS4gCgp2MS4yMy4wMAotIFVwZGF0ZWQgQXBpIHdpdGggZm9sbG93aW5nIGNoYW5nZXM6CiAgICAxLiBDaGFuZ2VzIHRvIG9iamVjdHMsIENoYXJhY3RlckxldmVsSXRlbSwgT2JzdGFjbGVMZXZlbEl0ZW0gYW5kIFdpbmRvd0l0ZW0sIHRvIHN1cHBvcnQgRXF1YXRhYmxlLgogICAgMi4gQWRkZWQgdHlwZSBtZXRhZGF0YSB0byBMZXZlbEVuZERhdGEgYW5kIFdpbmRvd0l0ZW0gb2JqZWN0cy4gQWRkaXRpb25hbGx5LCBhZGRlZCBpZCBmb3IgZWFjaCBvYmplY3QuCiAgICAzLiBVcGRhdGVkIERldmljZU5hbWUgRW51bSB0byBpbmNsdWRlIGlQaG9uZSAxOCBhbmQgaVBob25lIER1byBkZWZpbml0aW9ucy4KCnYxLjI0LjAwCi0gVXBkYXRlZCBBcGkgd2l0aCBmb2xsb3dpbmcgY2hhbmdlOgogICAgMS4gTWlub3IgZGVmZWN0IGZpeGVzLgoKdjEuMzAuMDAKLSBVcGRhdGVkIEFwaSB3aXRoIGZvbGxvd2luZyBjaGFuZ2VzOgogICAgMS4gQWRkZWQgaGVscGVycyBMZXZlbEFzc2VtYmx5SGVscGVyLCBDYW1lcmFGb2xsb3dIZWxwZXIsIGFuZCBHcm91bmRDcmVhdGlvbkhlbHBlci4KCnYxLjMxLjAwCi0gVXBkYXRlZCBBcGkgd2l0aCBmb2xsb3dpbmcgY2hhbmdlczoKICAgIDEuIENoYW5nZSB0byB0aGUgb2JqZWN0IEdyb3VuZFNlY3Rpb24sIGFkZGluZyBBbmltYXRpb25Qcm9wZXJ0eSBhbmQgQ29sbGlzaW9uRGV0ZWN0aW9uIGRpY3Rpb25hcmllcy4KICAgIDIuIEFkZGVkIGhlbHBlciBDcmVhdGVHcm91bmRDb2xsaXNpb25IZWxwZXIuCgp2MS40MC4wMAotIFVwZGF0ZWQgQXBpIHdpdGggZm9sbG93aW5nIGNoYW5nZXM6CiAgICAxLiBBZGRlZCBjbGltYmFibGUgb2JzdGFjbGVzIHdpdGggaGVybyBncmFiYmluZywgY2xpbWJpbmcsIGFuZCBtb21lbnR1bS1wcmVzZXJ2aW5nIGp1bXAgcmVsZWFzZXMgZm9yIHJvcGVzLCB2aW5lcywgY2hhaW5zLCBhbmQgcG9sZXMuCiAgICAyLiBBZGRlZCBjbGltYmFibGUgYXR0YWNobWVudCBldmVudHMgZm9yIGdyYWJzLCBqdW1wIHJlbGVhc2VzLCBhbmQgZm9yY2VkIGRldGFjaGVzLiBSZWxlYXNlcyByZXBvcnQgdGhlIHNwYW4gYW5kIGluaGVyaXRlZCBhbmQgbGF1bmNoIHZlbG9jaXRpZXMuCiAgICAzLiBBZGRlZCB0aGUgb3B0aW9uYWwgcG9zdC1hY3Rpb24gc2NlbmUgZGVsZWdhdGUgaG9vaywgYGRpZEV2YWx1YXRlU2NlbmVBY3Rpb25zKClgLCBmb3IgZ2FtZXBsYXkgYW5kIGV2ZW50cyBiZWZvcmUgcGh5c2ljcyBzaW11bGF0aW9uLgogICAgNC4gQWRkZWQgaW5kZXhlZCBhbmNob3JzIGFuZCBvcHRpb25hbCB3YWxrYWJpbGl0eSBmb3IgdHdvLWFuY2hvciBzZWdtZW50ZWQgYnJpZGdlcywgd2l0aCBhIG1vdmluZyBkZWNrIGhlaWdodCBxdWVyeS4KICAgIDUuIEFkZGVkIG9wdC1pbiB0aW1lZCBlbmVteSBhdHRhY2tzIHdpdGggdGFyZ2V0IGNoZWNrcywgY29vbGRvd25zLCBhbmQgc3RyYWlnaHQgb3IgcG93ZXJlZCBwcm9qZWN0aWxlIGZsaWdodC4KICAgIDYuIEFkZGVkIGNvbmZpZ3VyYWJsZSBwcm9qZWN0aWxlIGltcGFjdHMgd2l0aCBoaXQgY291bnRpbmcsIGNvbnN1bXB0aW9uLCBhbmQgYSBwb3N0LXBoeXNpY3Mgc2NlbmUgZXZlbnQuCiAgICA3LiBBZGRlZCByYWRpYWwgdGFyZ2V0aW5nIGFuZCBhIHJldXNhYmxlIHJhbmdlZCBhdHRhY2sgY29udHJvbGxlciBmb3IgY3VzdG9tIHNob290ZXJzLgogICAgOC4gQWRkZWQgYExpYnJhcnlWZXJzaW9uLmdldFJlbGVhc2VIaXN0b3J5KClgIHRvIHJlYWQgdGhlIGxpbmtlZCBidWlsZOKAmXMgcmVsZWFzZSBub3RlcyBhcyBNYXJrZG93bi4KCnYxLjQxLjAwCi0gVXBkYXRlZCBBcGkgd2l0aCBmb2xsb3dpbmcgY2hhbmdlczoKICAgIDEuIENoYW5nZSB0byBsaWNlbnNpbmcgbW9kZWwgZm9yIFNjcm9sbGVyMmQgc29sdXRpb24gdG8gYmUgc2ltcGxlciBhbmQgZWFzaWVyIHRvIHVuZGVyc3RhbmQuCgp2MS40Mi4wMAotIEFkZGVkIG9wdGlvbmFsIGBleHRyYVByb3BlcnRpZXNgIG1ldGFkYXRhIHRvIGBDb2luYCwgYEFydGlmYWN0YCwgYFNoaWVsZGAsIGBDaGVja1BvaW50TG9jYXRpb25gLCBgQW5pbWF0aW9uUHJvcGVydHlgLCBgQ3ljbGVFbmRQcm9wZXJ0aWVzYCwgYFByb2plY3RpbGVQcm9wZXJ0aWVzYCwgYExldmVsRW5kRGF0YWAsIGFuZCBgV2luZG93SXRlbWAuIEVhY2ggZW50cnkgc3RvcmVzIGEgY3VzdG9tIHN0cmluZyBuYW1lIGFuZCB2YWx1ZS4K\""
+      "length": 4734,
+      "value": "\"djEuMTAuMDAKLSBJbml0aWFsIFJlbGVhc2Ugb2YgQXBpCgp2MS4yMC4wMAotIFVwZGF0ZWQgQXBpIHdpdGggZm9sbG93aW5nIGNoYW5nZXM6CiAgICAxLiBJbnRlcm5hbCBjaGFuZ2VzIHRvIG9iamVjdHMgdG8gc3VwcG9ydCBBcHBsZSBJbnRlbGxpZ2VuY2UuCiAgICAyLiBBZGRlZCB0YXJnZXREaXN0YW5jZXMgb2JqZWN0IHR5cGUgaW4gT2JzdGFjbGVzIHRvIGFsbG93IGFuIG9ic3RhY2xlIHRvIGRldGVybWluZSBhY3Rpb24gYWdhaW5zdCBjaGFyYWN0ZXIuCiAgICAzLiBNaW5vciBkb2N1bWVudGF0aW9uIHVwZGF0ZXMuCgp2MS4yMS4wMAotIFVwZGF0ZWQgQXBpIHdpdGggZm9sbG93aW5nIGNoYW5nZXM6CiAgICAxLiBJbnRlcm5hbCBjaGFuZ2VzIHRvIG9iamVjdHMgdG8gc3VwcG9ydCBTY3JvbGxlcjJkIC0gTGV2ZWxFZGl0b3IuCiAgICAyLiBSZW1vdmVkIGZsaXBJbWFnZSBmcm9tIEFuaW1hdGlvblByb3BlcnR5LgoKdjEuMjIuMDAKLSBVcGRhdGVkIEFwaSB3aXRoIGZvbGxvd2luZyBjaGFuZ2VzOgogICAgMS4gQ2hhbmdlcyB0byBvYmplY3RzLCBHYW1lU291bmQgYW5kIFByb2plY3RpbGVQcm9wZXJ0aWVzLCB0byB1bmlxdWVseSBkZWZpbmUgcHJvcGVydHkgdHlwZS4KICAgIDIuIFVwZGF0ZWQgZG9jdW1lbnRhdGlvbiBmb3IgdGhlIG5hbWluZyBjaGFuZ2VzIGZvciB0aGUgcHJvcGVydGllcy4KICAgIDMuIEdhbWVTb3VuZDogcmVuYW1lZCBmaWxlRXh0ZW5zaW9uIHRvIHNvdW5kRXh0ZW5zaW9uLgogICAgNC4gRW51bTogcmVuYW1lZCBmaWxlRXh0ZW5zaW9uIHRvIHNvdW5kRXh0ZW5zaW9uLgogICAgNS4gRW51bTogcmVuYW1lZCBzb3VuZEJpdGVUeXBlIHRvIHNvdW5kVHlwZS4gCgp2MS4yMy4wMAotIFVwZGF0ZWQgQXBpIHdpdGggZm9sbG93aW5nIGNoYW5nZXM6CiAgICAxLiBDaGFuZ2VzIHRvIG9iamVjdHMsIENoYXJhY3RlckxldmVsSXRlbSwgT2JzdGFjbGVMZXZlbEl0ZW0gYW5kIFdpbmRvd0l0ZW0sIHRvIHN1cHBvcnQgRXF1YXRhYmxlLgogICAgMi4gQWRkZWQgdHlwZSBtZXRhZGF0YSB0byBMZXZlbEVuZERhdGEgYW5kIFdpbmRvd0l0ZW0gb2JqZWN0cy4gQWRkaXRpb25hbGx5LCBhZGRlZCBpZCBmb3IgZWFjaCBvYmplY3QuCiAgICAzLiBVcGRhdGVkIERldmljZU5hbWUgRW51bSB0byBpbmNsdWRlIGlQaG9uZSAxOCBhbmQgaVBob25lIER1byBkZWZpbml0aW9ucy4KCnYxLjI0LjAwCi0gVXBkYXRlZCBBcGkgd2l0aCBmb2xsb3dpbmcgY2hhbmdlOgogICAgMS4gTWlub3IgZGVmZWN0IGZpeGVzLgoKdjEuMzAuMDAKLSBVcGRhdGVkIEFwaSB3aXRoIGZvbGxvd2luZyBjaGFuZ2VzOgogICAgMS4gQWRkZWQgaGVscGVycyBMZXZlbEFzc2VtYmx5SGVscGVyLCBDYW1lcmFGb2xsb3dIZWxwZXIsIGFuZCBHcm91bmRDcmVhdGlvbkhlbHBlci4KCnYxLjMxLjAwCi0gVXBkYXRlZCBBcGkgd2l0aCBmb2xsb3dpbmcgY2hhbmdlczoKICAgIDEuIENoYW5nZSB0byB0aGUgb2JqZWN0IEdyb3VuZFNlY3Rpb24sIGFkZGluZyBBbmltYXRpb25Qcm9wZXJ0eSBhbmQgQ29sbGlzaW9uRGV0ZWN0aW9uIGRpY3Rpb25hcmllcy4KICAgIDIuIEFkZGVkIGhlbHBlciBDcmVhdGVHcm91bmRDb2xsaXNpb25IZWxwZXIuCgp2MS40MC4wMAotIFVwZGF0ZWQgQXBpIHdpdGggZm9sbG93aW5nIGNoYW5nZXM6CiAgICAxLiBBZGRlZCBjbGltYmFibGUgb2JzdGFjbGVzIHdpdGggaGVybyBncmFiYmluZywgY2xpbWJpbmcsIGFuZCBtb21lbnR1bS1wcmVzZXJ2aW5nIGp1bXAgcmVsZWFzZXMgZm9yIHJvcGVzLCB2aW5lcywgY2hhaW5zLCBhbmQgcG9sZXMuCiAgICAyLiBBZGRlZCBjbGltYmFibGUgYXR0YWNobWVudCBldmVudHMgZm9yIGdyYWJzLCBqdW1wIHJlbGVhc2VzLCBhbmQgZm9yY2VkIGRldGFjaGVzLiBSZWxlYXNlcyByZXBvcnQgdGhlIHNwYW4gYW5kIGluaGVyaXRlZCBhbmQgbGF1bmNoIHZlbG9jaXRpZXMuCiAgICAzLiBBZGRlZCB0aGUgb3B0aW9uYWwgcG9zdC1hY3Rpb24gc2NlbmUgZGVsZWdhdGUgaG9vaywgYGRpZEV2YWx1YXRlU2NlbmVBY3Rpb25zKClgLCBmb3IgZ2FtZXBsYXkgYW5kIGV2ZW50cyBiZWZvcmUgcGh5c2ljcyBzaW11bGF0aW9uLgogICAgNC4gQWRkZWQgaW5kZXhlZCBhbmNob3JzIGFuZCBvcHRpb25hbCB3YWxrYWJpbGl0eSBmb3IgdHdvLWFuY2hvciBzZWdtZW50ZWQgYnJpZGdlcywgd2l0aCBhIG1vdmluZyBkZWNrIGhlaWdodCBxdWVyeS4KICAgIDUuIEFkZGVkIG9wdC1pbiB0aW1lZCBlbmVteSBhdHRhY2tzIHdpdGggdGFyZ2V0IGNoZWNrcywgY29vbGRvd25zLCBhbmQgc3RyYWlnaHQgb3IgcG93ZXJlZCBwcm9qZWN0aWxlIGZsaWdodC4KICAgIDYuIEFkZGVkIGNvbmZpZ3VyYWJsZSBwcm9qZWN0aWxlIGltcGFjdHMgd2l0aCBoaXQgY291bnRpbmcsIGNvbnN1bXB0aW9uLCBhbmQgYSBwb3N0LXBoeXNpY3Mgc2NlbmUgZXZlbnQuCiAgICA3LiBBZGRlZCByYWRpYWwgdGFyZ2V0aW5nIGFuZCBhIHJldXNhYmxlIHJhbmdlZCBhdHRhY2sgY29udHJvbGxlciBmb3IgY3VzdG9tIHNob290ZXJzLgogICAgOC4gQWRkZWQgYExpYnJhcnlWZXJzaW9uLmdldFJlbGVhc2VIaXN0b3J5KClgIHRvIHJlYWQgdGhlIGxpbmtlZCBidWlsZOKAmXMgcmVsZWFzZSBub3RlcyBhcyBNYXJrZG93bi4KCnYxLjQxLjAwCi0gVXBkYXRlZCBBcGkgd2l0aCBmb2xsb3dpbmcgY2hhbmdlczoKICAgIDEuIENoYW5nZSB0byBsaWNlbnNpbmcgbW9kZWwgZm9yIFNjcm9sbGVyMmQgc29sdXRpb24gdG8gYmUgc2ltcGxlciBhbmQgZWFzaWVyIHRvIHVuZGVyc3RhbmQuCgp2MS40Mi4wMAotIEFkZGVkIG9wdGlvbmFsIGBleHRyYVByb3BlcnRpZXNgIG1ldGFkYXRhIHRvIGBDb2luYCwgYEFydGlmYWN0YCwgYFNoaWVsZGAsIGBDaGVja1BvaW50TG9jYXRpb25gLCBgQW5pbWF0aW9uUHJvcGVydHlgLCBgQ3ljbGVFbmRQcm9wZXJ0aWVzYCwgYFByb2plY3RpbGVQcm9wZXJ0aWVzYCwgYExldmVsRW5kRGF0YWAsIGFuZCBgV2luZG93SXRlbWAuIEVhY2ggZW50cnkgc3RvcmVzIGEgY3VzdG9tIHN0cmluZyBuYW1lIGFuZCB2YWx1ZS4KLSBBZGRlZCBjb25maWd1cmFibGUgcHJvamVjdGlsZSB3ZWFwb25zIHdpdGggbXV6emxlIG9mZnNldHMsIGZpcmluZyBpbnRlcnZhbHMsIGF1dG9tYXRpYyBmaXJlLCBhbmQgY29sbGlzaW9uIG1hc2tzLgotIEFkZGVkIG9wdGlvbmFsIHBlci1wcm9qZWN0aWxlIGdyYXZpdHkgZm9yIGJhbGxpc3RpYyBmbGlnaHQgYW5kIHZpc3VhbCBzY2FsaW5nIG92ZXIgdGltZSB3aXRob3V0IHJlc2l6aW5nIHRoZSBoaXRib3guCi0gQWRkZWQgaG9taW5nIG1vZGVzIGZvciB0aGUgY2xvc2VzdCB0YXJnZXQsIHRoZSBjbG9zZXN0IHRhcmdldCBpbiBhbiBhaW0gY29uZSwgYSBzZWxlY3RlZCB0YXJnZXQsIG9yIGEgY3VzdG9tIHRhcmdldCwgd2l0aCBjb25maWd1cmFibGUgYWNxdWlzaXRpb24gcmFuZ2UgYW5kIG9wdGlvbmFsIHJlYWNxdWlzaXRpb24uCi0gQWRkZWQgb3B0aW9uYWwgc3BsYXNoIGRhbWFnZSBvbiB0aGUgZmlyc3QgYWNjZXB0ZWQgaW1wYWN0LCB1c2luZyB0aGUgcHJvamVjdGlsZeKAmXMgdGFyZ2V0IG1hc2sgYW5kIGhpdCBydWxlcy4K\""
     },
     {
-      "filePath": "\/tmp\/scroller-input.bNWFYs\/device-obj\/Scroller2d.build\/Release-iphoneos\/Scroller2d.build\/DerivedSources\/EmbeddedReleaseHistory.swift",
+      "filePath": "\/tmp\/skypirates-projectile-override.pzHB0s\/iphoneos-obj\/Scroller2d.build\/Release-iphoneos\/Scroller2d.build\/DerivedSources\/EmbeddedReleaseHistory.swift",
       "kind": "StringLiteral",
-      "offset": 4296,
+      "offset": 5004,
       "length": 46,
       "value": "\"vpzVym3b9DYlhbHuvanjpA98hOyX89Nt6257BAOycWc=\""
     },
@@ -103318,9 +106109,16 @@
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Classes\/AppSharedSceneBase.swift",
       "kind": "IntegerLiteral",
-      "offset": 12731,
+      "offset": 15069,
       "length": 1,
       "value": "8"
+    },
+    {
+      "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Classes\/AppSharedSceneBase.swift",
+      "kind": "BooleanLiteral",
+      "offset": 16604,
+      "length": 5,
+      "value": "false"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Classes\/SKLabelHelper.swift",
@@ -103633,14 +106431,14 @@
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Classes\/SKSpriteNodeEnemy2dBase.swift",
       "kind": "BooleanLiteral",
-      "offset": 31229,
+      "offset": 31728,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Classes\/SKSpriteNodeEnemy2dBase.swift",
       "kind": "BooleanLiteral",
-      "offset": 31716,
+      "offset": 32215,
       "length": 4,
       "value": "true"
     },
@@ -104356,7 +107154,7 @@
       "kind": "IntegerLiteral",
       "offset": 141,
       "length": 2,
-      "value": "18"
+      "value": "19"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/GlobalDefinitions\/RunningProperties.swift",
@@ -105299,420 +108097,420 @@
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 20502,
+      "offset": 21694,
       "length": 7,
       "value": "\"alien\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 20521,
+      "offset": 21713,
       "length": 7,
       "value": "\"enemy\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 20543,
+      "offset": 21735,
       "length": 10,
       "value": "\"friendly\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 20565,
+      "offset": 21757,
       "length": 7,
       "value": "\"ghost\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 20583,
+      "offset": 21775,
       "length": 6,
       "value": "\"none\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 20910,
+      "offset": 22102,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 20937,
+      "offset": 22129,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 20967,
+      "offset": 22159,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 20997,
+      "offset": 22189,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21029,
+      "offset": 22221,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21046,
+      "offset": 22238,
       "length": 2,
       "value": "32"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21062,
+      "offset": 22254,
       "length": 2,
       "value": "64"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21100,
+      "offset": 22292,
       "length": 3,
       "value": "128"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21130,
+      "offset": 22322,
       "length": 3,
       "value": "256"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21161,
+      "offset": 22353,
       "length": 3,
       "value": "512"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21184,
+      "offset": 22376,
       "length": 4,
       "value": "1024"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21214,
+      "offset": 22406,
       "length": 4,
       "value": "2048"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21247,
+      "offset": 22439,
       "length": 4,
       "value": "4096"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21271,
+      "offset": 22463,
       "length": 4,
       "value": "8192"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21312,
+      "offset": 22504,
       "length": 5,
       "value": "16384"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21340,
+      "offset": 22532,
       "length": 5,
       "value": "32768"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21369,
+      "offset": 22561,
       "length": 5,
       "value": "65536"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21400,
+      "offset": 22592,
       "length": 6,
       "value": "131072"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "IntegerLiteral",
-      "offset": 21457,
+      "offset": 22649,
       "length": 6,
       "value": "262144"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 21821,
+      "offset": 23013,
       "length": 13,
       "value": "\"humanPlayer\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 21857,
+      "offset": 23049,
       "length": 18,
       "value": "\"staticObjectBody\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 21901,
+      "offset": 23093,
       "length": 21,
       "value": "\"staticObjectTouched\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 21948,
+      "offset": 23140,
       "length": 21,
       "value": "\"staticObjectMovable\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 21997,
+      "offset": 23189,
       "length": 23,
       "value": "\"staticObjectBouncible\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22032,
+      "offset": 23224,
       "length": 7,
       "value": "\"floor\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22050,
+      "offset": 23242,
       "length": 6,
       "value": "\"none\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22089,
+      "offset": 23281,
       "length": 28,
       "value": "\"objectCausesDamageAllSides\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22141,
+      "offset": 23333,
       "length": 19,
       "value": "\"objectCausesDeath\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22185,
+      "offset": 23377,
       "length": 20,
       "value": "\"collectibleTouched\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22222,
+      "offset": 23414,
       "length": 12,
       "value": "\"enemyTouch\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22257,
+      "offset": 23449,
       "length": 18,
       "value": "\"projectileThrown\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22301,
+      "offset": 23493,
       "length": 21,
       "value": "\"surroundingsContact\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22339,
+      "offset": 23531,
       "length": 12,
       "value": "\"objectRope\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22385,
+      "offset": 23577,
       "length": 29,
       "value": "\"staticObjectSpecialHandling\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22434,
+      "offset": 23626,
       "length": 15,
       "value": "\"floatingFloor\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22470,
+      "offset": 23662,
       "length": 16,
       "value": "\"objectToObject\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22509,
+      "offset": 23701,
       "length": 18,
       "value": "\"floorAboveGround\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 22575,
+      "offset": 23767,
       "length": 43,
       "value": "\"objectCausesDamageAllSidesIgnoreCollision\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 23399,
+      "offset": 24591,
       "length": 8,
       "value": "\"custom\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 23434,
+      "offset": 24626,
       "length": 22,
       "value": "\"foreverAutomatically\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 23481,
+      "offset": 24673,
       "length": 20,
       "value": "\"foreverResetManual\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 23513,
+      "offset": 24705,
       "length": 7,
       "value": "\"never\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 23531,
+      "offset": 24723,
       "length": 6,
       "value": "\"none\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 23548,
+      "offset": 24740,
       "length": 6,
       "value": "\"once\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27299,
+      "offset": 28491,
       "length": 11,
       "value": "\"Obstacles\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27326,
+      "offset": 28518,
       "length": 11,
       "value": "\"Character\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27354,
+      "offset": 28546,
       "length": 13,
       "value": "\"Checkpoints\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27378,
+      "offset": 28570,
       "length": 7,
       "value": "\"Coins\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27398,
+      "offset": 28590,
       "length": 9,
       "value": "\"Shields\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27422,
+      "offset": 28614,
       "length": 11,
       "value": "\"Artifacts\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27446,
+      "offset": 28638,
       "length": 8,
       "value": "\"Ground\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27471,
+      "offset": 28663,
       "length": 12,
       "value": "\"Background\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27498,
+      "offset": 28690,
       "length": 11,
       "value": "\"Level End\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27524,
+      "offset": 28716,
       "length": 11,
       "value": "\"Phase End\""
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Globals\/enums.swift",
       "kind": "StringLiteral",
-      "offset": 27546,
+      "offset": 28738,
       "length": 6,
       "value": "\"None\""
     },
@@ -105817,14 +108615,14 @@
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Helpers\/ObstacleCreationHelper.swift",
       "kind": "IntegerLiteral",
-      "offset": 26101,
+      "offset": 26195,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Helpers\/ObstacleCreationHelper.swift",
       "kind": "Array",
-      "offset": 29219,
+      "offset": 29313,
       "length": 2,
       "value": "[]"
     },
@@ -106055,42 +108853,42 @@
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Structs\/ObjectStructs.swift",
       "kind": "Array",
-      "offset": 121205,
+      "offset": 126017,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Structs\/ObjectStructs.swift",
       "kind": "Array",
-      "offset": 121238,
+      "offset": 126050,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Structs\/ObjectStructs.swift",
       "kind": "Array",
-      "offset": 125585,
+      "offset": 130397,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Structs\/ObjectStructs.swift",
       "kind": "Array",
-      "offset": 125651,
+      "offset": 130463,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Structs\/ObjectStructs.swift",
       "kind": "IntegerLiteral",
-      "offset": 135620,
+      "offset": 140432,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/toddlupiani\/Projects\/Scroller2d\/scroller2d\/Scroller2d\/Scroller2d\/Structs\/ObjectStructs.swift",
       "kind": "IntegerLiteral",
-      "offset": 135719,
+      "offset": 140531,
       "length": 1,
       "value": "0"
     }

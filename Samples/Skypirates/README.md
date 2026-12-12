@@ -10,7 +10,7 @@ directions, with propeller aircraft, enemy raiders, patrol boats, islands, and c
 1. Open [Skypirates.xcodeproj](Skypirates%20iOS%20Demo/Skypirates.xcodeproj) in Xcode 27.2 or later.
 2. Choose the **Skypirates** scheme and an iPhone or iPad simulator, then Run.
 3. Steer with the left joystick or WASD/arrows. Automatic firing starts enabled;
-   tap AUTO to toggle it, hold FIRE/Space for manual shots, and use RESTART/R to replay.
+   tap AUTO to toggle bullet auto-fire. Hold FIRE/Space for bullets, tap ROCKET/1 or HOMING/2 for rockets, and use RESTART/R to replay.
 
 The project uses the matching API in the sibling `Scroller2d.xcframework`.
 Keep it beside the demo and workspace folders when cloning or downloading the repository.
@@ -18,6 +18,7 @@ Keep it beside the demo and workspace folders when cloning or downloading the re
 ## Explore
 
 - [Watch the firing cooldown edit and follow along](https://www.scroller2d.com/Articles/spritekit-ranged-enemies-projectiles#firing-cooldown-demo)
+- [Override and restore one patrol boat’s projectile](https://www.scroller2d.com/Articles/spritekit-ranged-enemies-projectiles#skypirates-patrol-projectile-override)
 
 - [Full setup, controls, API integration, and verification](Skypirates%20iOS%20Demo/README.md)
 - [Editable LevelEditor workspace](Skypirates%20Workspace/README.md)

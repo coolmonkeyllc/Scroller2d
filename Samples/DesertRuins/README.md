@@ -93,11 +93,10 @@ The demo Swift source is [MIT licensed](Desert%20Ruins%20iOS%20Demo/LICENSE) and
 with the required notices. The API, LevelEditor, and assets have separate terms;
 see [component licensing](LICENSING.md).
 
-The sample can run with a missing-license notice. Scroller2d's data models are free to
-use; scene classes and runtime helpers require an API license. To clear the notice,
-generate your own `api_license.plist` in a licensed copy of LevelEditor, then add it to
-the demo target's **Copy Bundle Resources** phase so it is copied to the app bundle root.
-Personal license files are excluded from this repository.
+The sample includes a signed runtime SDK license for the Desert Ruins demo bundle
+identifier. If you change the bundle identifier, replace the demo license in
+`DesertRuins/Assets/api_license.plist` with one generated for your own game in
+LevelEditor. Keep personal license files out of Git.
 
 The free editor has per-category save limits; saving edits to the complete Desert Ruins
 level requires a paid license. See [downloads and licensing](https://scroller2d.com/Download#licensing)

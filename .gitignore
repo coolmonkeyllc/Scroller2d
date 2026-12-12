@@ -8,8 +8,9 @@ build/
 
 # Each developer supplies their own Scroller2d API license
 api_license.plist
-# Signed first-party license for the published Skypirates demo bundle.
+# Signed first-party licenses for the demo bundle identifiers.
 !Samples/Skypirates/Skypirates iOS Demo/Skypirates/Assets/api_license.plist
+!Samples/DesertRuins/Desert Ruins iOS Demo/DesertRuins/Assets/api_license.plist
 
 # LevelEditor database sidecars
 *.xspace-wal

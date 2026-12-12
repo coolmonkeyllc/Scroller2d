@@ -27,12 +27,12 @@ final class GameScene: AppSharedSceneBase {
     @MainActor private final class Enemy {
         let node: SKSpriteNode2dBase
         let ship: Bool
-        let projectile: ProjectileProperties
+        let projectile: ProjectileProperties?
         let attack = RangedAttackController()
         let attackPolicy: RangedAttackProperties
         let attackRange: CGFloat
 
-        init(_ node: SKSpriteNode2dBase, ship: Bool, projectile: ProjectileProperties,
+        init(_ node: SKSpriteNode2dBase, ship: Bool, projectile: ProjectileProperties?,
              attackPolicy: RangedAttackProperties, attackRange: CGFloat) {
             self.node = node
             self.ship = ship
@@ -46,7 +46,7 @@ final class GameScene: AppSharedSceneBase {
     private var player: SKSpriteNode2dBase!
     private var follow: CameraFollowHelper!
     private var playerWeapons: [ProjectileWeapon] = []
-    private var playerAutoFire: Bool { playerWeapons.contains(where: \.automaticFire) }
+    private var playerAutoFire: Bool { playerWeapons.first?.automaticFire ?? false }
     private var enemies: [Enemy] = []
     private let projectiles = SKNode()
     private var clouds: [ParallaxLayer] = []
@@ -58,7 +58,9 @@ final class GameScene: AppSharedSceneBase {
     private var totalTargets: Int { (data.resources.level.obstacles ?? []).filter { $0.isVisible != false && ["raider", "ship"].contains($0.elementName) }.count }
     private var ended = false
     private var heading = CGFloat.zero
-    private enum Action: Hashable { case left, right, up, down, fire, restart, toggleAutoFire }
+    private enum Action: Hashable { case left, right, up, down, fire, rocket, homingRocket, restart, toggleAutoFire }
+    private let weaponActions: [Action] = [.fire, .rocket, .homingRocket]
+    private var pendingRocketShots: Set<Action> = []
     private enum InputSource: Hashable {
         case key(UIKeyboardHIDUsage)
         case touch(ObjectIdentifier)
@@ -68,6 +70,8 @@ final class GameScene: AppSharedSceneBase {
     private let joystick = SKShapeNode(circleOfRadius: 58)
     private let knob = SKShapeNode(circleOfRadius: 25)
     private let fireButton = SKShapeNode(circleOfRadius: 45)
+    private let rocketButton = SKShapeNode(rectOf: CGSize(width: 86, height: 56), cornerRadius: 13)
+    private let homingButton = SKShapeNode(rectOf: CGSize(width: 86, height: 56), cornerRadius: 13)
     private let autoButton = SKShapeNode(rectOf: CGSize(width: 94, height: 28), cornerRadius: 9)
     private let restartButton = SKShapeNode(rectOf: CGSize(width: 92, height: 32), cornerRadius: 10)
     private let titleLabel = SKLabelNode(fontNamed: "AvenirNext-Heavy")
@@ -156,7 +160,7 @@ final class GameScene: AppSharedSceneBase {
         follow = CameraFollowHelper(camera: lens, target: player, viewportSize: size, bounds: data.worldBounds)
         follow.followsHorizontal = true; follow.followsVertical = true; follow.smoothing = 7
         lens.position = .zero; initialCamera = lens.position
-        hint.text = playerAutoFire ? "STEER ANY DIRECTION  ·  AUTO FIRE ON" : "HOLD FIRE OR SPACE TO SHOOT"
+        hint.text = playerAutoFire ? "STEER ANY DIRECTION  ·  AUTO FIRE ON" : "HOLD FIRE OR SPACE FOR BULLETS"
         refreshHUD()
         #if DEBUG
         let patrolCooldowns = enemies.filter(\.ship).map { $0.attackPolicy.cooldown.map { String(format: "%g", Double($0)) } ?? "default" }
@@ -185,7 +189,7 @@ final class GameScene: AppSharedSceneBase {
             node.colorBlendFactor = 0.65
             addPropeller(to: node)
         }
-        guard let projectile = model.projectiles?.first else { throw missingProjectile(for: kind) }
+        guard let weaponSettings = model.projectiles else { throw missingProjectile(for: kind) }
         body(node, radius: ship ? 36 : 27, category: Mask.enemy, contacts: Mask.player)
         guard let attackPolicy = model.rangedAttack,
               let attackRange = model.targetDistances?.attack?.toCGPoint().x, attackRange > 0 else {
@@ -193,7 +197,7 @@ final class GameScene: AppSharedSceneBase {
                 NSLocalizedDescriptionKey: "Missing ranged attack settings for \(kind)"
             ])
         }
-        enemies.append(Enemy(node, ship: ship, projectile: projectile,
+        enemies.append(Enemy(node, ship: ship, projectile: weaponSettings.first,
                              attackPolicy: attackPolicy, attackRange: attackRange))
     }
 
@@ -255,12 +259,7 @@ final class GameScene: AppSharedSceneBase {
         let bounds = data.worldBounds.insetBy(dx: 75, dy: 75)
         player.position.x = min(bounds.maxX, max(bounds.minX, player.position.x))
         player.position.y = min(bounds.maxY, max(bounds.minY, player.position.y))
-        let triggerHeld = inputState.isHeld(.fire)
-        for weapon in playerWeapons {
-            shotsFired += weapon.update(at: elapsed, triggerHeld: triggerHeld, in: self,
-                                       owner: player, parent: projectiles, rotation: heading,
-                                       candidates: { [weak self] in self?.enemies.map(\.node) ?? [] })
-        }
+        firePlayerWeapons()
         for enemy in enemies where enemy.node.parent != nil {
             let offset = CGPoint(x: player.position.x-enemy.node.position.x, y: player.position.y-enemy.node.position.y)
             let distance = hypot(offset.x, offset.y)
@@ -274,15 +273,26 @@ final class GameScene: AppSharedSceneBase {
                     enemy.node.zRotation = angle(to: CGPoint(x: -enemy.node.position.x, y: -enemy.node.position.y))
                 }
             }
+            guard let projectile = enemy.projectile else { continue }
             enemy.attack.update(at: time, source: enemy.node, target: player,
                                 range: enemy.attackRange, policy: enemy.attackPolicy) { target in
-                fireProjectile(enemy.projectile, from: enemy.node, in: projectiles,
+                fireProjectile(projectile, from: enemy.node, in: projectiles,
                                rotation: enemy.node.zRotation, target: target)
             }
         }
         refreshHUD()
         if smokeTest { verifyGameplay() }
     }
+    private func firePlayerWeapons() {
+        for (weapon, action) in zip(playerWeapons, weaponActions) {
+            let trigger = action == .fire ? inputState.isHeld(.fire) : pendingRocketShots.contains(action)
+            shotsFired += weapon.update(at: elapsed, triggerHeld: trigger, in: self,
+                                       owner: player, parent: projectiles, rotation: heading,
+                                       candidates: { [weak self] in self?.enemies.map(\.node) ?? [] })
+        }
+        pendingRocketShots.removeAll(keepingCapacity: true)
+    }
+
     private func finishFrame() {
         guard player != nil, follow != nil else { return }
         let forward = direction(heading)
@@ -384,6 +394,17 @@ final class GameScene: AppSharedSceneBase {
         fireButton.position = CGPoint(x: size.width/2-86, y: -size.height/2+84)
         fireButton.fillColor = .systemRed; fireButton.strokeColor = UIColor.white.withAlphaComponent(0.7)
         fireButton.lineWidth = 3; fireButton.addChild(label("FIRE", size: 20)); hud.addChild(fireButton)
+        for (button, title, color, offset) in [
+            (rocketButton, "ROCKET", UIColor.systemBlue, CGFloat(102)),
+            (homingButton, "HOMING", UIColor.systemOrange, CGFloat(196))
+        ] {
+            button.position = CGPoint(x: fireButton.position.x - offset, y: fireButton.position.y)
+            button.fillColor = color
+            button.strokeColor = UIColor.white.withAlphaComponent(0.7)
+            button.lineWidth = 2
+            button.addChild(label(title, size: 13))
+            hud.addChild(button)
+        }
         autoButton.position = CGPoint(x: size.width/2-86, y: -size.height/2+150)
         autoButton.fillColor = UIColor.black.withAlphaComponent(0.3); autoButton.strokeColor = .clear
         autoButton.addChild(label("AUTO ON", size: 12)); hud.addChild(autoButton)
@@ -405,14 +426,21 @@ final class GameScene: AppSharedSceneBase {
             let point = touch.location(in: hud)
             if ended || restartButton.frame.contains(point) { restart(); return }
             if autoButton.frame.contains(point) { toggleAutoFire(); continue }
-            if hypot(point.x-fireButton.position.x, point.y-fireButton.position.y) < 58 {
-                inputState.setAction(.fire, for: .touch(ObjectIdentifier(touch))); continue
+            if let action = weaponAction(at: point) {
+                setInput(action, for: .touch(ObjectIdentifier(touch)))
+                continue
             }
             if steeringTouch == nil && point.x < 0 {
                 steeringTouch = ObjectIdentifier(touch); steer(touch)
             }
         }
     }
+    private func weaponAction(at point: CGPoint) -> Action? {
+        if rocketButton.frame.contains(point) { return .rocket }
+        if homingButton.frame.contains(point) { return .homingRocket }
+        return hypot(point.x - fireButton.position.x, point.y - fireButton.position.y) < 58 ? .fire : nil
+    }
+
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         for touch in touches where ObjectIdentifier(touch) == steeringTouch { steer(touch) }
     }
@@ -443,25 +471,32 @@ final class GameScene: AppSharedSceneBase {
         case .keyboardUpArrow, .keyboardW: action = .up
         case .keyboardDownArrow, .keyboardS: action = .down
         case .keyboardSpacebar: action = .fire
+        case .keyboard1: action = .rocket
+        case .keyboard2: action = .homingRocket
         case .keyboardR: action = .restart
         case .keyboardF: action = .toggleAutoFire
         default: return false
         }
-        switch inputState.setAction(pressed ? action : nil, for: .key(usage)).pressed {
+        setInput(pressed ? action : nil, for: .key(usage))
+        return true
+    }
+    private func setInput(_ action: Action?, for source: InputSource) {
+        switch inputState.setAction(action, for: source).pressed {
+        case .rocket: pendingRocketShots.insert(.rocket)
+        case .homingRocket: pendingRocketShots.insert(.homingRocket)
         case .restart: restart()
         case .toggleAutoFire: toggleAutoFire()
         default: break
         }
-        return true
     }
     private func toggleAutoFire() {
-        let enableAutoFire = !playerAutoFire
-        for weapon in playerWeapons { weapon.automaticFire = enableAutoFire }
-        hint.text = playerAutoFire ? "AUTO FIRE ON" : "HOLD FIRE OR SPACE TO SHOOT"
+        playerWeapons.first?.automaticFire.toggle()
+        hint.text = playerAutoFire ? "AUTO FIRE ON" : "HOLD FIRE OR SPACE FOR BULLETS"
         refreshHUD()
     }
     func releaseControls() {
         inputState.reset()
+        pendingRocketShots.removeAll(keepingCapacity: true)
         knob.position = .zero
         steeringTouch = nil
     }

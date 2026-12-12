@@ -31,8 +31,10 @@ separately; calling the API from MIT-licensed demo code does not relicense it.
 
 Scroller2d's data models are free to use. Its scene classes and runtime helpers
 require an API license generated through a licensed copy of LevelEditor.
-The sample can run with a missing-license notice; use your own `api_license.plist`
-to clear it. Personal license files must not be committed to this repository.
+The sample includes a signed runtime SDK license for the Desert Ruins demo bundle
+identifier. If you change the bundle identifier, replace the demo license in
+`DesertRuins/Assets/api_license.plist` with one generated for your own game in
+LevelEditor. Keep personal license files out of Git.
 
 The free editor has per-category save limits. Saving edits to the full Desert
 Ruins level requires a paid license. There is no per-game-install fee or separate

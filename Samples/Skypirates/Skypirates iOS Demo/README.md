@@ -33,8 +33,10 @@ patrol boat’s **Cooldown (s)** in the **Ranged attack** inspector, save, and c
 | Action | Touch | Keyboard |
 | --- | --- | --- |
 | Steer in any direction | Drag the left joystick | WASD or arrow keys |
-| Fire | Automatic by default; hold FIRE for manual firing | Space |
-| Toggle automatic firing | AUTO ON/OFF | F |
+| Twin bullets | Hold FIRE for manual firing | Space |
+| Blue rocket | Tap ROCKET for one launch attempt | 1 |
+| Orange homing rocket | Tap HOMING for one launch attempt | 2 |
+| Toggle automatic bullet fire | AUTO ON/OFF | F |
 | Replay or restart | RESTART, or tap the result panel | R |
 
 The aircraft keeps flying when steering is released, retaining its last heading.
@@ -98,15 +100,16 @@ The pilot’s rounds target the enemy category and record hits against each enem
 leave **Applies Hit** off so the demo can enforce its brief hull protection period.
 All three definitions consume the projectile on impact.
 
-The pilot fires two straight bullets every 0.17 seconds and one powered rocket
-every 0.95 seconds. Both weapons use the same trigger and auto-fire control.
+The pilot’s FIRE control shoots twin bullets with a 0.17-second interval.
+Bullet auto-fire starts on. The separate ROCKET control fires the blue rocket on
+demand, with a 0.95-second cooldown.
 The center-mounted blue rocket starts at 120 points per second and uses thrust
 of 4. Its artwork grows to 135% at 0.6 seconds and returns to normal at 1.2
 seconds. Its hitbox retains its original size. Raider and ship entries each
 configure one straight-flying round with a 2.6-second lifetime. Their ranged
 attack policies determine when they fire.
 
-The pilot also fires an orange homing rocket every 2.3 seconds. It initially
+Tap HOMING to fire the orange rocket, which has a 2.3-second cooldown. It initially
 leaves along the aircraft's heading, then turns toward the nearest enemy in a
 160-degree forward cone and within 1,000 points. Its turn limit is 210 degrees
 per second. If it loses its target, it searches again from its current heading. A hit applies splash damage to other enemies within

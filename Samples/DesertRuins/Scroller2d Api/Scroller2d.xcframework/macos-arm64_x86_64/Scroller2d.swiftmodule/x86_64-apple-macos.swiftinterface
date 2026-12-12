@@ -114,14 +114,6 @@ public protocol SceneBaseContactDelegate : AnyObject {
   @_Concurrency::MainActor @preconcurrency public func determineGroundBaseY(x: CoreFoundation::CGFloat) -> CoreFoundation::CGFloat
   @objc deinit
 }
-@_Concurrency::MainActor public struct ProjectileImpact {
-  @_Concurrency::MainActor public let projectile: Scroller2d::SKSpriteNodeSharedBase
-  @_Concurrency::MainActor public let owner: SpriteKit::SKNode?
-  @_Concurrency::MainActor public let target: SpriteKit::SKNode
-  @_Concurrency::MainActor public let point: CoreFoundation::CGPoint
-  @_Concurrency::MainActor public let reachedHitLimit: Swift::Bool?
-  @_Concurrency::MainActor public func consume()
-}
 @objc @_Concurrency::MainActor @preconcurrency open class SKSpriteNode2dBase : Scroller2d::SKSpriteNodeSharedBase {
   @_Concurrency::MainActor @preconcurrency public var checkpointValue: CoreFoundation::CGFloat
   @_Concurrency::MainActor @preconcurrency public var distance: Swift::Double
@@ -873,6 +865,40 @@ public enum projectileType : Swift::String, Swift::CaseIterable, Swift::Codable,
   public typealias AllCases = [Scroller2d::projectileType]
   public typealias RawValue = Swift::String
   nonisolated public static var allCases: [Scroller2d::projectileType] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum RangedAttackTargeting : Swift::String, Swift::Codable {
+  case horizontal
+  case radial
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum ProjectileFlight : Swift::String, Swift::Codable {
+  case ballistic
+  case straight
+  case powered
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum ProjectileHomingTargeting : Swift::String, Swift::Codable, Swift::CaseIterable {
+  case closest
+  case closestInAimCone
+  case selected
+  case custom
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [Scroller2d::ProjectileHomingTargeting]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [Scroller2d::ProjectileHomingTargeting] {
     get
   }
   public var rawValue: Swift::String {
@@ -1962,15 +1988,6 @@ public struct CycleEndProperties : Swift::Codable, Swift::Identifiable, Swift::E
     get
   }
 }
-public enum RangedAttackTargeting : Swift::String, Swift::Codable {
-  case horizontal
-  case radial
-  public init?(rawValue: Swift::String)
-  public typealias RawValue = Swift::String
-  public var rawValue: Swift::String {
-    get
-  }
-}
 public struct RangedAttackProperties : Swift::Codable {
   public var targeting: Scroller2d::RangedAttackTargeting?
   public init()
@@ -1983,21 +2000,27 @@ public struct RangedAttackProperties : Swift::Codable {
   public init(from decoder: any Swift::Decoder) throws
   public func encode(to encoder: any Swift::Encoder) throws
 }
-public enum ProjectileFlight : Swift::String, Swift::Codable {
-  case ballistic
-  case straight
-  case powered
-  public init?(rawValue: Swift::String)
-  public typealias RawValue = Swift::String
-  public var rawValue: Swift::String {
-    get
-  }
+@_Concurrency::MainActor public struct ProjectileImpact {
+  @_Concurrency::MainActor public let projectile: Scroller2d::SKSpriteNodeSharedBase
+  @_Concurrency::MainActor public let owner: SpriteKit::SKNode?
+  @_Concurrency::MainActor public let target: SpriteKit::SKNode
+  @_Concurrency::MainActor public let point: CoreFoundation::CGPoint
+  @_Concurrency::MainActor public let reachedHitLimit: Swift::Bool?
+  @_Concurrency::MainActor public let isSplash: Swift::Bool
+  @_Concurrency::MainActor public func consume()
 }
 public struct ProjectileImpactProperties : Swift::Codable {
+  public var splashRadius: CoreFoundation::CGFloat?
   public var targetMask: Swift::UInt32?
   public var appliesHit: Swift::Bool?
   public var consumeOnImpact: Swift::Bool?
   public init()
+  public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
+}
+public struct ProjectileMuzzle : Swift::Codable {
+  public var offset: Swift::String
+  public init(offset: Swift::String)
   public init(from decoder: any Swift::Decoder) throws
   public func encode(to encoder: any Swift::Encoder) throws
 }
@@ -2016,6 +2039,19 @@ public struct ProjectileProperties : Swift::Codable {
   public var launchSpeed: CoreFoundation::CGFloat?
   public var thrust: CoreFoundation::CGFloat?
   public var lifetime: Foundation::TimeInterval?
+  public var muzzles: [Scroller2d::ProjectileMuzzle]?
+  public var categoryMask: Swift::UInt32?
+  public var collisionMask: Swift::UInt32?
+  public var fireInterval: Foundation::TimeInterval?
+  public var automaticFire: Swift::Bool?
+  public var gravity: CoreFoundation::CGFloat?
+  public var peakScale: CoreFoundation::CGFloat?
+  public var scaleDuration: Foundation::TimeInterval?
+  public var homingTurnRate: CoreFoundation::CGFloat?
+  public var homingTargeting: Scroller2d::ProjectileHomingTargeting?
+  public var homingAcquisitionRange: CoreFoundation::CGFloat?
+  public var homingAimCone: CoreFoundation::CGFloat?
+  public var homingReacquire: Swift::Bool?
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
   public func encode(to encoder: any Swift::Encoder) throws
@@ -2150,10 +2186,22 @@ public struct ClimbableProperties : Swift::Codable, Scroller2d::Reflectable {
   public init(from decoder: any Swift::Decoder) throws
   public func encode(to encoder: any Swift::Encoder) throws
 }
+@_Concurrency::MainActor final public class ProjectileWeapon {
+  @_Concurrency::MainActor final public let projectile: Scroller2d::ProjectileProperties
+  @_Concurrency::MainActor final public var automaticFire: Swift::Bool
+  @_Concurrency::MainActor public init(projectile: Scroller2d::ProjectileProperties)
+  @discardableResult
+  @_Concurrency::MainActor final public func update(at time: Foundation::TimeInterval, triggerHeld: Swift::Bool, in scene: Scroller2d::AppSharedSceneBase, owner: SpriteKit::SKNode, parent: SpriteKit::SKNode, rotation: CoreFoundation::CGFloat, selectedTarget: SpriteKit::SKNode? = nil, candidates: (() -> [SpriteKit::SKNode])? = nil, acquireTarget: (() -> SpriteKit::SKNode?)? = nil) -> Swift::Int
+  @_Concurrency::MainActor final public func reset()
+  @objc deinit
+}
+extension Scroller2d::AppSharedSceneBase {
+  @discardableResult
+  @_Concurrency::MainActor @preconcurrency public func fireProjectile(_ config: Scroller2d::ProjectileProperties, from owner: SpriteKit::SKNode, in parent: SpriteKit::SKNode, rotation: CoreFoundation::CGFloat, target: SpriteKit::SKNode? = nil, homingTarget: SpriteKit::SKNode? = nil, candidates: (() -> [SpriteKit::SKNode])? = nil, acquireTarget: (() -> SpriteKit::SKNode?)? = nil) -> Swift::Int
+}
 extension Scroller2d::SDKLicenseError : Swift::Hashable {}
 extension Scroller2d::Scroller2dLevelPreview : Swift::Sendable {}
 extension Scroller2d::ParallaxLayer : Swift::Sendable {}
-extension Scroller2d::ProjectileImpact : Swift::Sendable {}
 extension Scroller2d::RangedAttackController : Swift::Sendable {}
 extension Swift::String.Scroller2d::typeList : Swift::Equatable {}
 extension Swift::String.Scroller2d::typeList : Swift::Hashable {}
@@ -2200,6 +2248,15 @@ extension Scroller2d::animationMoveDirection : Swift::RawRepresentable {}
 extension Scroller2d::projectileType : Swift::Equatable {}
 extension Scroller2d::projectileType : Swift::Hashable {}
 extension Scroller2d::projectileType : Swift::RawRepresentable {}
+extension Scroller2d::RangedAttackTargeting : Swift::Equatable {}
+extension Scroller2d::RangedAttackTargeting : Swift::Hashable {}
+extension Scroller2d::RangedAttackTargeting : Swift::RawRepresentable {}
+extension Scroller2d::ProjectileFlight : Swift::Equatable {}
+extension Scroller2d::ProjectileFlight : Swift::Hashable {}
+extension Scroller2d::ProjectileFlight : Swift::RawRepresentable {}
+extension Scroller2d::ProjectileHomingTargeting : Swift::Equatable {}
+extension Scroller2d::ProjectileHomingTargeting : Swift::Hashable {}
+extension Scroller2d::ProjectileHomingTargeting : Swift::RawRepresentable {}
 extension Scroller2d::rotationType : Swift::Equatable {}
 extension Scroller2d::rotationType : Swift::Hashable {}
 extension Scroller2d::rotationType : Swift::RawRepresentable {}
@@ -2229,9 +2286,5 @@ extension Scroller2d::LevelAssemblyHelper : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper.Scroller2d::Resources : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper.Scroller2d::Result : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult : Swift::Sendable {}
-extension Scroller2d::RangedAttackTargeting : Swift::Equatable {}
-extension Scroller2d::RangedAttackTargeting : Swift::Hashable {}
-extension Scroller2d::RangedAttackTargeting : Swift::RawRepresentable {}
-extension Scroller2d::ProjectileFlight : Swift::Equatable {}
-extension Scroller2d::ProjectileFlight : Swift::Hashable {}
-extension Scroller2d::ProjectileFlight : Swift::RawRepresentable {}
+extension Scroller2d::ProjectileImpact : Swift::Sendable {}
+extension Scroller2d::ProjectileWeapon : Swift::Sendable {}
