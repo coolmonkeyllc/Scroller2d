@@ -1,7 +1,7 @@
 Scope: This MIT license applies only to the demo Swift source files (*.swift)
 in this directory and its subdirectories. It does not apply to the Scroller2d API,
 XCFramework binaries, LevelEditor, artwork, audio, or other repository content.
-See ../LICENSING.md for component-specific licensing information.
+See README.md for component-specific licensing information.
 
 MIT License
 

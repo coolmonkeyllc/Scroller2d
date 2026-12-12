@@ -60,6 +60,15 @@ below are the PNG canvas sizes in pixels, not necessarily the configured scene s
 | Obstacles | `iron_spikes` | 96 × 48 | 1 |
 | Obstacles | `relic_gate` | 184 × 156 | 1 |
 | Obstacles | `watch_saw` | 80 × 80 | 8 |
+| Obstacles | `crossing_rope` | 28 × 342 | 1 |
+| Obstacles | `crossing_rope_segment_1` through `crossing_rope_segment_6` | 28 × 57 | One PNG per link |
+| Obstacles | `crossing_rope_anchor` | 8 × 8 | 1 |
+| Obstacles | `bridge_plank` | 80 × 24 | 1 |
+
+The crossing rope is original procedural pixel artwork drawn for this sample.
+The six link images are slices of this artwork. The segmented rope's fixed
+anchor has a transparent image. The bridge reuses that image for its unseen
+anchor and repeats the original procedural plank sprite across the deck.
 
 Animation frame filenames are numbered from `_00` and are loaded in sorted order.
 The transparent ground image represents a gap; do not fill it with visible artwork.

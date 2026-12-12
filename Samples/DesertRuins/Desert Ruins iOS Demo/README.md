@@ -85,10 +85,10 @@ The original sample art and audio may be reused without attribution. Scroller2Dâ
 The demo Swift code is MIT licensed; see [LICENSE](LICENSE). That grant excludes the
 Scroller2d binary, LevelEditor, artwork, and other repository content. Scroller2d API
 and LevelEditor terms remain separate. The API's data models are free to use; its
-scene classes and runtime helpers require an API license. The sample includes a signed runtime SDK license for the Desert Ruins demo bundle
-identifier. If you change the bundle identifier, replace the demo license in
-`DesertRuins/Assets/api_license.plist` with one generated for your own game in
-LevelEditor. Keep personal license files out of Git. See [product licensing](https://scroller2d.com/Download#licensing).
+scene classes and runtime helpers require an API license. To clear the runtime
+license notice, generate your own `api_license.plist` in licensed LevelEditor and
+add it to the app target's **Copy Bundle Resources** at the bundle root. Personal
+license files should not be committed. See [product licensing](https://scroller2d.com/Download#licensing).
 
 The concept and sprite artwork were AI-generated specifically for Desert Ruins using
 OpenAI's built-in image-generation tool. No third-party asset pack was imported.

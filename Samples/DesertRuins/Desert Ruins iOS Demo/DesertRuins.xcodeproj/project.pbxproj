@@ -14,6 +14,7 @@
 		00000000000000000000000C /* Levels in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000005 /* Levels */; };
 		00000000000000000000001D /* LevelArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001C /* LevelArt.xcassets */; };
 		C58437A230AA01210041DC30 /* Scroller2d.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C58437A130AA01210041DC30 /* Scroller2d.xcframework */; };
+		C5E5B4C930C65E9A002638F7 /* api_license.plist in Resources */ = {isa = PBXBuildFile; fileRef = C5E5B4C830C65E9A002638F7 /* api_license.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,7 @@
 		00000000000000000000001C /* LevelArt.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = LevelArt.xcassets; sourceTree = "<group>"; };
 		C518A6BD30ABF6220085C1B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C58437A130AA01210041DC30 /* Scroller2d.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Scroller2d.xcframework; path = "../Scroller2d Api/Scroller2d.xcframework"; sourceTree = "<group>"; };
+		C5E5B4C830C65E9A002638F7 /* api_license.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = api_license.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -50,6 +52,7 @@
 				000000000000000000000004 /* Assets */,
 				000000000000000000000005 /* Levels */,
 				00000000000000000000001C /* LevelArt.xcassets */,
+				C5E5B4C830C65E9A002638F7 /* api_license.plist */,
 			);
 			path = DesertRuins;
 			sourceTree = "<group>";
@@ -134,6 +137,7 @@
 				00000000000000000000000B /* Assets in Resources */,
 				00000000000000000000000C /* Levels in Resources */,
 				00000000000000000000001D /* LevelArt.xcassets in Resources */,
+				C5E5B4C930C65E9A002638F7 /* api_license.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

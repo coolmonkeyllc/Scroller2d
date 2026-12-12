@@ -9,13 +9,13 @@ three patrol boats, and replay the mission. The rounded artwork follows the incl
 
 ## Build and run
 
-1. Keep this folder beside `Scroller2d.xcframework` and `Skypirates Workspace`.
+1. Keep this folder beside `Scroller2d Api` and `Skypirates Workspace`.
 2. Open `Skypirates.xcodeproj` using Xcode 27.2 or later.
 3. Select the **Skypirates** scheme and an iPhone or iPad simulator, then Run.
 4. For a physical device, choose your own signing team and bundle identifier.
 
 The deployment target is iOS 26.6. The framework is referenced relatively as
-`../Scroller2d.xcframework`. No machine-specific framework path is needed.
+`../Scroller2d Api/Scroller2d.xcframework`. No machine-specific framework path is needed.
 If replacing an older API, use **Product → Clean Build Folder** before rebuilding.
 
 ## Preview a synced level in Xcode
@@ -168,10 +168,10 @@ autopilot defeated every target. Remove the argument to play normally.
 The demo Swift code is MIT licensed; see [LICENSE](LICENSE). That grant excludes the
 Scroller2d binary, LevelEditor, artwork, and other repository content. Scroller2d API
 and LevelEditor terms remain separate. The API's data models are free to use; its
-scene classes and runtime helpers require an API license. The included license in `Skypirates/Assets/api_license.plist` covers the original
-demo bundle identifier. If you change the identifier, generate a license for
-your own bundle in LevelEditor and replace the demo license. Keep personal
-license files out of Git. See [product licensing](https://scroller2d.com/Download#licensing).
+scene classes and runtime helpers require an API license. To clear the runtime
+license notice, generate your own `api_license.plist` in licensed LevelEditor and
+add it to the app target's **Copy Bundle Resources** at the bundle root. Personal
+license files should not be committed. See [product licensing](https://scroller2d.com/Download#licensing).
 
 The concept and sprite artwork were AI-generated specifically for Skypirates using
 OpenAI's built-in image-generation tool. No third-party asset pack was imported.

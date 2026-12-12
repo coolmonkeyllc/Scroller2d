@@ -25,12 +25,3 @@ The artwork is AI-generated; provenance and software licensing are documented in
 sibling demo's README and ARTWORK.md. No personal API license is included.
 
 In Base Objects Editor, open **Characters → pilot → Projectiles**. The first entry fires twin bullets, and the second fires a powered rocket with a 135% visual peak over a 1.2-second scale cycle. The third entry fires an orange homing rocket with splash damage. FIRE, ROCKET, and HOMING fire the three entries independently. Only the twin bullets start in automatic mode.
-
-## Try a projectile override on one patrol boat
-
-1. Open the Sky Pirates sample in LevelEditor and click **Show Object** in the walkthrough.
-2. In the right inspector, expand **Ranged attack** and turn on **Override base projectiles**.
-3. In **Item 0**, set `flight` to `powered` and `launchSpeed` to 150. Keep the `enemy_round` image and click **Apply**.
-4. Save the level, choose **Sync Level to Xcode…**, and run the demo. This edit is stored in `Skypirates.plist`. The other boats inherit their projectiles from `ObstacleList.plist`.
-
-To restore the original shot, select the same boat, turn off **Override base projectiles**, then save, sync, and run again. The boat inherits straight flight at 270 points per second from the supplied base definition. The ranged attack timing override is separate.
