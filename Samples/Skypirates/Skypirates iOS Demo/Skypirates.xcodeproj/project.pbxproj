@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+        A72000000000000000000001 /* SceneVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000000000000000000002 /* SceneVerification.swift */; };
 		000000000000000000000008 /* SkypiratesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000001 /* SkypiratesApp.swift */; };
 		000000000000000000000009 /* LevelData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002 /* LevelData.swift */; };
 		00000000000000000000000A /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000003 /* GameScene.swift */; };
@@ -18,6 +19,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+        A72000000000000000000002 /* SceneVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Development/SceneVerification.swift; sourceTree = "<group>"; };
 		000000000000000000000001 /* SkypiratesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkypiratesApp.swift; sourceTree = "<group>"; };
 		000000000000000000000002 /* LevelData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelData.swift; sourceTree = "<group>"; };
 		000000000000000000000003 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
@@ -49,6 +51,7 @@
 				000000000000000000000001 /* SkypiratesApp.swift */,
 				000000000000000000000002 /* LevelData.swift */,
 				000000000000000000000003 /* GameScene.swift */,
+                A72000000000000000000002 /* SceneVerification.swift */,
 				000000000000000000000004 /* Assets */,
 				000000000000000000000005 /* Levels */,
 				00000000000000000000001C /* LevelArt.xcassets */,
@@ -152,6 +155,7 @@
 				000000000000000000000008 /* SkypiratesApp.swift in Sources */,
 				000000000000000000000009 /* LevelData.swift in Sources */,
 				00000000000000000000000A /* GameScene.swift in Sources */,
+                A72000000000000000000001 /* SceneVerification.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

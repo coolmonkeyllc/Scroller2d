@@ -1,25 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<array>
+<dict>
+	<key>schema</key>
 	<dict>
-		<key>devices</key>
-		<array>
-			<dict>
-				<key>deviceName</key>
-				<string>defaultDevice</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>size</key>
-				<string>{960,540}</string>
-			</dict>
-		</array>
-		<key>elementName</key>
-		<string>ocean</string>
-		<key>image</key>
-		<string>ocean</string>
-		<key>sceneObjectType</key>
-		<string>background</string>
+		<key>schemaVersion</key>
+		<string>1.50.00</string>
+		<key>apiVersion</key>
+		<string>1.50.00</string>
 	</dict>
-</array>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>devices</key>
+			<array>
+				<dict>
+					<key>deviceName</key>
+					<string>defaultDevice</string>
+					<key>offset</key>
+					<string>{0,0}</string>
+					<key>size</key>
+					<string>{960,540}</string>
+				</dict>
+			</array>
+			<key>elementName</key>
+			<string>ocean</string>
+			<key>image</key>
+			<string>ocean</string>
+			<key>sceneObjectType</key>
+			<string>background</string>
+		</dict>
+		<dict>
+			<key>elementName</key>
+			<string>sky_rally_beacon</string>
+			<key>sceneObjectType</key>
+			<string>checkpoint</string>
+			<key>image</key>
+			<string>sky_rally_beacon</string>
+			<key>useGravity</key>
+			<false/>
+			<key>isDynamic</key>
+			<false/>
+			<key>devices</key>
+			<array>
+				<dict>
+					<key>deviceName</key>
+					<string>defaultDevice</string>
+					<key>size</key>
+					<string>{76,76}</string>
+					<key>offset</key>
+					<string>{0,0}</string>
+				</dict>
+			</array>
+		</dict>
+	</array>
+</dict>
 </plist>

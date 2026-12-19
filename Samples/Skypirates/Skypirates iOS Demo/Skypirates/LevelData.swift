@@ -9,27 +9,15 @@ import Scroller2d
 @MainActor
 final class LevelData {
     let resources: LevelAssemblyHelper.Resources
-    let worldBounds = CGRect(x: -1600, y: -1600, width: 3200, height: 3200)
-    var sceneSize: CGSize { resources.level.settings.size?.toCGSize() ?? CGSize(width: 960, height: 540) }
+    let bounds: WorldBounds
+    let map: MinimapHelper
+    var sceneSize: CGSize { resources.sceneSize ?? CGSize(width: 960, height: 540) }
 
     init(resourceRoot: URL? = Bundle.main.resourceURL) throws {
         guard let root = resourceRoot else { throw CocoaError(.fileNoSuchFile) }
-        // Scroller2d API: existing level and catalog formats also describe a free-roaming level.
-        resources = try LevelAssemblyHelper.Resources(
-            levelURL: root.appendingPathComponent("Levels/Skypirates.plist"),
-            obstacleURL: root.appendingPathComponent("Assets/ObstacleList.plist"),
-            characterURL: root.appendingPathComponent("Assets/CharacterList.plist"),
-            objectURL: root.appendingPathComponent("Assets/ObjectList.plist"))
-    }
-
-    func texture(_ name: String) throws -> SKTexture {
-        guard let image = UIImage(named: name) else {
-            throw NSError(domain: "Skypirates", code: 1,
-                          userInfo: [NSLocalizedDescriptionKey: "Missing image set: \(name)"])
-        }
-        let texture = SKTexture(image: image)
-        texture.filteringMode = .linear
-        return texture
+        bounds = try WorldBounds(CGRect(x: -1600, y: -1600, width: 3200, height: 3200), inset: 75)
+        map = try MinimapHelper(world: bounds, mapBounds: CGRect(x: -45, y: -45, width: 90, height: 90))
+        resources = try LevelAssemblyHelper.Resources(levelNamed: "Skypirates", resourceRoot: root)
     }
 
     /// Small original blade frames; Scroller2d handles the repeated playback action.

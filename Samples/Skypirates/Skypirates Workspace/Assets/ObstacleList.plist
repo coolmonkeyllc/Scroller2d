@@ -30,6 +30,18 @@
 			<false/>
 		</dict>
 		<dict>
+			<key>actorGameplay</key>
+			<dict>
+				<key>movement</key>
+				<dict>
+					<key>mode</key>
+					<string>flight</string>
+					<key>speed</key>
+					<integer>95</integer>
+					<key>turnRate</key>
+					<real>1.1000000000000001</real>
+				</dict>
+			</dict>
 			<key>allowedTimesToHit</key>
 			<integer>2</integer>
 			<key>devices</key>
@@ -48,31 +60,10 @@
 			<key>image</key>
 			<string>hero_plane</string>
 			<key>isDynamic</key>
-			<false/>
+			<true/>
 			<key>projectiles</key>
 			<array>
 				<dict>
-					<key>impact</key>
-					<dict>
-						<key>appliesHit</key>
-						<false/>
-						<key>consumeOnImpact</key>
-						<true/>
-						<key>targetMask</key>
-						<integer>1</integer>
-					</dict>
-					<key>image</key>
-					<string>enemy_round</string>
-					<key>imageDirection</key>
-					<string>up</string>
-					<key>flight</key>
-					<string>straight</string>
-					<key>launchSpeed</key>
-					<integer>270</integer>
-					<key>lifetime</key>
-					<real>2.6</real>
-					<key>zPosition</key>
-					<integer>110</integer>
 					<key>categoryMask</key>
 					<integer>8</integer>
 					<key>collisionMask</key>
@@ -86,6 +77,32 @@
 							<string>{7,16}</string>
 						</dict>
 					</array>
+					<key>flight</key>
+					<string>straight</string>
+					<key>image</key>
+					<string>enemy_round</string>
+					<key>imageDirection</key>
+					<string>up</string>
+					<key>impact</key>
+					<dict>
+						<key>appliesHit</key>
+						<false/>
+						<key>consumeOnImpact</key>
+						<true/>
+						<key>targetMask</key>
+						<integer>1</integer>
+					</dict>
+					<key>launchSpeed</key>
+					<integer>270</integer>
+					<key>lifetime</key>
+					<real>2.6000000000000001</real>
+					<key>muzzles</key>
+					<array>
+						<dict>
+							<key>offset</key>
+							<string>{0,50}</string>
+						</dict>
+					</array>
 					<key>physics</key>
 					<dict>
 						<key>radiuses</key>
@@ -96,13 +113,8 @@
 							</dict>
 						</array>
 					</dict>
-					<key>muzzles</key>
-					<array>
-						<dict>
-							<key>offset</key>
-							<string>{0,50}</string>
-						</dict>
-					</array>
+					<key>zPosition</key>
+					<integer>110</integer>
 				</dict>
 			</array>
 			<key>rangedAttack</key>
@@ -110,11 +122,11 @@
 				<key>cooldown</key>
 				<real>1.8</real>
 				<key>recovery</key>
-				<real>0.2</real>
+				<real>0.20000000000000001</real>
 				<key>targeting</key>
 				<string>radial</string>
 				<key>windup</key>
-				<real>0.3</real>
+				<real>0.29999999999999999</real>
 			</dict>
 			<key>sceneObjectType</key>
 			<string>obstacles</string>
@@ -126,7 +138,30 @@
 			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
-			<false/>
+			<true/>
+			<key>physics</key>
+			<dict>
+				<key>allowsRotation</key>
+				<false/>
+				<key>linearDamping</key>
+				<real>0</real>
+				<key>radiuses</key>
+				<array>
+					<dict>
+						<key>radius</key>
+						<real>27</real>
+					</dict>
+				</array>
+			</dict>
+			<key>collisionMasks</key>
+			<dict>
+				<key>category</key>
+				<string>staticObjectBody</string>
+				<key>collision</key>
+				<string></string>
+				<key>contact</key>
+				<string>humanPlayer</string>
+			</dict>
 		</dict>
 		<dict>
 			<key>allowedTimesToHit</key>
@@ -147,31 +182,10 @@
 			<key>image</key>
 			<string>patrol_ship</string>
 			<key>isDynamic</key>
-			<false/>
+			<true/>
 			<key>projectiles</key>
 			<array>
 				<dict>
-					<key>impact</key>
-					<dict>
-						<key>appliesHit</key>
-						<false/>
-						<key>consumeOnImpact</key>
-						<true/>
-						<key>targetMask</key>
-						<integer>1</integer>
-					</dict>
-					<key>image</key>
-					<string>enemy_round</string>
-					<key>imageDirection</key>
-					<string>up</string>
-					<key>flight</key>
-					<string>straight</string>
-					<key>launchSpeed</key>
-					<integer>270</integer>
-					<key>lifetime</key>
-					<real>2.6</real>
-					<key>zPosition</key>
-					<integer>110</integer>
 					<key>categoryMask</key>
 					<integer>8</integer>
 					<key>collisionMask</key>
@@ -185,6 +199,32 @@
 							<string>{7,16}</string>
 						</dict>
 					</array>
+					<key>flight</key>
+					<string>straight</string>
+					<key>image</key>
+					<string>enemy_round</string>
+					<key>imageDirection</key>
+					<string>up</string>
+					<key>impact</key>
+					<dict>
+						<key>appliesHit</key>
+						<false/>
+						<key>consumeOnImpact</key>
+						<true/>
+						<key>targetMask</key>
+						<integer>1</integer>
+					</dict>
+					<key>launchSpeed</key>
+					<integer>270</integer>
+					<key>lifetime</key>
+					<real>2.6000000000000001</real>
+					<key>muzzles</key>
+					<array>
+						<dict>
+							<key>offset</key>
+							<string>{0,50}</string>
+						</dict>
+					</array>
 					<key>physics</key>
 					<dict>
 						<key>radiuses</key>
@@ -195,13 +235,8 @@
 							</dict>
 						</array>
 					</dict>
-					<key>muzzles</key>
-					<array>
-						<dict>
-							<key>offset</key>
-							<string>{0,50}</string>
-						</dict>
-					</array>
+					<key>zPosition</key>
+					<integer>110</integer>
 				</dict>
 			</array>
 			<key>rangedAttack</key>
@@ -209,11 +244,11 @@
 				<key>cooldown</key>
 				<real>2.5</real>
 				<key>recovery</key>
-				<real>0.2</real>
+				<real>0.20000000000000001</real>
 				<key>targeting</key>
 				<string>radial</string>
 				<key>windup</key>
-				<real>0.3</real>
+				<real>0.29999999999999999</real>
 			</dict>
 			<key>sceneObjectType</key>
 			<string>obstacles</string>
@@ -225,11 +260,34 @@
 			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
-			<false/>
+			<true/>
+			<key>physics</key>
+			<dict>
+				<key>allowsRotation</key>
+				<false/>
+				<key>linearDamping</key>
+				<real>0</real>
+				<key>radiuses</key>
+				<array>
+					<dict>
+						<key>radius</key>
+						<real>36</real>
+					</dict>
+				</array>
+			</dict>
+			<key>collisionMasks</key>
+			<dict>
+				<key>category</key>
+				<string>staticObjectBody</string>
+				<key>collision</key>
+				<string></string>
+				<key>contact</key>
+				<string>humanPlayer</string>
+			</dict>
 		</dict>
 		<dict>
 			<key>alpha</key>
-			<real>0.55</real>
+			<real>0.55000000000000004</real>
 			<key>devices</key>
 			<array>
 				<dict>
@@ -262,5 +320,12 @@
 			<false/>
 		</dict>
 	</array>
+	<key>schema</key>
+	<dict>
+		<key>apiVersion</key>
+		<string>1.50.00</string>
+		<key>schemaVersion</key>
+		<string>1.50.00</string>
+	</dict>
 </dict>
 </plist>

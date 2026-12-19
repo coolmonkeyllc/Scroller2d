@@ -26,9 +26,9 @@
 						<key>scrollOrientation</key>
 						<string>both</string>
 						<key>speed</key>
-						<real>0</real>
+						<real>0.0</real>
 						<key>zPosition</key>
-						<real>-10</real>
+						<real>-10.0</real>
 					</dict>
 				</array>
 			</dict>
@@ -60,15 +60,43 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>100</real>
+					<real>100.0</real>
 				</dict>
 			</array>
 			<key>checkpoints</key>
 			<dict>
 				<key>image</key>
-				<string></string>
+				<string>sky_rally_beacon</string>
 				<key>locations</key>
-				<array/>
+				<array>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>offset</key>
+								<string>{0,0}</string>
+								<key>position</key>
+								<string>{0,210}</string>
+								<key>size</key>
+								<string>{76,76}</string>
+							</dict>
+						</array>
+						<key>elementName</key>
+						<string>sky_rally_beacon</string>
+						<key>id</key>
+						<string>ABE2BC69-64D3-4FFC-A4A0-E635503EB85A</string>
+						<key>image</key>
+						<string>sky_rally_beacon</string>
+						<key>isVisible</key>
+						<true/>
+						<key>useGravity</key>
+						<false/>
+						<key>zPosition</key>
+						<integer>19</integer>
+					</dict>
+				</array>
 			</dict>
 			<key>coins</key>
 			<dict>
@@ -79,6 +107,167 @@
 			<array/>
 			<key>id</key>
 			<string>8F50CC14-97B4-4925-8121-D2A5452DEB7D</string>
+			<key>levelEnd</key>
+			<dict>
+				<key>id</key>
+				<string>828D027B-9ECC-4F87-BC50-31E0372B37C5</string>
+				<key>windowItems</key>
+				<array>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{0,0}</string>
+								<key>size</key>
+								<string>{410,220}</string>
+							</dict>
+						</array>
+						<key>id</key>
+						<string>05FB147A-AB13-4897-9A44-13B8AB60A7DC</string>
+						<key>type</key>
+						<string>window</string>
+						<key>zPosition</key>
+						<integer>0</integer>
+					</dict>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{0,72}</string>
+							</dict>
+						</array>
+						<key>fontInfo</key>
+						<dict>
+							<key>fontColor</key>
+							<string>#C9EAF2</string>
+							<key>fontName</key>
+							<string>AvenirNext-Heavy</string>
+							<key>fontSize</key>
+							<integer>27</integer>
+						</dict>
+						<key>id</key>
+						<string>934DCDFC-98AF-4AD3-BCE5-6A472C75CEF2</string>
+						<key>text</key>
+						<string>SKIES SECURED</string>
+						<key>type</key>
+						<string>title</string>
+						<key>zPosition</key>
+						<integer>1</integer>
+					</dict>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{-100,10}</string>
+							</dict>
+						</array>
+						<key>extraProperties</key>
+						<array>
+							<dict>
+								<key>name</key>
+								<string>resultKey</string>
+								<key>value</key>
+								<string>score</string>
+							</dict>
+						</array>
+						<key>fontInfo</key>
+						<dict>
+							<key>fontColor</key>
+							<string>#C9EAF2</string>
+							<key>fontName</key>
+							<string>AvenirNext-Heavy</string>
+							<key>fontSize</key>
+							<integer>17</integer>
+						</dict>
+						<key>id</key>
+						<string>0AE22D27-24A9-4C47-96EB-19A585131BA5</string>
+						<key>text</key>
+						<string>SCORE</string>
+						<key>type</key>
+						<string>other</string>
+						<key>zPosition</key>
+						<integer>1</integer>
+					</dict>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{100,10}</string>
+							</dict>
+						</array>
+						<key>extraProperties</key>
+						<array>
+							<dict>
+								<key>name</key>
+								<string>resultKey</string>
+								<key>value</key>
+								<string>targets</string>
+							</dict>
+						</array>
+						<key>fontInfo</key>
+						<dict>
+							<key>fontColor</key>
+							<string>#C9EAF2</string>
+							<key>fontName</key>
+							<string>AvenirNext-Heavy</string>
+							<key>fontSize</key>
+							<integer>17</integer>
+						</dict>
+						<key>id</key>
+						<string>FDA75F6F-94CF-422B-9056-6B657C5BDE1A</string>
+						<key>text</key>
+						<string>TARGETS DEFEATED</string>
+						<key>type</key>
+						<string>other</string>
+						<key>zPosition</key>
+						<integer>1</integer>
+					</dict>
+					<dict>
+						<key>devices</key>
+						<array>
+							<dict>
+								<key>deviceName</key>
+								<string>defaultDevice</string>
+								<key>position</key>
+								<string>{0,-66}</string>
+								<key>size</key>
+								<string>{185,44}</string>
+							</dict>
+						</array>
+						<key>fontInfo</key>
+						<dict>
+							<key>fontName</key>
+							<string>AvenirNext-Heavy</string>
+							<key>fontSize</key>
+							<integer>18</integer>
+						</dict>
+						<key>id</key>
+						<string>D5F3F67F-B2E0-42DE-9AB6-814D05EA936D</string>
+						<key>text</key>
+						<string>FLY AGAIN</string>
+						<key>type</key>
+						<string>replay</string>
+						<key>zPosition</key>
+						<integer>1</integer>
+					</dict>
+				</array>
+				<key>windowOffset</key>
+				<string>{0,0}</string>
+				<key>zPosition</key>
+				<integer>1100</integer>
+			</dict>
 			<key>obstacles</key>
 			<array>
 				<dict>
@@ -105,7 +294,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>5</real>
+					<real>5.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -131,7 +320,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>5</real>
+					<real>5.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -157,7 +346,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>5</real>
+					<real>5.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -183,7 +372,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>5</real>
+					<real>5.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -209,7 +398,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>5</real>
+					<real>5.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -240,7 +429,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>80</real>
+					<real>80.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -271,7 +460,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>80</real>
+					<real>80.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -302,7 +491,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>80</real>
+					<real>80.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -333,7 +522,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>80</real>
+					<real>80.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -364,7 +553,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>80</real>
+					<real>80.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -395,7 +584,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>80</real>
+					<real>80.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -440,7 +629,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>30</real>
+					<real>30.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -471,7 +660,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>30</real>
+					<real>30.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -502,7 +691,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>30</real>
+					<real>30.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -530,7 +719,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -558,7 +747,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -586,7 +775,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -614,7 +803,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -642,7 +831,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -670,7 +859,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -698,7 +887,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -726,7 +915,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -754,7 +943,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -782,7 +971,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -810,7 +999,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -838,7 +1027,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -866,7 +1055,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -894,7 +1083,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -922,7 +1111,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -950,7 +1139,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -978,7 +1167,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 				<dict>
 					<key>elementName</key>
@@ -1006,7 +1195,7 @@
 						<array/>
 					</dict>
 					<key>zPosition</key>
-					<real>-2</real>
+					<real>-2.0</real>
 				</dict>
 			</array>
 			<key>settings</key>
@@ -1016,13 +1205,25 @@
 				<key>id</key>
 				<string>94E20A68-A10F-4A7C-A52F-231FD76B7710</string>
 				<key>scaleMode</key>
-				<string>aspectFit</string>
+				<string>aspectFill</string>
 				<key>sceneOrientation</key>
 				<string>landscape</string>
 				<key>scrollOrientation</key>
 				<string>both</string>
 				<key>size</key>
 				<string>{960.0,540.0}</string>
+				<key>viewportFraming</key>
+				<dict>
+					<key>mode</key>
+					<string>minimumVisibleSize</string>
+					<key>maximumZoomOut</key>
+					<real>1.5</real>
+					<key>minimumVisibleSize</key>
+					<array>
+						<real>720.0</real>
+						<real>420.0</real>
+					</array>
+				</dict>
 			</dict>
 			<key>shields</key>
 			<dict>
@@ -1031,12 +1232,51 @@
 			</dict>
 		</dict>
 	</array>
+	<key>objectiveRules</key>
+	<array>
+		<dict>
+			<key>amount</key>
+			<integer>1</integer>
+			<key>counter</key>
+			<string>targets</string>
+			<key>event</key>
+			<string>defeat</string>
+			<key>goal</key>
+			<integer>9</integer>
+			<key>id</key>
+			<string>EEA61F8E-5C12-40CF-AE14-863285DFFEBE</string>
+		</dict>
+		<dict>
+			<key>amount</key>
+			<integer>100</integer>
+			<key>counter</key>
+			<string>score</string>
+			<key>elementName</key>
+			<string>raider</string>
+			<key>event</key>
+			<string>defeat</string>
+			<key>id</key>
+			<string>929578CF-E594-4CC4-B9CF-5459F9E40A16</string>
+		</dict>
+		<dict>
+			<key>amount</key>
+			<integer>250</integer>
+			<key>counter</key>
+			<string>score</string>
+			<key>elementName</key>
+			<string>ship</string>
+			<key>event</key>
+			<string>defeat</string>
+			<key>id</key>
+			<string>D3E81242-161B-4C81-83B9-323D50B915DF</string>
+		</dict>
+	</array>
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.42.00</string>
+		<string>1.50.00</string>
 		<key>schemaVersion</key>
-		<string>1.42.00</string>
+		<string>1.50.00</string>
 	</dict>
 </dict>
 </plist>

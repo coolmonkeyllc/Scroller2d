@@ -13,6 +13,7 @@
 		00000000000000000000000B /* Assets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000004 /* Assets */; };
 		00000000000000000000000C /* Levels in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000005 /* Levels */; };
 		00000000000000000000001D /* LevelArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001C /* LevelArt.xcassets */; };
+		A71000000000000000000001 /* Development/SceneVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71000000000000000000002 /* Development/SceneVerification.swift */; };
 		C58437A230AA01210041DC30 /* Scroller2d.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C58437A130AA01210041DC30 /* Scroller2d.xcframework */; };
 		C5E5B4C930C65E9A002638F7 /* api_license.plist in Resources */ = {isa = PBXBuildFile; fileRef = C5E5B4C830C65E9A002638F7 /* api_license.plist */; };
 /* End PBXBuildFile section */
@@ -25,6 +26,7 @@
 		000000000000000000000005 /* Levels */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Levels; sourceTree = "<group>"; };
 		000000000000000000000007 /* DesertRuins.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DesertRuins.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		00000000000000000000001C /* LevelArt.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = LevelArt.xcassets; sourceTree = "<group>"; };
+		A71000000000000000000002 /* Development/SceneVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Development/SceneVerification.swift; sourceTree = "<group>"; };
 		C518A6BD30ABF6220085C1B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C58437A130AA01210041DC30 /* Scroller2d.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Scroller2d.xcframework; path = "../Scroller2d Api/Scroller2d.xcframework"; sourceTree = "<group>"; };
 		C5E5B4C830C65E9A002638F7 /* api_license.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = api_license.plist; sourceTree = "<group>"; };
@@ -49,6 +51,7 @@
 				000000000000000000000001 /* DesertRuinsApp.swift */,
 				000000000000000000000002 /* LevelData.swift */,
 				000000000000000000000003 /* GameScene.swift */,
+				A71000000000000000000002 /* Development/SceneVerification.swift */,
 				000000000000000000000004 /* Assets */,
 				000000000000000000000005 /* Levels */,
 				00000000000000000000001C /* LevelArt.xcassets */,
@@ -108,8 +111,9 @@
 		00000000000000000000001B /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 2700;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2730;
 			};
 			buildConfigurationList = 000000000000000000000018 /* Build configuration list for PBXProject "DesertRuins" */;
 			compatibilityVersion = "Xcode 15.0";
@@ -151,6 +155,7 @@
 				000000000000000000000008 /* DesertRuinsApp.swift in Sources */,
 				000000000000000000000009 /* LevelData.swift in Sources */,
 				00000000000000000000000A /* GameScene.swift in Sources */,
+				A71000000000000000000001 /* Development/SceneVerification.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -161,8 +166,38 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -171,6 +206,7 @@
 		000000000000000000000015 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -191,8 +227,37 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 			};
 			name = Release;
@@ -200,6 +265,7 @@
 		000000000000000000000017 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;

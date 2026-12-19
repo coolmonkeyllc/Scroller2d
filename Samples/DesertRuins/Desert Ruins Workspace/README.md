@@ -62,3 +62,11 @@ The Level End section defines the results panel shown after the player takes the
 The sample began with procedural artwork and synthesized audio. Its visuals were later refined with AI assistance toward rounded, outlined cartoon sprites. See [ARTWORK.md](../Desert%20Ruins%20iOS%20Demo/ARTWORK.md) for the current inventory, provenance notes, and asset workflow. The explorer is an original adventure character.
 
 The art and audio in this workspace may be copied, edited, used commercially, and redistributed without attribution. To the extent any rights in those assets are held by the creator of this package, they are waived to the extent permitted by law. This applies to the supplied art and audio. Scroller2d software and API license terms are separate.
+
+## Surface and underground scenes
+
+Both scenes are stored in `Levels/DesertRuins.plist`. In Level Properties,
+use **Scene & Arrivals** to inspect `surface / shaftExit` and
+`underground / shaftLanding`. Select **Underground shaft** or **Return hatch**
+to see the corresponding destination in the right inspector’s **Scene transition**
+section. Save the level and use **Sync Level to Xcode** to test the round trip.

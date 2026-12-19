@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 // Demo Swift source only; see ../LICENSE.
 
+import GameController
 import SpriteKit
 import UIKit
 import Scroller2d
@@ -9,120 +10,107 @@ import Scroller2d
 /// A free-roaming sample. World coordinates remain stable: the camera makes scenery
 /// scroll opposite to flight on both axes. No horizontal terrain assembly is required.
 @MainActor
-final class GameScene: AppSharedSceneBase {
-    @MainActor private final class Hooks: @preconcurrency SceneBaseCustomDelegate, @preconcurrency SceneBaseContactDelegate {
+final class GameScene: AppSharedSceneBase, Scroller2dInputHandling {
+    @MainActor private final class Hooks: @preconcurrency SceneBaseCustomDelegate {
         weak var game: GameScene?
         init(_ game: GameScene) { self.game = game }
-        func didMoveScene(to view: SKView) { game?.lastTime = nil }
-        func updateScene(_ time: TimeInterval) { game?.step(time) }
+        func didMoveScene(to view: SKView) {}
+        func didChangeSceneSuspension(isSuspended: Bool) {
+            if isSuspended { game?.releaseControls() }
+        }
+        func willRemoveScene(from view: SKView) { game?.releaseControls() }
+        func didActivateCheckpoint(_ destination: CheckpointController.Destination) {
+            game?.activateRallyBeacon(destination)
+        }
+        func didRequestRespawn(_ destination: CheckpointController.Destination) {
+            game?.respawnPilot(destination)
+        }
+        func didReportSceneActorEvent(_ event: SceneActorEvent) {
+            game?.handleActorEvent(event)
+        }
+        func updateScene(_ time: TimeInterval) { game?.step() }
         func didFinishSceneUpdate() { game?.finishFrame() }
         func didResolveProjectileImpact(_ impact: ProjectileImpact) { game?.projectileImpact(impact) }
-        func didBeginContact(_ contact: SKPhysicsContact) { game?.contact(contact) }
-        func didEndContact(_ contact: SKPhysicsContact) {}
         func manageSceneCallbacks(action: callbackType, function: String, object: Any?) {}
     }
     private enum Mask {
-        static let player: UInt32 = 1, enemy: UInt32 = 2
+        static let player: UInt32 = 1, enemy: UInt32 = 2, checkpoint: UInt32 = 16
     }
-    @MainActor private final class Enemy {
+    struct Enemy {
         let node: SKSpriteNode2dBase
         let ship: Bool
-        let projectile: ProjectileProperties?
-        let attack = RangedAttackController()
-        let attackPolicy: RangedAttackProperties
-        let attackRange: CGFloat
-
-        init(_ node: SKSpriteNode2dBase, ship: Bool, projectile: ProjectileProperties?,
-             attackPolicy: RangedAttackProperties, attackRange: CGFloat) {
-            self.node = node
-            self.ship = ship
-            self.projectile = projectile
-            self.attackPolicy = attackPolicy
-            self.attackRange = attackRange
-        }
     }
     private let data: LevelData
-    private let world = SKNode(), lens = SKCameraNode(), hud = SKNode()
-    private var player: SKSpriteNode2dBase!
-    private var follow: CameraFollowHelper!
-    private var playerWeapons: [ProjectileWeapon] = []
-    private var playerAutoFire: Bool { playerWeapons.first?.automaticFire ?? false }
-    private var enemies: [Enemy] = []
-    private let projectiles = SKNode()
-    private var clouds: [ParallaxLayer] = []
-    private var lastTime: TimeInterval?
-    private var delta: TimeInterval = 0
-    private var elapsed: TimeInterval = 0
-    private var invulnerable: TimeInterval = 0
-    private var health = 100, score = 0, kills = 0
-    private var totalTargets: Int { (data.resources.level.obstacles ?? []).filter { $0.isVisible != false && ["raider", "ship"].contains($0.elementName) }.count }
-    private var ended = false
-    private var heading = CGFloat.zero
-    private enum Action: Hashable { case left, right, up, down, fire, rocket, homingRocket, restart, toggleAutoFire }
+    private let world = SKNode()
+    let lens = SKCameraNode(), hud = SKNode()
+    private var session: LevelSession?
+    var player: SKSpriteNode2dBase! { session?.hero }
+    private var playerAutoFire: Bool { player?.projectileWeapons.first?.automaticFire ?? false }
+    var enemies: [Enemy] = []
+    let projectiles = SKNode()
+    private var rallyHintUntil: TimeInterval = 0
+
+    lazy var totalTargets = data.resources.visibleObstacles.filter { ["raider", "ship"].contains($0.elementName) }.count
+    enum Action: Hashable, Sendable { case left, right, up, down, fire, rocket, homingRocket, restart, toggleAutoFire }
     private let weaponActions: [Action] = [.fire, .rocket, .homingRocket]
     private var pendingRocketShots: Set<Action> = []
-    private enum InputSource: Hashable {
-        case key(UIKeyboardHIDUsage)
-        case touch(ObjectIdentifier)
-    }
-    private var inputState = GameInputState<Action, InputSource>()
-    private var steeringTouch: ObjectIdentifier?
-    private let joystick = SKShapeNode(circleOfRadius: 58)
-    private let knob = SKShapeNode(circleOfRadius: 25)
+    let inputState = SceneInputController<Action>()
+    let stick = VirtualJoystick<ObjectIdentifier>(radius: 42, baseRadius: 58, knobRadius: 25)
     private let fireButton = SKShapeNode(circleOfRadius: 45)
     private let rocketButton = SKShapeNode(rectOf: CGSize(width: 86, height: 56), cornerRadius: 13)
     private let homingButton = SKShapeNode(rectOf: CGSize(width: 86, height: 56), cornerRadius: 13)
     private let autoButton = SKShapeNode(rectOf: CGSize(width: 94, height: 28), cornerRadius: 9)
     private let restartButton = SKShapeNode(rectOf: CGSize(width: 92, height: 32), cornerRadius: 10)
-    private let titleLabel = SKLabelNode(fontNamed: "AvenirNext-Heavy")
+    let titleLabel = SKLabelNode(fontNamed: "AvenirNext-Heavy")
     private let statusLabel = SKLabelNode(fontNamed: "AvenirNext-DemiBold")
     private let scoreLabel = SKLabelNode(fontNamed: "AvenirNext-Heavy")
     private let hint = SKLabelNode(fontNamed: "AvenirNext-DemiBold")
-    private let resultPanel = SKNode()
-    private var minimapDot = SKShapeNode(circleOfRadius: 3)
+    private let minimapDot = SKShapeNode(circleOfRadius: 3)
     private let minimap = SKShapeNode(rectOf: CGSize(width: 100, height: 100), cornerRadius: 12)
-    #if DEBUG
-    private let smokeTest = ProcessInfo.processInfo.arguments.contains("--verify-gameplay")
-    #else
-    private let smokeTest = false
+    #if DEBUG && SKY_PIRATES_AUTOMATION
+    let checks = SkyPiratesVerificationState()
     #endif
-    private var smokeReported = false
-    private var smokeSequenceComplete = false
-    private var cameraTravelled = CGRect.zero
-    private var travelled = CGRect.zero
-    private var initialCamera = CGPoint.zero
-    private var shotsFired = 0, hits = 0, contacts = 0, hostileImpacts = 0
 
     init(data: LevelData) throws {
         self.data = data
         super.init(size: data.sceneSize)
+        clock.maximumDeltaTime = 1.0 / 20
         anchorPoint = CGPoint(x: 0.5, y: 0.5)
-        scaleMode = .aspectFit
+        scaleMode = .aspectFill
+        hudLayoutReferenceSize = CGSize(width: 720, height: 400)
         backgroundColor = UIColor(red: 0.015, green: 0.56, blue: 0.65, alpha: 1)
         physicsWorld.gravity = .zero
         addChild(world); addChild(lens); camera = lens
-        lens.addChild(hud); hud.zPosition = 1000
+        attachHUD(hud, zPosition: 1000)
         // Scroller2d API: weak adapter avoids the SDK's retained delegates owning the scene.
-        let hooks = Hooks(self); customDelegate = hooks; contactDelegate = hooks
+        let hooks = Hooks(self); customDelegate = hooks; contactDelegate = nil
+        inputState.keyboard = KeyboardInputMap([
+            .keyboardLeftArrow: .left, .keyboardA: .left, .keyboardRightArrow: .right, .keyboardD: .right,
+            .keyboardUpArrow: .up, .keyboardW: .up, .keyboardDownArrow: .down, .keyboardS: .down,
+            .keyboardR: .restart
+        ])
         makeHUD()
+        bindGameplayFeedback(to: hint, options: [.checkpoints, .respawns], duration: nil) { event in
+            switch event {
+            case .checkpoint: "RALLY BEACON SAVED"
+            case .respawn(let destination): destination.checkpointID == nil ? "BACK AT LAUNCH POINT" : "BACK AT THE RALLY BEACON"
+            default: nil
+            }
+        }
         try rebuild()
+        beginRun(objectiveRules: data.resources.objectiveRules)
     }
     required init?(coder: NSCoder) { fatalError("Use init(data:)") }
 
     private func rebuild() throws {
-        releaseControls(); world.removeAllChildren(); enemies.removeAll(); projectiles.removeAllChildren(); clouds.removeAll()
+        releaseControls(); world.removeAllChildren(); enemies.removeAll(); projectiles.removeAllChildren()
         world.addChild(projectiles)
-        resultPanel.removeFromParent(); resultPanel.removeAllChildren()
-        health = 100; score = 0; kills = 0; ended = false; heading = 0
-        elapsed = 0; invulnerable = 0; lastTime = nil
-        shotsFired = 0; hits = 0; contacts = 0; hostileImpacts = 0; travelled = .zero; cameraTravelled = .zero; smokeReported = false
-        if let background = data.resources.level.background?.backgrounds?.first(where: { $0.isVisible != false }),
-           let image = background.image {
-            let water = SKSpriteNode(texture: try data.texture(image), size: data.worldBounds.size)
-            water.position = CGPoint(x: data.worldBounds.midX, y: data.worldBounds.midY)
-            water.zPosition = background.zPosition ?? -10
-            world.addChild(water)
-        }
+        hud.isHidden = false
+        rallyHintUntil = 0
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        checks.shotsFired = 0; checks.hits = 0; checks.contacts = 0; checks.hostileImpacts = 0
+        checks.travelled = .zero; checks.cameraTravelled = .zero; checks.smokeReported = false
+        #endif
         // Deterministic ocean details make motion and direction readable.
         for row in -10...10 {
             for col in -10...10 {
@@ -134,36 +122,71 @@ final class GameScene: AppSharedSceneBase {
                 world.addChild(ripple)
             }
         }
-        let assembly = try LevelAssemblyHelper.buildWorld(
-            resources: data.resources, scene: self,
-            configureObstacle: { $0.allowedTimesToHit = nil },
-            didCreateObstacle: configureObstacle,
-            createCharacter: { _, _, _, _ in nil }
-        )
-        assembly.install(in: self, parent: world)
-        guard let entry = data.resources.level.characters?.first(where: { $0.isVisible != false }) else {
-            throw NSError(domain: "Skypirates", code: 2, userInfo: [NSLocalizedDescriptionKey: "Missing pilot character placement"])
+        var options = LevelSessionOptions()
+        options.cameraSmoothing = 7
+        options.cameraLookAheadProvider = { target in
+            let forward = FlightMovement.direction(target.zRotation)
+            return CGVector(dx: forward.x * 70, dy: forward.y * 70)
         }
-        let pilot = try data.resources.character(for: entry)
-        guard let weaponSettings = pilot.projectiles, !weaponSettings.isEmpty else {
-            throw missingProjectile(for: entry.elementName)
-        }
-        playerWeapons = weaponSettings.map { ProjectileWeapon(projectile: $0) }
-        let start = pilot.devices?.deviceValue(key: .position) as? CGPoint ?? .zero
-        let pilotSize = pilot.devices?.deviceValue(key: .size) as? CGSize ?? CGSize(width: 124, height: 124)
-        player = SKSpriteNode2dBase(texture: try data.texture(pilot.image ?? "hero_plane"), name: entry.name, position: start,
-            size: pilotSize, anchorPoint: CGPoint(x: 0.5,y: 0.5), zPosition: entry.zPosition, gameScene: self)
-        player.isUserInteractionEnabled = false
-        body(player, radius: 27, category: Mask.player, contacts: Mask.enemy)
-        world.addChild(player); addPropeller(to: player)
-        // Scroller2d API: both axes, smooth follow, dynamic heading-based look-ahead.
-        follow = CameraFollowHelper(camera: lens, target: player, viewportSize: size, bounds: data.worldBounds)
-        follow.followsHorizontal = true; follow.followsVertical = true; follow.smoothing = 7
-        lens.position = .zero; initialCamera = lens.position
-        hint.text = playerAutoFire ? "STEER ANY DIRECTION  ·  AUTO FIRE ON" : "HOLD FIRE OR SPACE FOR BULLETS"
+        options.playsMusic = false
+        inputState.gamepadBindings = [.up: .up, .down: .down, .left: .left, .right: .right]
+        session = try configureLevelSession(
+            resources: data.resources, playerNamed: { _ in "Pilot" }, world: { [data] _ in data.bounds },
+            input: inputState, movement: .flight(left: .left, right: .right, up: .up, down: .down,
+                                            bounds: data.bounds.playableBounds), options: options, camera: lens,
+            flightEnabled: { [weak self] in
+                guard let self, let hero = self.player else { return false }
+                return hero.health?.isRecovering(at: self.clock.elapsedPlayTime) != true
+            },
+            flightInput: testFlightInput,
+            makeHero: { [unowned self] resources, entry, scene in
+                let pilot = try resources.character(for: entry)
+                guard let weaponSettings = pilot.projectiles, !weaponSettings.isEmpty else {
+                    throw self.missingProjectile(for: entry.elementName)
+                }
+                let node = try resources.makeActor(for: entry, in: scene,
+                    texture: scene.levelTexture(pilot.image ?? "hero_plane", category: .characters))
+                if node.size == .zero { node.size = CGSize(width: 124, height: 124) }
+                return node
+            },
+            assemble: { [unowned self] resources, scene, hero, _, bounds in
+                self.enemies.removeAll()
+                return try LevelAssemblyHelper.buildWorld(
+                    resources: resources, scene: scene, target: hero,
+                    configureObstacle: { $0.allowedTimesToHit = nil },
+                    didCreateObstacle: { try self.configureObstacle($0, model: $1) },
+                    includeCharacter: { _ in false },
+                    backgroundBounds: bounds.worldBounds)
+            }, checkpointCategory: Mask.checkpoint,
+            spawnPosition: { [data] position in data.bounds.isPlayable(position) ? position : nil },
+            parent: world,
+            didInstall: { [weak self] assembly, hero, _ in
+                self?.installFlight(assembly, hero: hero)
+            })
+        refreshFlightHint()
         refreshHUD()
-        #if DEBUG
-        let patrolCooldowns = enemies.filter(\.ship).map { $0.attackPolicy.cooldown.map { String(format: "%g", Double($0)) } ?? "default" }
+    }
+
+    private func installFlight(_ assembly: LevelAssemblyHelper.WorldResult, hero: SKSpriteNode2dBase) {
+        let player = hero
+        for node in assembly.obstacles {
+            // Obstacle creation registers game-specific behavior during assembly.
+            if node.obstacleProperties?.elementName == "cloud" {
+                let speed = node.floatProperty("parallaxSpeed", default: 0.18)
+                addParallaxLayer(ParallaxLayer(nodes: [node], factor: CGVector(dx: speed, dy: speed)))
+            }
+        }
+        addPropeller(to: player)
+        bindDamageContacts(to: player, categories: Mask.enemy) { [weak self] _ in
+            #if DEBUG && SKY_PIRATES_AUTOMATION
+            self?.checks.contacts += 1
+            #endif
+        }
+        snapCameraToTarget()
+        refreshFlightHint()
+        refreshHUD()
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        let patrolCooldowns = enemies.filter(\.ship).map { $0.node.obstacleProperties?.rangedAttack?.cooldown.map { String(format: "%g", Double($0)) } ?? "default" }
         NSLog("SKYPIRATES_READY enemies=%d follow=both patrolCooldowns=%@", enemies.count,
               patrolCooldowns.joined(separator: ","))
         #else
@@ -171,17 +194,62 @@ final class GameScene: AppSharedSceneBase {
         #endif
     }
 
+    private func activateRallyBeacon(_ destination: CheckpointController.Destination) {
+        guard let id = destination.checkpointID, let beacon = checkpointController.placements[id]?.node else { return }
+        beacon.color = .systemMint
+        beacon.colorBlendFactor = 0.42
+        beacon.run(.pulse())
+        rallyHintUntil = clock.elapsedPlayTime + 2.4
+        refreshHUD()
+    }
+
+    /// Uses only the saved position. The plane retains its current heading.
+    private func respawnPilot(_ destination: CheckpointController.Destination) {
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        let previousHeading = player.zRotation
+        #endif
+        releaseControls()
+        player.removeAction(forKey: "damage")
+        player.alpha = 1
+        player.isHidden = false
+        player.resetForRespawn(at: clock.elapsedPlayTime)
+        rallyHintUntil = clock.elapsedPlayTime + 2.4
+        refreshHUD()
+
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        if checks.checkpointTest {
+            precondition(player.position == destination.position)
+            precondition(abs(player.zRotation - previousHeading) < 0.0001)
+            precondition(player.physicsBody?.velocity == .zero)
+            precondition(player.health?.current == 100 && enemies.count == totalTargets && runController.phase != .finished)
+            if checks.checkpointTestStage == 1 {
+                precondition(destination.checkpointID == nil && destination.position == .zero)
+                checks.checkpointTestStage = 2
+                NSLog("SKYPIRATES_LAUNCH_RESPAWN_PASSED")
+            } else if checks.checkpointTestStage == 3 {
+                precondition(destination.checkpointID != nil && destination.position.y == 210 && abs(player.zRotation) > 0.1)
+                checks.checkpointTestStage = 4
+                NSLog("SKYPIRATES_RALLY_RESPAWN_PASSED x=%.0f y=%.0f heading=%.2f",
+                      player.position.x, player.position.y, player.zRotation)
+            }
+        }
+        #endif
+    }
+
+    private func refreshFlightHint() {
+        defer { GameHUD.show(hint.text ?? "", on: hint, duration: nil) }
+        if !checkpointController.placements.isEmpty, checkpointController.destination.checkpointID == nil {
+            hint.text = "FLY THROUGH THE RALLY BEACON TO SAVE A RESPAWN POINT"
+        } else {
+            hint.text = playerAutoFire ? "STEER ANY DIRECTION  ·  AUTO FIRE ON" : "HOLD FIRE OR SPACE FOR BULLETS"
+        }
+    }
+
     private func configureObstacle(_ node: SKSpriteNode2dBase, model: Obstacle) throws {
         node.allowedTimesToHit = model.allowedTimesToHit ?? 1
         node.hitsRemaining = node.allowedTimesToHit
         node.isUserInteractionEnabled = false
         let kind = model.elementName ?? ""
-        if kind == "cloud" {
-            let setting = model.extraProperties?.first { $0.name == "parallaxSpeed" }
-            let speed = setting.flatMap { Double($0.value) }.map { CGFloat($0) } ?? 0.18
-            clouds.append(ParallaxLayer(nodes: [node], factor: CGVector(dx: speed, dy: speed)))
-            return
-        }
         guard kind == "raider" || kind == "ship" else { return }
         let ship = kind == "ship"
         if !ship {
@@ -189,16 +257,14 @@ final class GameScene: AppSharedSceneBase {
             node.colorBlendFactor = 0.65
             addPropeller(to: node)
         }
-        guard let weaponSettings = model.projectiles else { throw missingProjectile(for: kind) }
-        body(node, radius: ship ? 36 : 27, category: Mask.enemy, contacts: Mask.player)
-        guard let attackPolicy = model.rangedAttack,
+        guard !node.projectileWeapons.isEmpty else { throw missingProjectile(for: kind) }
+        guard model.rangedAttack != nil,
               let attackRange = model.targetDistances?.attack?.toCGPoint().x, attackRange > 0 else {
             throw NSError(domain: "Skypirates", code: 4, userInfo: [
                 NSLocalizedDescriptionKey: "Missing ranged attack settings for \(kind)"
             ])
         }
-        enemies.append(Enemy(node, ship: ship, projectile: weaponSettings.first,
-                             attackPolicy: attackPolicy, attackRange: attackRange))
+        enemies.append(Enemy(node: node, ship: ship))
     }
 
     private func missingProjectile(for element: String) -> NSError {
@@ -219,22 +285,25 @@ final class GameScene: AppSharedSceneBase {
                                idlePerFrameWait: 0.025, frequency: .foreverAutomatically))
         plane.addChild(prop)
     }
-    private func body(_ node: SKNode, radius: CGFloat, category: UInt32, contacts: UInt32) {
-        let physics = SKPhysicsBody(circleOfRadius: radius)
-        physics.affectedByGravity = false; physics.allowsRotation = false; physics.linearDamping = 0
-        physics.categoryBitMask = category; physics.contactTestBitMask = contacts; physics.collisionBitMask = 0
-        node.physicsBody = physics
+    /// Simulator input overrides leave normal play on the scene input router.
+    private var testFlightInput: ((SKSpriteNode2dBase) -> FlightGameplayInput)? {
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        guard checks.smokeTest || checks.checkpointTest else { return nil }
+        return { [weak self] hero in
+            guard let self else { return .init(enabled: false) }
+            return .init(direction: self.input(), bounds: self.data.bounds.playableBounds,
+                         enabled: hero.health?.isRecovering(at: self.clock.elapsedPlayTime) != true)
+        }
+        #else
+        return nil
+        #endif
     }
-    private func direction(_ angle: CGFloat) -> CGPoint { CGPoint(x: -sin(angle), y: cos(angle)) }
-    private func angle(to point: CGPoint) -> CGFloat { atan2(-point.x, point.y) }
-    private func turn(_ current: CGFloat, toward target: CGFloat, rate: CGFloat) -> CGFloat {
-        let difference = atan2(sin(target-current), cos(target-current))
-        return current + min(rate, max(-rate, difference))
-    }
-    private func input() -> CGPoint {
-        var value = inputState.movement(left: .left, right: .right, up: .up, down: .down)
-        if smokeTest {
-            switch Int(elapsed / 2.5) % 4 {
+    #if DEBUG && SKY_PIRATES_AUTOMATION
+    func input() -> CGPoint {
+        var value = inputState.flightInput(left: .left, right: .right, up: .up, down: .down).direction
+        if checks.checkpointTest { return CGPoint(x: 0, y: 1) }
+        if checks.smokeTest {
+            switch Int(clock.elapsedPlayTime / 2.5) % 4 {
             case 0: value = CGPoint(x: 0, y: 1)
             case 1: value = CGPoint(x: 1, y: 0)
             case 2: value = CGPoint(x: 0, y: -1)
@@ -243,69 +312,70 @@ final class GameScene: AppSharedSceneBase {
         }
         return value
     }
-    private func step(_ time: TimeInterval) {
-        guard let lastTime else { self.lastTime = time; return }
-        delta = min(1.0/20, max(0, time-lastTime)); self.lastTime = time
-        guard !ended else { return }
-        elapsed += delta; invulnerable -= delta
-        let desired = input()
-        if hypot(desired.x, desired.y) > 0.16 {
-            heading = turn(heading, toward: angle(to: desired), rate: CGFloat(delta)*4.2)
+    #endif
+    private func step() {
+        if inputState.consumePress(.restart) {
+            _ = restart()
+            return
         }
-        let forward = direction(heading)
-        player.zRotation = heading
-        player.position.x += forward.x * 195 * delta
-        player.position.y += forward.y * 195 * delta
-        let bounds = data.worldBounds.insetBy(dx: 75, dy: 75)
-        player.position.x = min(bounds.maxX, max(bounds.minX, player.position.x))
-        player.position.y = min(bounds.maxY, max(bounds.minY, player.position.y))
-        firePlayerWeapons()
+        guard runController.phase != .finished, !checkpointController.hasPendingRespawn, clock.deltaTime > 0 else { return }
+        let delta = clock.deltaTime
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        if checks.weaponTest, !checks.weaponTestCompleted { verifyIndependentWeapons() }
+        #endif
+        if rallyHintUntil > 0, clock.elapsedPlayTime >= rallyHintUntil {
+            rallyHintUntil = 0
+            refreshFlightHint()
+        }
+        let recovering = player.health?.isRecovering(at: clock.elapsedPlayTime) == true
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        let suppressInput = checks.checkpointTest
+        #else
+        let suppressInput = false
+        #endif
+        if !recovering, !suppressInput { firePlayerWeapons() }
         for enemy in enemies where enemy.node.parent != nil {
             let offset = CGPoint(x: player.position.x-enemy.node.position.x, y: player.position.y-enemy.node.position.y)
             let distance = hypot(offset.x, offset.y)
             if !enemy.ship {
-                let destination = distance < 950 ? angle(to: offset) : enemy.node.zRotation + 0.25
-                enemy.node.zRotation = turn(enemy.node.zRotation, toward: destination, rate: CGFloat(delta)*1.1)
-                let flight = direction(enemy.node.zRotation)
-                enemy.node.position.x += flight.x * 95 * delta
-                enemy.node.position.y += flight.y * 95 * delta
+                let destination = distance < 950 ? FlightMovement.heading(toward: offset) : enemy.node.zRotation + 0.25
+                enemy.node.flightMovement?.update(actor: enemy.node, targetHeading: destination, deltaTime: delta)
                 if abs(enemy.node.position.x) > 1500 || abs(enemy.node.position.y) > 1500 {
-                    enemy.node.zRotation = angle(to: CGPoint(x: -enemy.node.position.x, y: -enemy.node.position.y))
+                    enemy.node.zRotation = FlightMovement.heading(toward: CGPoint(x: -enemy.node.position.x, y: -enemy.node.position.y))
                 }
             }
-            guard let projectile = enemy.projectile else { continue }
-            enemy.attack.update(at: time, source: enemy.node, target: player,
-                                range: enemy.attackRange, policy: enemy.attackPolicy) { target in
-                fireProjectile(projectile, from: enemy.node, in: projectiles,
-                               rotation: enemy.node.zRotation, target: target)
-            }
+            enemy.node.updateObstacleRangedAttack(at: clock.elapsedPlayTime, target: player,
+                                                  projectileParent: projectiles, rotation: enemy.node.zRotation)
         }
-        refreshHUD()
-        if smokeTest { verifyGameplay() }
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        if checks.smokeTest { verifyGameplay() }
+        if checks.checkpointTest { verifyRallyRespawn() }
+        #endif
     }
-    private func firePlayerWeapons() {
-        for (weapon, action) in zip(playerWeapons, weaponActions) {
+    func firePlayerWeapons() {
+        for (index, action) in weaponActions.enumerated() {
             let trigger = action == .fire ? inputState.isHeld(.fire) : pendingRocketShots.contains(action)
-            shotsFired += weapon.update(at: elapsed, triggerHeld: trigger, in: self,
-                                       owner: player, parent: projectiles, rotation: heading,
+            let fired = player.updateProjectileWeapon(at: index, time: clock.elapsedPlayTime,
+                                       triggerHeld: trigger, parent: projectiles, rotation: player.zRotation,
                                        candidates: { [weak self] in self?.enemies.map(\.node) ?? [] })
+            #if DEBUG && SKY_PIRATES_AUTOMATION
+            checks.shotsFired += fired
+            #else
+            _ = fired
+            #endif
         }
         pendingRocketShots.removeAll(keepingCapacity: true)
     }
 
     private func finishFrame() {
-        guard player != nil, follow != nil else { return }
-        let forward = direction(heading)
-        follow.lookAhead = CGVector(dx: forward.x*70, dy: forward.y*70)
-        follow.viewportSize = size
-        follow.update(deltaTime: delta)
-        cameraTravelled = cameraTravelled.union(CGRect(x: lens.position.x, y: lens.position.y, width: 1, height: 1))
-        clouds.forEach { $0.update(cameraDisplacement: lens.position) }
-        minimapDot.position = CGPoint(x: player.position.x/data.worldBounds.width*90,
-                                     y: player.position.y/data.worldBounds.height*90)
+        guard player != nil else { return }
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        checks.cameraTravelled = checks.cameraTravelled.union(CGRect(x: lens.position.x, y: lens.position.y, width: 1, height: 1))
+        #endif
+        minimapDot.position = data.map.worldToMinimap(player.position)
     }
     private func projectileImpact(_ impact: ProjectileImpact) {
-        guard !ended else { return }
+        guard runController.phase != .finished, !checkpointController.hasPendingRespawn else { return }
         if !impact.isSplash, let radius = impact.projectile.projectile?.impact?.splashRadius, radius > 0 {
             let ring = SKShapeNode(circleOfRadius: radius)
             ring.position = world.convert(impact.point, from: self)
@@ -317,66 +387,76 @@ final class GameScene: AppSharedSceneBase {
             ring.run(.sequence([.group([.scale(to: 1, duration: 0.25), .fadeOut(withDuration: 0.35)]), .removeFromParent()]))
         }
         if impact.target === player {
-            hostileImpacts += 1
-            damagePlayer()
+            #if DEBUG && SKY_PIRATES_AUTOMATION
+            checks.hostileImpacts += 1
+            #endif
+            damagePlayer(source: impact.owner ?? impact.projectile)
         } else if let enemy = enemies.first(where: { $0.node === impact.target }) {
-            hits += 1
+            #if DEBUG && SKY_PIRATES_AUTOMATION
+            checks.hits += 1
+            #endif
+            let source = impact.owner ?? impact.projectile
+            if impact.reachedHitLimit != nil { reportActorEvent(.damaged(amount: nil), actor: enemy.node, source: source) }
             if impact.reachedHitLimit == true {
-                explosion(at: enemy.node.position); enemy.node.removeFromParent()
-                enemies.removeAll { $0 === enemy }; kills += 1; score += enemy.ship ? 250 : 100
-                if enemies.isEmpty { finish(won: true) }
+                reportActorEvent(.died, actor: enemy.node, source: source)
+                enemy.node.removeFromParent()
+                enemies.removeAll { $0.node === enemy.node }
+                if objectives.isComplete { finishFlight() }
             }
         }
     }
 
-    private func contact(_ contact: SKPhysicsContact) {
-        let mask = contact.bodyA.categoryBitMask | contact.bodyB.categoryBitMask
-        if mask == Mask.player | Mask.enemy { damagePlayer() }
+    func damagePlayer(source: SKNode?) {
+        guard runController.phase != .finished, !checkpointController.hasPendingRespawn,
+              let hull = player.health,
+              player.applyConfiguredDamage(source: source, at: clock.elapsedPlayTime) > 0 else { return }
+        #if DEBUG && SKY_PIRATES_AUTOMATION
+        checks.contacts += 1
+        #endif
+        if hull.current == 0 { checkpointController.requestRespawn() }
     }
 
-    private func damagePlayer() {
-        guard !ended, invulnerable <= 0 else { return }
-        contacts += 1; health = max(0, health-20); invulnerable = 1.2
-        player.run(.blink(times: 3, duration: 0.8), withKey: "damage")
-        if health == 0 { explosion(at: player.position); finish(won: false) }
-    }
-    private func explosion(at position: CGPoint) {
-        for i in 0..<10 {
-            let spark = SKShapeNode(circleOfRadius: CGFloat(7+i%4))
-            spark.fillColor = i%2 == 0 ? .systemYellow : .systemOrange; spark.strokeColor = .clear
-            spark.position = position; spark.zPosition = 180; world.addChild(spark)
-            let theta = CGFloat(i) * .pi * 2 / 10
-            spark.run(.sequence([.group([.moveBy(x: cos(theta)*65, y: sin(theta)*65, duration: 0.4),
-                                         .fadeOut(withDuration: 0.4), .scale(to: 0.15, duration: 0.4)]), .removeFromParent()]))
+    private func handleActorEvent(_ event: SceneActorEvent) {
+        switch event.kind {
+        case .damaged:
+            if event.actor === player {
+                player.run(.blink(times: 3, duration: 0.8), withKey: "damage")
+            }
+        case .died:
+            explosion(at: event.actor.position)
+        @unknown default:
+            break
         }
     }
-    private func finish(won: Bool) {
-        guard !ended else { return }; ended = true
-        refreshHUD()
-        releaseControls(); projectiles.removeAllChildren()
-        let panel = SKShapeNode(rectOf: CGSize(width: 390, height: 180), cornerRadius: 24)
-        panel.fillColor = UIColor(red: 0.025, green: 0.16, blue: 0.22, alpha: 0.96)
-        panel.strokeColor = UIColor.white.withAlphaComponent(0.5)
-        resultPanel.addChild(panel)
-        let title = label(won ? "SKIES SECURED" : "AIRCRAFT LOST", size: 27)
-        title.position.y = 38; resultPanel.addChild(title)
-        let summary = label("Score \(score)  ·  Targets \(kills)/\(totalTargets)", size: 18)
-        resultPanel.addChild(summary)
-        let replay = label("TAP TO FLY AGAIN", size: 18); replay.position.y = -48
-        resultPanel.addChild(replay); hud.addChild(resultPanel)
+    private func explosion(at position: CGPoint) {
+        GameEffects.burst(at: position, in: world, colors: [.systemYellow, .systemOrange], zPosition: 180)
     }
-    private func label(_ text: String, size: CGFloat) -> SKLabelNode {
-        let node = SKLabelNode(fontNamed: "AvenirNext-Heavy"); node.text = text
-        node.fontSize = size; node.fontColor = .white; node.verticalAlignmentMode = .center
-        return node
+
+    var flightResults: LevelResultValues {
+        LevelResultValues(customFields: ["score": String(statistics.value(for: "score")), "targets": "\(objectives["targets"])/\(totalTargets)"])
+    }
+
+    func finishFlight() {
+        guard finishLevel(with: .won, values: flightResults, minimumZPosition: hud.zPosition + 1) else { return }
+        refreshHUD()
+        releaseControls()
+        projectiles.removeAllChildren()
+        hud.isHidden = levelResultsNode != nil
+        if !hud.isHidden { hint.text = "SKIES SECURED  ·  RESTART TO FLY AGAIN" }
+    }
+    func label(_ text: String, size: CGFloat) -> SKLabelNode {
+        GameHUD.label(text, size: size)
     }
     private func makeHUD() {
+        var topLeftPanels: [SKNode] = []
+        var topRightPanels: [SKNode] = []
         for (position, width) in [(CGPoint(x: -size.width/2+150, y: size.height/2-47), CGFloat(270)),
                                   (CGPoint(x: size.width/2-113, y: size.height/2-37), CGFloat(190))] {
             let panel = SKShapeNode(rectOf: CGSize(width: width, height: 66), cornerRadius: 14)
             panel.fillColor = UIColor(red: 0.025, green: 0.20, blue: 0.27, alpha: 0.72)
             panel.strokeColor = UIColor.white.withAlphaComponent(0.25); panel.zPosition = -1
             panel.position = position; hud.addChild(panel)
+            if position.x < 0 { topLeftPanels.append(panel) } else { topRightPanels.append(panel) }
         }
         titleLabel.text = "SKYPIRATES"; titleLabel.fontSize = 25
         titleLabel.horizontalAlignmentMode = .left; titleLabel.position = CGPoint(x: -size.width/2+30, y: size.height/2-44)
@@ -386,11 +466,11 @@ final class GameScene: AppSharedSceneBase {
         scoreLabel.fontSize = 21; scoreLabel.horizontalAlignmentMode = .right
         scoreLabel.position = CGPoint(x: size.width/2-30, y: size.height/2-42); hud.addChild(scoreLabel)
         hint.fontSize = 13; hint.position.y = -size.height/2+30; hud.addChild(hint)
-        joystick.position = CGPoint(x: -size.width/2+96, y: -size.height/2+90)
-        joystick.fillColor = UIColor(red: 0.03, green: 0.22, blue: 0.30, alpha: 0.5)
-        joystick.strokeColor = UIColor.white.withAlphaComponent(0.5); joystick.lineWidth = 3
-        knob.fillColor = UIColor.white.withAlphaComponent(0.65); knob.strokeColor = .clear
-        joystick.addChild(knob); hud.addChild(joystick)
+        stick.base.position = CGPoint(x: -size.width/2+96, y: -size.height/2+90)
+        stick.base.fillColor = UIColor(red: 0.03, green: 0.22, blue: 0.30, alpha: 0.5)
+        stick.base.strokeColor = UIColor.white.withAlphaComponent(0.5); stick.base.lineWidth = 3
+        stick.knob.fillColor = UIColor.white.withAlphaComponent(0.65); stick.knob.strokeColor = .clear
+        hud.addChild(stick.base)
         fireButton.position = CGPoint(x: size.width/2-86, y: -size.height/2+84)
         fireButton.fillColor = .systemRed; fireButton.strokeColor = UIColor.white.withAlphaComponent(0.7)
         fireButton.lineWidth = 3; fireButton.addChild(label("FIRE", size: 20)); hud.addChild(fireButton)
@@ -415,23 +495,47 @@ final class GameScene: AppSharedSceneBase {
         minimap.fillColor = UIColor.black.withAlphaComponent(0.22); minimap.strokeColor = UIColor.white.withAlphaComponent(0.3)
         minimapDot.fillColor = .systemYellow; minimapDot.strokeColor = .clear
         minimap.addChild(minimapDot); hud.addChild(minimap)
+        bindHUD(statusLabel) { [weak self] _, _ in
+            guard let self else { return "" }
+            let rally = self.checkpointController.destination.checkpointID == nil ? "" : "   ·   RALLY"
+            return "HULL \(self.player?.health?.current ?? 100)%   ·   TARGETS \(self.objectives["targets"])/\(self.totalTargets)\(rally)"
+        }
+        bindHUD(scoreLabel) { stats, _ in String(format: "Score %04d", stats.value(for: "score")) }
+        func anchor(_ node: SKNode, _ anchor: HUDAnchor) {
+            let origin = anchor.position(in: hudBounds)
+            layoutHUD(node, at: anchor, offset: CGPoint(x: node.position.x - origin.x, y: node.position.y - origin.y))
+        }
+        for node in topLeftPanels { layoutHUD(node, at: .topLeft, offset: CGPoint(x: 150, y: -47)) }
+        for node in topRightPanels { layoutHUD(node, at: .topRight, offset: CGPoint(x: -113, y: -37)) }
+        layoutHUD(titleLabel, at: .topLeft, offset: CGPoint(x: 30, y: -44))
+        layoutHUD(statusLabel, at: .topLeft, offset: CGPoint(x: 30, y: -69))
+        layoutHUD(scoreLabel, at: .topRight, offset: CGPoint(x: -30, y: -42))
+        layoutHUD(restartButton, at: .topRight, offset: CGPoint(x: -76, y: -75))
+        anchor(hint, .bottom)
+        anchor(stick.base, .bottomLeft)
+        for node in [fireButton, rocketButton, homingButton, autoButton] { anchor(node, .bottomRight) }
+        anchor(minimap, .right)
     }
     private func refreshHUD() {
-        statusLabel.text = "HULL \(health)%   ·   TARGETS \(kills)/\(totalTargets)"
         (autoButton.children.first as? SKLabelNode)?.text = playerAutoFire ? "AUTO ON" : "AUTO OFF"
-        scoreLabel.text = String(format: "Score %04d", score)
     }
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if levelResultsNode != nil {
+            for touch in touches {
+                if restart(at: touch.location(in: self)) { break }
+            }
+            return
+        }
         for touch in touches {
             let point = touch.location(in: hud)
-            if ended || restartButton.frame.contains(point) { restart(); return }
+            if restartButton.frame.contains(point) { restart(); return }
             if autoButton.frame.contains(point) { toggleAutoFire(); continue }
             if let action = weaponAction(at: point) {
                 setInput(action, for: .touch(ObjectIdentifier(touch)))
                 continue
             }
-            if steeringTouch == nil && point.x < 0 {
-                steeringTouch = ObjectIdentifier(touch); steer(touch)
+            if stick.owner == nil && point.x < 0 {
+                steer(touch)
             }
         }
     }
@@ -442,91 +546,69 @@ final class GameScene: AppSharedSceneBase {
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        for touch in touches where ObjectIdentifier(touch) == steeringTouch { steer(touch) }
+        for touch in touches where ObjectIdentifier(touch) == stick.owner { steer(touch) }
     }
     private func steer(_ touch: UITouch) {
-        let point = touch.location(in: joystick)
-        let distance = max(1, hypot(point.x, point.y)), reach = min(42, distance)
-        knob.position = CGPoint(x: point.x/distance*reach, y: point.y/distance*reach)
-        inputState.setDirection(CGPoint(x: knob.position.x/42, y: knob.position.y/42),
-                                for: .touch(ObjectIdentifier(touch)))
+        let id = ObjectIdentifier(touch)
+        if stick.update(touch.location(in: stick.base), for: id) {
+            inputState.setDirection(stick.direction, for: .touch(id))
+        }
     }
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         for touch in touches {
             let id = ObjectIdentifier(touch)
             inputState.setAction(nil, for: .touch(id))
-            if id == steeringTouch {
-                inputState.setDirection(nil, for: .touch(id))
-                steeringTouch = nil
-                knob.position = .zero
-            }
+            if stick.release(id) { inputState.setDirection(nil, for: .touch(id)) }
         }
     }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { touchesEnded(touches, with: event) }
     func key(_ usage: UIKeyboardHIDUsage, pressed: Bool) -> Bool {
         let action: Action
         switch usage {
-        case .keyboardLeftArrow, .keyboardA: action = .left
-        case .keyboardRightArrow, .keyboardD: action = .right
-        case .keyboardUpArrow, .keyboardW: action = .up
-        case .keyboardDownArrow, .keyboardS: action = .down
         case .keyboardSpacebar: action = .fire
         case .keyboard1: action = .rocket
         case .keyboard2: action = .homingRocket
-        case .keyboardR: action = .restart
         case .keyboardF: action = .toggleAutoFire
         default: return false
         }
-        setInput(pressed ? action : nil, for: .key(usage))
+        setInput(pressed ? action : nil, for: .keyboard(Int(usage.rawValue)))
         return true
     }
-    private func setInput(_ action: Action?, for source: InputSource) {
+    private func setInput(_ action: Action?, for source: SceneInputSource) {
         switch inputState.setAction(action, for: source).pressed {
         case .rocket: pendingRocketShots.insert(.rocket)
         case .homingRocket: pendingRocketShots.insert(.homingRocket)
-        case .restart: restart()
         case .toggleAutoFire: toggleAutoFire()
         default: break
         }
     }
     private func toggleAutoFire() {
-        playerWeapons.first?.automaticFire.toggle()
-        hint.text = playerAutoFire ? "AUTO FIRE ON" : "HOLD FIRE OR SPACE FOR BULLETS"
+        player.projectileWeapons.first?.automaticFire.toggle()
+        rallyHintUntil = 0
+        refreshFlightHint()
         refreshHUD()
     }
     func releaseControls() {
         inputState.reset()
         pendingRocketShots.removeAll(keepingCapacity: true)
-        knob.position = .zero
-        steeringTouch = nil
+        stick.reset()
     }
-    func setActive(_ active: Bool) { releaseControls(); lastTime = nil; isPaused = !active }
-    func stopDemo() { setActive(false) }
-    private func restart() {
-        do { try rebuild() } catch { hint.text = error.localizedDescription; NSLog("SKYPIRATES_RESTART_FAILED %@", error.localizedDescription) }
+    @discardableResult
+    func restart(at point: CGPoint? = nil) -> Bool {
+        do {
+            if runController.phase == .finished {
+                guard try replayLevel(at: point, rebuild: { try rebuild() }) else { return false }
+            } else {
+                try rebuild()
+                beginRun(objectiveRules: data.resources.objectiveRules)
+            }
+            hud.isHidden = false
+            return true
+        } catch {
+            hint.text = error.localizedDescription
+            NSLog("SKYPIRATES_RESTART_FAILED %@", error.localizedDescription)
+            return false
+        }
     }
-    private func verifyGameplay() {
-        travelled = travelled.union(CGRect(x: player.position.x, y: player.position.y, width: 1, height: 1))
-        guard elapsed > 10, !smokeReported, !smokeSequenceComplete else { return }
-        smokeReported = true
-        let passed = travelled.width > 200 && travelled.height > 200 && shotsFired > 20 && hits > 0
-            && contacts > 0 && hostileImpacts > 0 && cameraTravelled.width > 200 && cameraTravelled.height > 200
-            && lens.position.x.isFinite && lens.position.y.isFinite
-        NSLog("SKYPIRATES_SMOKE_%@ xRange=%.0f yRange=%.0f shots=%d hits=%d hostileImpacts=%d contacts=%d cameraX=%.0f cameraY=%.0f",
-              passed ? "PASSED" : "FAILED", travelled.width, travelled.height, shotsFired, hits, hostileImpacts, contacts, lens.position.x, lens.position.y)
-        guard passed else { return }
-        smokeSequenceComplete = true
-        // Explicitly exercise result presentation and the same restart path used by touch/R.
-        finish(won: true)
-        let showedResults = ended && resultPanel.parent === hud
-        restart()
-        let replayed = showedResults && !ended && health == 100 && score == 0 && kills == 0
-            && enemies.count == totalTargets && projectiles.children.isEmpty && resultPanel.parent == nil
-        setActive(false)
-        let paused = isPaused && steeringTouch == nil && !inputState.isHeld(.fire)
-        setActive(true)
-        let resumed = !isPaused && lastTime == nil
-        NSLog("SKYPIRATES_REPLAY_%@ pauseResume=%@ targets=%d", replayed ? "PASSED" : "FAILED",
-              paused && resumed ? "passed" : "failed", enemies.count)
-    }
+
 }

@@ -2,160 +2,141 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>schema</key>
-	<dict>
-		<key>schemaVersion</key>
-		<string>1.00.00</string>
-		<key>apiVersion</key>
-		<string>1.00.00</string>
-	</dict>
 	<key>characters</key>
 	<array>
 		<dict>
-			<key>elementName</key>
-			<string>dune_explorer</string>
-			<key>sceneObjectType</key>
-			<string>character</string>
-			<key>image</key>
-			<string>dune_explorer_Idle</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{126,94}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
-			<key>useGravity</key>
-			<false/>
-			<key>isDynamic</key>
-			<false/>
 			<key>actions</key>
 			<dict>
-				<key>initial</key>
-				<string>Idle</string>
+				<key>attack</key>
+				<string>Slash</string>
 				<key>idle</key>
+				<string>Idle</string>
+				<key>initial</key>
 				<string>Idle</string>
 				<key>move</key>
 				<string>Running</string>
-				<key>attack</key>
-				<string>Slash</string>
+				<key>jump</key>
+				<string>Jumping</string>
+				<key>jumpFrequency</key>
+				<string>once</string>
+			</dict>
+			<key>actorGameplay</key>
+			<dict>
+				<key>health</key>
+				<dict>
+					<key>contactDamage</key>
+					<integer>1</integer>
+					<key>maximum</key>
+					<integer>1</integer>
+				</dict>
+				<key>melee</key>
+				<dict>
+					<key>damage</key>
+					<integer>1</integer>
+					<key>forwardReach</key>
+					<integer>88</integer>
+					<key>rearReach</key>
+					<integer>12</integer>
+					<key>verticalReach</key>
+					<integer>62</integer>
+					<key>windup</key>
+					<real>0.095</real>
+				</dict>
+				<key>movement</key>
+				<dict>
+					<key>airAcceleration</key>
+					<integer>300</integer>
+					<key>airSpeedLimit</key>
+					<integer>570</integer>
+					<key>jumpBuffer</key>
+					<real>0.14</real>
+					<key>jumpVelocity</key>
+					<integer>650</integer>
+					<key>mode</key>
+					<string>platform</string>
+					<key>speed</key>
+					<integer>282</integer>
+				</dict>
 			</dict>
 			<key>animation</key>
 			<dict>
+				<key>animationFrameStart</key>
+				<integer>0</integer>
+				<key>frequency</key>
+				<string>foreverAutomatically</string>
 				<key>id</key>
 				<string>1C9A73D2-E89A-45E8-BC83-F3BB7A638129</string>
-				<key>frequency</key>
-				<string>foreverAutomatically</string>
-				<key>animationFrameStart</key>
-				<integer>0</integer>
 				<key>waitPerAnimationFrame</key>
 				<dict>
-					<key>initial</key>
-					<real>0.17</real>
+					<key>attack</key>
+					<real>0.07</real>
 					<key>idle</key>
+					<real>0.17</real>
+					<key>initial</key>
 					<real>0.17</real>
 					<key>move</key>
 					<real>0.08</real>
-					<key>attack</key>
-					<real>0.07</real>
+					<key>jump</key>
+					<real>0.09</real>
 				</dict>
 			</dict>
-			<key>soundEffects</key>
-			<array>
-				<dict>
-					<key>id</key>
-					<string>FA210E0F-80F9-4EEA-B0CA-7C254034636A</string>
-					<key>filename</key>
-					<string>blade_slash</string>
-					<key>soundExtension</key>
-					<string>wav</string>
-					<key>soundType</key>
-					<string>attack</string>
-					<key>volume</key>
-					<real>0.7</real>
-					<key>waitForCompletion</key>
-					<false/>
-				</dict>
-				<dict>
-					<key>id</key>
-					<string>3A5C15A5-23B1-445F-AA2B-799331F86391</string>
-					<key>filename</key>
-					<string>stone_hit</string>
-					<key>soundExtension</key>
-					<string>wav</string>
-					<key>soundType</key>
-					<string>touch</string>
-					<key>volume</key>
-					<real>0.6</real>
-					<key>waitForCompletion</key>
-					<false/>
-				</dict>
-			</array>
-		</dict>
-		<dict>
-			<key>elementName</key>
-			<string>ruin_guardian</string>
-			<key>sceneObjectType</key>
-			<string>character</string>
-			<key>image</key>
-			<string>ruin_guardian_Idle</string>
+			<key>animationAtlasPrefix</key>
+			<string>Characters_dune_explorer</string>
+			<key>collisionMasks</key>
+			<dict>
+				<key>category</key>
+				<string>humanPlayer</string>
+				<key>collision</key>
+				<string>staticObjectBody</string>
+				<key>contact</key>
+				<string>objectCausesDamageAllSides,enemyTouch</string>
+			</dict>
 			<key>devices</key>
 			<array>
 				<dict>
 					<key>deviceName</key>
 					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{126,94}</string>
 					<key>offset</key>
 					<string>{0,0}</string>
+					<key>size</key>
+					<string>{126,94}</string>
 				</dict>
 			</array>
-			<key>useGravity</key>
-			<false/>
+			<key>elementName</key>
+			<string>dune_explorer</string>
+			<key>image</key>
+			<string>dune_explorer_Idle</string>
 			<key>isDynamic</key>
-			<false/>
-			<key>actions</key>
+			<true/>
+			<key>physics</key>
 			<dict>
-				<key>initial</key>
-				<string>Idle</string>
-				<key>idle</key>
-				<string>Idle</string>
-				<key>move</key>
-				<string>Running</string>
-				<key>attack</key>
-				<string>Slash</string>
-			</dict>
-			<key>animation</key>
-			<dict>
-				<key>id</key>
-				<string>5D0DDD52-DFA0-4E82-A772-9782979F1298</string>
-				<key>frequency</key>
-				<string>foreverAutomatically</string>
-				<key>animationFrameStart</key>
+				<key>allowsRotation</key>
+				<false/>
+				<key>friction</key>
 				<integer>0</integer>
-				<key>waitPerAnimationFrame</key>
-				<dict>
-					<key>initial</key>
-					<real>0.17</real>
-					<key>idle</key>
-					<real>0.17</real>
-					<key>move</key>
-					<real>0.08</real>
-					<key>attack</key>
-					<real>0.07</real>
-				</dict>
+				<key>linearDamping</key>
+				<integer>0</integer>
+				<key>rectangles</key>
+				<array>
+					<dict>
+						<key>center</key>
+						<string>{0,-7}</string>
+						<key>size</key>
+						<string>{30,69}</string>
+					</dict>
+				</array>
+				<key>restitution</key>
+				<integer>0</integer>
 			</dict>
+			<key>sceneObjectType</key>
+			<string>character</string>
 			<key>soundEffects</key>
 			<array>
 				<dict>
-					<key>id</key>
-					<string>A5050ADC-9CE0-4205-9BDD-73B846973CC8</string>
 					<key>filename</key>
 					<string>blade_slash</string>
+					<key>id</key>
+					<string>FA210E0F-80F9-4EEA-B0CA-7C254034636A</string>
 					<key>soundExtension</key>
 					<string>wav</string>
 					<key>soundType</key>
@@ -166,10 +147,10 @@
 					<false/>
 				</dict>
 				<dict>
-					<key>id</key>
-					<string>F8F623AD-B7CB-473D-8C52-4229F91EE07A</string>
 					<key>filename</key>
 					<string>stone_hit</string>
+					<key>id</key>
+					<string>3A5C15A5-23B1-445F-AA2B-799331F86391</string>
 					<key>soundExtension</key>
 					<string>wav</string>
 					<key>soundType</key>
@@ -180,7 +161,151 @@
 					<false/>
 				</dict>
 			</array>
+			<key>useGravity</key>
+			<true/>
+			<key>usePrecision</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>actions</key>
+			<dict>
+				<key>attack</key>
+				<string>Slash</string>
+				<key>idle</key>
+				<string>Idle</string>
+				<key>move</key>
+				<string>Running</string>
+			</dict>
+			<key>actorGameplay</key>
+			<dict>
+				<key>health</key>
+				<dict>
+					<key>maximum</key>
+					<integer>1</integer>
+				</dict>
+			</dict>
+			<key>animation</key>
+			<dict>
+				<key>animationFrameStart</key>
+				<integer>0</integer>
+				<key>frequency</key>
+				<string>foreverAutomatically</string>
+				<key>id</key>
+				<string>5D0DDD52-DFA0-4E82-A772-9782979F1298</string>
+				<key>waitPerAnimationFrame</key>
+				<dict>
+					<key>attack</key>
+					<real>0.07</real>
+					<key>idle</key>
+					<real>0.17</real>
+					<key>initial</key>
+					<real>0.17</real>
+					<key>move</key>
+					<real>0.08</real>
+				</dict>
+			</dict>
+			<key>animationAtlasPrefix</key>
+			<string>Characters_ruin_guardian</string>
+			<key>collisionMasks</key>
+			<dict>
+				<key>category</key>
+				<string>enemyTouch</string>
+			</dict>
+			<key>devices</key>
+			<array>
+				<dict>
+					<key>deviceName</key>
+					<string>defaultDevice</string>
+					<key>offset</key>
+					<string>{0,0}</string>
+					<key>size</key>
+					<string>{126,94}</string>
+				</dict>
+			</array>
+			<key>elementName</key>
+			<string>ruin_guardian</string>
+			<key>image</key>
+			<string>ruin_guardian_Idle</string>
+			<key>isDynamic</key>
+			<false/>
+			<key>physics</key>
+			<dict>
+				<key>polygons</key>
+				<array>
+					<dict>
+						<key>action</key>
+						<string>idle</string>
+						<key>direction</key>
+						<string>both</string>
+						<key>id</key>
+						<string>1E8856E8-A9D7-4DC8-A41E-F0C73C9FE843</string>
+						<key>points</key>
+						<array>
+							<dict>
+								<key>point</key>
+								<string>{-15,-41.5}</string>
+							</dict>
+							<dict>
+								<key>point</key>
+								<string>{15,-41.5}</string>
+							</dict>
+							<dict>
+								<key>point</key>
+								<string>{15,27.5}</string>
+							</dict>
+							<dict>
+								<key>point</key>
+								<string>{-15,27.5}</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+			</dict>
+			<key>sceneObjectType</key>
+			<string>character</string>
+			<key>soundEffects</key>
+			<array>
+				<dict>
+					<key>filename</key>
+					<string>blade_slash</string>
+					<key>id</key>
+					<string>A5050ADC-9CE0-4205-9BDD-73B846973CC8</string>
+					<key>soundExtension</key>
+					<string>wav</string>
+					<key>soundType</key>
+					<string>attack</string>
+					<key>volume</key>
+					<real>0.7</real>
+					<key>waitForCompletion</key>
+					<false/>
+				</dict>
+				<dict>
+					<key>filename</key>
+					<string>stone_hit</string>
+					<key>id</key>
+					<string>F8F623AD-B7CB-473D-8C52-4229F91EE07A</string>
+					<key>soundExtension</key>
+					<string>wav</string>
+					<key>soundType</key>
+					<string>touch</string>
+					<key>volume</key>
+					<real>0.6</real>
+					<key>waitForCompletion</key>
+					<false/>
+				</dict>
+			</array>
+			<key>startsMirrored</key>
+			<true/>
+			<key>useGravity</key>
+			<false/>
 		</dict>
 	</array>
+	<key>schema</key>
+	<dict>
+		<key>apiVersion</key>
+		<string>1.50.00</string>
+		<key>schemaVersion</key>
+		<string>1.50.00</string>
+	</dict>
 </dict>
 </plist>

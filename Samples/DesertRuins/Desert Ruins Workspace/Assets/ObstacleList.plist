@@ -2,224 +2,253 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>schema</key>
-	<dict>
-		<key>schemaVersion</key>
-		<string>1.00.00</string>
-		<key>apiVersion</key>
-		<string>1.00.00</string>
-	</dict>
 	<key>obstacles</key>
 	<array>
 		<dict>
-			<key>elementName</key>
-			<string>bloom_cactus</string>
-			<key>sceneObjectType</key>
-			<string>obstacles</string>
-			<key>image</key>
-			<string>bloom_cactus</string>
 			<key>devices</key>
 			<array>
 				<dict>
 					<key>deviceName</key>
 					<string>defaultDevice</string>
+					<key>offset</key>
+					<string>{0,0}</string>
 					<key>size</key>
 					<string>{55,85}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
 				</dict>
 			</array>
-			<key>useGravity</key>
-			<false/>
+			<key>elementName</key>
+			<string>bloom_cactus</string>
+			<key>image</key>
+			<string>bloom_cactus</string>
 			<key>isDynamic</key>
+			<false/>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
+			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
 			<false/>
 		</dict>
 		<dict>
-			<key>elementName</key>
-			<string>trail_crate</string>
-			<key>sceneObjectType</key>
-			<string>obstacles</string>
-			<key>image</key>
-			<string>trail_crate</string>
 			<key>devices</key>
 			<array>
 				<dict>
 					<key>deviceName</key>
 					<string>defaultDevice</string>
+					<key>offset</key>
+					<string>{0,0}</string>
 					<key>size</key>
 					<string>{53,53}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
 				</dict>
 			</array>
-			<key>useGravity</key>
-			<false/>
+			<key>elementName</key>
+			<string>trail_crate</string>
+			<key>collisionMasks</key>
+			<dict>
+				<key>category</key>
+				<string>staticObjectBody</string>
+				<key>collision</key>
+				<string>humanPlayer</string>
+				<key>contact</key>
+				<string></string>
+			</dict>
+			<key>physics</key>
+			<dict>
+				<key>rectangles</key>
+				<array>
+					<dict>
+						<key>size</key>
+						<string>{45.05, 46.64}</string>
+					</dict>
+				</array>
+				<key>friction</key>
+				<real>0.0</real>
+			</dict>
+			<key>objectClassType</key>
+			<string>floorAboveGround</string>
+			<key>image</key>
+			<string>trail_crate</string>
 			<key>isDynamic</key>
+			<false/>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
+			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
 			<true/>
 		</dict>
 		<dict>
-			<key>elementName</key>
-			<string>iron_spikes</string>
-			<key>sceneObjectType</key>
-			<string>obstacles</string>
-			<key>image</key>
-			<string>iron_spikes</string>
 			<key>devices</key>
 			<array>
 				<dict>
 					<key>deviceName</key>
 					<string>defaultDevice</string>
+					<key>offset</key>
+					<string>{0,0}</string>
 					<key>size</key>
 					<string>{80,40}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
 				</dict>
 			</array>
-			<key>useGravity</key>
-			<false/>
+			<key>elementName</key>
+			<string>iron_spikes</string>
+			<key>collisionMasks</key>
+			<dict>
+				<key>category</key>
+				<string>objectCausesDamageAllSides</string>
+				<key>collision</key>
+				<string></string>
+				<key>contact</key>
+				<string></string>
+			</dict>
+			<key>physics</key>
+			<dict>
+				<key>rectangles</key>
+				<array>
+					<dict>
+						<key>size</key>
+						<string>{60.8, 30.4}</string>
+					</dict>
+				</array>
+				<key>friction</key>
+				<real>0.0</real>
+			</dict>
+			<key>image</key>
+			<string>iron_spikes</string>
 			<key>isDynamic</key>
+			<false/>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
+			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
 			<true/>
 		</dict>
 		<dict>
-			<key>elementName</key>
-			<string>watch_saw</string>
-			<key>sceneObjectType</key>
-			<string>obstacles</string>
-			<key>image</key>
-			<string>watch_saw</string>
+			<key>animation</key>
+			<dict>
+				<key>animationFrameStart</key>
+				<integer>0</integer>
+				<key>frequency</key>
+				<string>foreverAutomatically</string>
+				<key>id</key>
+				<string>D994021C-AF03-4469-B054-AF5770C5D949</string>
+				<key>waitPerAnimationFrame</key>
+				<dict>
+					<key>idle</key>
+					<real>0.074999999999999997</real>
+					<key>initial</key>
+					<real>0.074999999999999997</real>
+				</dict>
+			</dict>
 			<key>devices</key>
 			<array>
 				<dict>
 					<key>deviceName</key>
 					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{65,65}</string>
 					<key>offset</key>
 					<string>{0,0}</string>
+					<key>size</key>
+					<string>{65,65}</string>
 				</dict>
 			</array>
-			<key>useGravity</key>
-			<false/>
+			<key>elementName</key>
+			<string>watch_saw</string>
+			<key>collisionMasks</key>
+			<dict>
+				<key>category</key>
+				<string>objectCausesDamageAllSides</string>
+				<key>collision</key>
+				<string></string>
+				<key>contact</key>
+				<string></string>
+			</dict>
+			<key>physics</key>
+			<dict>
+				<key>rectangles</key>
+				<array>
+					<dict>
+						<key>size</key>
+						<string>{49.4, 49.4}</string>
+					</dict>
+				</array>
+				<key>friction</key>
+				<real>0.0</real>
+			</dict>
+			<key>image</key>
+			<string>watch_saw</string>
 			<key>isDynamic</key>
 			<false/>
-			<key>usePhysics</key>
-			<true/>
-			<key>animation</key>
-			<dict>
-				<key>id</key>
-				<string>D994021C-AF03-4469-B054-AF5770C5D949</string>
-				<key>frequency</key>
-				<string>foreverAutomatically</string>
-				<key>animationFrameStart</key>
-				<integer>0</integer>
-				<key>waitPerAnimationFrame</key>
-				<dict>
-					<key>initial</key>
-					<real>0.075</real>
-					<key>idle</key>
-					<real>0.075</real>
-				</dict>
-			</dict>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
 			<key>soundEffects</key>
 			<array>
 				<dict>
-					<key>id</key>
-					<string>2D19486F-1F1E-46C2-A197-AB9FD1E6051D</string>
 					<key>filename</key>
 					<string>stone_hit</string>
+					<key>id</key>
+					<string>2D19486F-1F1E-46C2-A197-AB9FD1E6051D</string>
 					<key>soundExtension</key>
 					<string>wav</string>
 					<key>soundType</key>
 					<string>touch</string>
 					<key>volume</key>
-					<real>0.6</real>
+					<real>0.59999999999999998</real>
 					<key>waitForCompletion</key>
 					<false/>
 				</dict>
 			</array>
+			<key>useGravity</key>
+			<false/>
+			<key>usePhysics</key>
+			<true/>
 		</dict>
 		<dict>
-			<key>elementName</key>
-			<string>relic_gate</string>
-			<key>sceneObjectType</key>
-			<string>obstacles</string>
-			<key>image</key>
-			<string>relic_gate</string>
 			<key>devices</key>
 			<array>
 				<dict>
 					<key>deviceName</key>
 					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{184,156}</string>
 					<key>offset</key>
 					<string>{0,0}</string>
+					<key>size</key>
+					<string>{184,156}</string>
 				</dict>
 			</array>
-			<key>useGravity</key>
-			<false/>
+			<key>elementName</key>
+			<string>relic_gate</string>
+			<key>image</key>
+			<string>relic_gate</string>
 			<key>isDynamic</key>
+			<false/>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
+			<key>useGravity</key>
 			<false/>
 			<key>usePhysics</key>
 			<false/>
 		</dict>
 		<dict>
-			<key>id</key>
-			<string>71F45F48-EC70-5E7E-BD50-725A6FFD6501</string>
-			<key>elementName</key>
-			<string>crossing_rope</string>
-			<key>sceneObjectType</key>
-			<string>obstacles</string>
-			<key>objectClassType</key>
-			<string>rope</string>
-			<key>image</key>
-			<string>crossing_rope</string>
-			<key>anchorPoint</key>
-			<string>{0.5,1}</string>
-			<key>useGravity</key>
-			<false/>
-			<key>isDynamic</key>
-			<false/>
-			<key>usePhysics</key>
-			<false/>
 			<key>allowHeroAttach</key>
 			<true/>
+			<key>anchorPoint</key>
+			<string>{0.5,1}</string>
 			<key>climbable</key>
 			<dict>
-				<key>top</key>
-				<array>
-					<real>0.0</real>
-					<real>-171.0</real>
-				</array>
 				<key>bottom</key>
 				<array>
 					<real>0.0</real>
-					<real>-332.0</real>
+					<real>-332</real>
 				</array>
-				<key>grabRadius</key>
-				<real>36.0</real>
 				<key>climbSpeed</key>
-				<real>124.0</real>
+				<real>124</real>
+				<key>grabRadius</key>
+				<real>36</real>
+				<key>top</key>
+				<array>
+					<real>0.0</real>
+					<real>-171</real>
+				</array>
 			</dict>
-			<key>rotationProperties</key>
-			<dict>
-				<key>rotateForever</key>
-				<true/>
-				<key>rotateType</key>
-				<string>pendulum</string>
-				<key>rotation</key>
-				<real>23.0</real>
-				<key>rotateDuration</key>
-				<real>1.55</real>
-			</dict>
-			<key>zPosition</key>
-			<integer>95</integer>
 			<key>devices</key>
 			<array>
 				<dict>
@@ -231,81 +260,115 @@
 					<string>{28,342}</string>
 				</dict>
 			</array>
-		</dict>
-		<dict>
-			<key>id</key>
-			<string>AB02B4EE-FD68-557F-8716-A032621F5319</string>
 			<key>elementName</key>
-			<string>segmented_crossing_rope</string>
-			<key>sceneObjectType</key>
-			<string>obstacles</string>
+			<string>crossing_rope</string>
+			<key>id</key>
+			<string>71F45F48-EC70-5E7E-BD50-725A6FFD6501</string>
+			<key>image</key>
+			<string>crossing_rope</string>
+			<key>isDynamic</key>
+			<false/>
 			<key>objectClassType</key>
 			<string>rope</string>
-			<key>image</key>
-			<string>crossing_rope_anchor</string>
-			<key>anchorPoint</key>
-			<string>{0.5,1}</string>
+			<key>rotationProperties</key>
+			<dict>
+				<key>rotateDuration</key>
+				<real>1.55</real>
+				<key>rotateForever</key>
+				<true/>
+				<key>rotateType</key>
+				<string>pendulum</string>
+				<key>rotation</key>
+				<real>23</real>
+			</dict>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
 			<key>useGravity</key>
-			<false/>
-			<key>isDynamic</key>
 			<false/>
 			<key>usePhysics</key>
 			<false/>
+			<key>zPosition</key>
+			<integer>95</integer>
+		</dict>
+		<dict>
 			<key>allowHeroAttach</key>
 			<true/>
+			<key>anchorPoint</key>
+			<string>{0.5,1}</string>
 			<key>climbable</key>
 			<dict>
-				<key>top</key>
-				<array>
-					<real>0.0</real>
-					<real>-171.0</real>
-				</array>
 				<key>bottom</key>
 				<array>
 					<real>0.0</real>
-					<real>-321.0</real>
+					<real>-321</real>
 				</array>
-				<key>grabRadius</key>
-				<real>52.0</real>
 				<key>climbSpeed</key>
-				<real>124.0</real>
+				<real>124</real>
+				<key>grabRadius</key>
+				<real>52</real>
+				<key>top</key>
+				<array>
+					<real>0.0</real>
+					<real>-171</real>
+				</array>
 			</dict>
-			<key>rotationProperties</key>
-			<dict>
-				<key>rotation</key>
-				<real>22.0</real>
-			</dict>
-			<key>zPosition</key>
-			<integer>95</integer>
 			<key>devices</key>
 			<array>
 				<dict>
 					<key>deviceName</key>
 					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{8,8}</string>
 					<key>offset</key>
 					<string>{0,0}</string>
+					<key>size</key>
+					<string>{8,8}</string>
 				</dict>
 			</array>
+			<key>elementName</key>
+			<string>segmented_crossing_rope</string>
+			<key>id</key>
+			<string>AB02B4EE-FD68-557F-8716-A032621F5319</string>
+			<key>image</key>
+			<string>crossing_rope_anchor</string>
+			<key>isDynamic</key>
+			<false/>
+			<key>objectClassType</key>
+			<string>rope</string>
+			<key>rotationProperties</key>
+			<dict>
+				<key>rotation</key>
+				<real>22</real>
+			</dict>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
 			<key>segmentedMotion</key>
 			<dict>
-				<key>maximumStretchFraction</key>
-				<real>0.045</real>
-				<key>stiffness</key>
-				<real>5.0</real>
 				<key>damping</key>
-				<real>0.18</real>
+				<real>0.17999999999999999</real>
+				<key>maximumStretchFraction</key>
+				<real>0.044999999999999998</real>
+				<key>stiffness</key>
+				<real>5</real>
 			</dict>
 			<key>siblings</key>
 			<array>
 				<dict>
-					<key>siblingType</key>
-					<string>child</string>
+					<key>devices</key>
+					<array>
+						<dict>
+							<key>deviceName</key>
+							<string>defaultDevice</string>
+							<key>size</key>
+							<string>{28,57}</string>
+						</dict>
+					</array>
 					<key>image</key>
 					<string>crossing_rope_segment_1</string>
+					<key>siblingType</key>
+					<string>child</string>
 					<key>zPosition</key>
 					<integer>0</integer>
+				</dict>
+				<dict>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -315,14 +378,14 @@
 							<string>{28,57}</string>
 						</dict>
 					</array>
-				</dict>
-				<dict>
-					<key>siblingType</key>
-					<string>child</string>
 					<key>image</key>
 					<string>crossing_rope_segment_2</string>
+					<key>siblingType</key>
+					<string>child</string>
 					<key>zPosition</key>
 					<integer>0</integer>
+				</dict>
+				<dict>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -332,14 +395,14 @@
 							<string>{28,57}</string>
 						</dict>
 					</array>
-				</dict>
-				<dict>
-					<key>siblingType</key>
-					<string>child</string>
 					<key>image</key>
 					<string>crossing_rope_segment_3</string>
+					<key>siblingType</key>
+					<string>child</string>
 					<key>zPosition</key>
 					<integer>0</integer>
+				</dict>
+				<dict>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -349,14 +412,14 @@
 							<string>{28,57}</string>
 						</dict>
 					</array>
-				</dict>
-				<dict>
-					<key>siblingType</key>
-					<string>child</string>
 					<key>image</key>
 					<string>crossing_rope_segment_4</string>
+					<key>siblingType</key>
+					<string>child</string>
 					<key>zPosition</key>
 					<integer>0</integer>
+				</dict>
+				<dict>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -366,31 +429,14 @@
 							<string>{28,57}</string>
 						</dict>
 					</array>
-				</dict>
-				<dict>
-					<key>siblingType</key>
-					<string>child</string>
 					<key>image</key>
 					<string>crossing_rope_segment_5</string>
-					<key>zPosition</key>
-					<integer>0</integer>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{28,57}</string>
-						</dict>
-					</array>
-				</dict>
-				<dict>
 					<key>siblingType</key>
 					<string>child</string>
-					<key>image</key>
-					<string>crossing_rope_segment_6</string>
 					<key>zPosition</key>
 					<integer>0</integer>
+				</dict>
+				<dict>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -400,35 +446,22 @@
 							<string>{28,57}</string>
 						</dict>
 					</array>
-				</dict>
-			</array>
-		</dict>
-		<dict>
-			<key>id</key>
-			<string>6F1EE524-BD81-5A2A-A435-B47C984DA648</string>
-			<key>elementName</key>
-			<string>plank_bridge</string>
-			<key>sceneObjectType</key>
-			<string>obstacles</string>
-			<key>image</key>
-			<string>crossing_rope_anchor</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{8,8}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
+					<key>image</key>
+					<string>crossing_rope_segment_6</string>
+					<key>siblingType</key>
+					<string>child</string>
+					<key>zPosition</key>
+					<integer>0</integer>
 				</dict>
 			</array>
 			<key>useGravity</key>
 			<false/>
-			<key>isDynamic</key>
-			<false/>
 			<key>usePhysics</key>
 			<false/>
+			<key>zPosition</key>
+			<integer>95</integer>
+		</dict>
+		<dict>
 			<key>collisionMasks</key>
 			<dict>
 				<key>category</key>
@@ -436,6 +469,27 @@
 				<key>collision</key>
 				<string>humanPlayer</string>
 			</dict>
+			<key>devices</key>
+			<array>
+				<dict>
+					<key>deviceName</key>
+					<string>defaultDevice</string>
+					<key>offset</key>
+					<string>{0,0}</string>
+					<key>size</key>
+					<string>{8,8}</string>
+				</dict>
+			</array>
+			<key>elementName</key>
+			<string>plank_bridge</string>
+			<key>id</key>
+			<string>6F1EE524-BD81-5A2A-A435-B47C984DA648</string>
+			<key>image</key>
+			<string>crossing_rope_anchor</string>
+			<key>isDynamic</key>
+			<false/>
+			<key>sceneObjectType</key>
+			<string>obstacles</string>
 			<key>segmentedMotion</key>
 			<dict>
 				<key>anchors</key>
@@ -445,27 +499,21 @@
 						<integer>6</integer>
 						<key>position</key>
 						<array>
-							<real>238.0</real>
+							<real>238</real>
 							<real>0.0</real>
 						</array>
 					</dict>
 				</array>
+				<key>damping</key>
+				<real>0.25</real>
 				<key>isWalkable</key>
 				<true/>
 				<key>maximumStretchFraction</key>
 				<real>0.0</real>
-				<key>damping</key>
-				<real>0.25</real>
 			</dict>
 			<key>siblings</key>
 			<array>
 				<dict>
-					<key>siblingType</key>
-					<string>child</string>
-					<key>image</key>
-					<string>bridge_plank</string>
-					<key>zPosition</key>
-					<integer>0</integer>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -475,14 +523,14 @@
 							<string>{40,12}</string>
 						</dict>
 					</array>
+					<key>image</key>
+					<string>bridge_plank</string>
+					<key>siblingType</key>
+					<string>child</string>
+					<key>zPosition</key>
+					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>siblingType</key>
-					<string>child</string>
-					<key>image</key>
-					<string>bridge_plank</string>
-					<key>zPosition</key>
-					<integer>0</integer>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -492,14 +540,14 @@
 							<string>{40,12}</string>
 						</dict>
 					</array>
+					<key>image</key>
+					<string>bridge_plank</string>
+					<key>siblingType</key>
+					<string>child</string>
+					<key>zPosition</key>
+					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>siblingType</key>
-					<string>child</string>
-					<key>image</key>
-					<string>bridge_plank</string>
-					<key>zPosition</key>
-					<integer>0</integer>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -509,14 +557,14 @@
 							<string>{40,12}</string>
 						</dict>
 					</array>
+					<key>image</key>
+					<string>bridge_plank</string>
+					<key>siblingType</key>
+					<string>child</string>
+					<key>zPosition</key>
+					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>siblingType</key>
-					<string>child</string>
-					<key>image</key>
-					<string>bridge_plank</string>
-					<key>zPosition</key>
-					<integer>0</integer>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -526,14 +574,14 @@
 							<string>{40,12}</string>
 						</dict>
 					</array>
+					<key>image</key>
+					<string>bridge_plank</string>
+					<key>siblingType</key>
+					<string>child</string>
+					<key>zPosition</key>
+					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>siblingType</key>
-					<string>child</string>
-					<key>image</key>
-					<string>bridge_plank</string>
-					<key>zPosition</key>
-					<integer>0</integer>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -543,14 +591,14 @@
 							<string>{40,12}</string>
 						</dict>
 					</array>
+					<key>image</key>
+					<string>bridge_plank</string>
+					<key>siblingType</key>
+					<string>child</string>
+					<key>zPosition</key>
+					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>siblingType</key>
-					<string>child</string>
-					<key>image</key>
-					<string>bridge_plank</string>
-					<key>zPosition</key>
-					<integer>0</integer>
 					<key>devices</key>
 					<array>
 						<dict>
@@ -560,11 +608,28 @@
 							<string>{40,12}</string>
 						</dict>
 					</array>
+					<key>image</key>
+					<string>bridge_plank</string>
+					<key>siblingType</key>
+					<string>child</string>
+					<key>zPosition</key>
+					<integer>0</integer>
 				</dict>
 			</array>
+			<key>useGravity</key>
+			<false/>
+			<key>usePhysics</key>
+			<false/>
 			<key>zPosition</key>
 			<integer>95</integer>
 		</dict>
 	</array>
+	<key>schema</key>
+	<dict>
+		<key>apiVersion</key>
+		<string>1.50.00</string>
+		<key>schemaVersion</key>
+		<string>1.50.00</string>
+	</dict>
 </dict>
 </plist>
