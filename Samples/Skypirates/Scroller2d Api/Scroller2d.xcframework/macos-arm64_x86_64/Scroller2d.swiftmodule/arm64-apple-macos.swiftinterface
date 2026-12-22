@@ -482,6 +482,345 @@ extension Scroller2d::AppSharedSceneBase {
   @discardableResult
   @_Concurrency::MainActor @preconcurrency public func fireProjectile(_ config: Scroller2d::ProjectileProperties, from owner: SpriteKit::SKNode, in parent: SpriteKit::SKNode, rotation: CoreFoundation::CGFloat, target: SpriteKit::SKNode? = nil, homingTarget: SpriteKit::SKNode? = nil, candidates: (() -> [SpriteKit::SKNode])? = nil, acquireTarget: (() -> SpriteKit::SKNode?)? = nil) -> Swift::Int
 }
+@_Concurrency::MainActor final public class CheckpointController {
+  public struct Destination : Swift::Equatable {
+    public let checkpointID: Foundation::UUID?
+    public let position: CoreFoundation::CGPoint
+    public static func == (a: Scroller2d::CheckpointController.Scroller2d::Destination, b: Scroller2d::CheckpointController.Scroller2d::Destination) -> Swift::Bool
+  }
+  public struct Placement {
+    public let id: Foundation::UUID
+    public let node: SpriteKit::SKSpriteNode
+    public let frames: [SpriteKit::SKTexture]
+  }
+  @_Concurrency::MainActor final public var placements: [Foundation::UUID : Scroller2d::CheckpointController.Scroller2d::Placement] {
+    get
+  }
+  @_Concurrency::MainActor final public func bindHero(_ hero: SpriteKit::SKNode, sensorCategory: Swift::UInt32 = 1 << 31, automaticRespawn: Swift::Bool = true, spawnPosition: ((CoreFoundation::CGPoint) -> CoreFoundation::CGPoint?)? = nil)
+  @_Concurrency::MainActor final public var destination: Scroller2d::CheckpointController.Scroller2d::Destination {
+    get
+  }
+  @_Concurrency::MainActor final public var reachedCheckpointIDs: Swift::Set<Foundation::UUID> {
+    get
+  }
+  @_Concurrency::MainActor final public var hasPendingRespawn: Swift::Bool {
+    get
+  }
+  @_Concurrency::MainActor final public var activeCheckpoint: Scroller2d::CheckpointController.Scroller2d::Placement? {
+    get
+  }
+  @_Concurrency::MainActor final public var hasActiveCheckpoint: Swift::Bool {
+    get
+  }
+  @_Concurrency::MainActor final public var checkpointCount: Swift::Int {
+    get
+  }
+  @_Concurrency::MainActor final public var reachedCheckpointCount: Swift::Int {
+    get
+  }
+  @_Concurrency::MainActor final public func restoreCheckpointAppearance()
+  @_Concurrency::MainActor final public func animateCheckpoint(_ id: Foundation::UUID, from start: Swift::Int = 0, frameTime: Foundation::TimeInterval = 0.11)
+  @_Concurrency::MainActor public init()
+  @_Concurrency::MainActor final public func reset(initialSpawn: CoreFoundation::CGPoint)
+  @discardableResult
+  @_Concurrency::MainActor final public func register(id: Foundation::UUID, spawn: CoreFoundation::CGPoint) -> Swift::Bool
+  @discardableResult
+  @_Concurrency::MainActor final public func activate(id: Foundation::UUID) -> Swift::Bool
+  @discardableResult
+  @_Concurrency::MainActor final public func requestRespawn() -> Swift::Bool
+  @_Concurrency::MainActor public static func respawn(_ hero: SpriteKit::SKNode, at position: CoreFoundation::CGPoint)
+  @objc deinit
+}
+@_Concurrency::MainActor public struct LevelPickup {
+  public enum Kind : Swift::String {
+    case coin, artifact, shield
+    public init?(rawValue: Swift::String)
+    public typealias RawValue = Swift::String
+    public var rawValue: Swift::String {
+      get
+    }
+  }
+  public enum Item {
+    case coin(Scroller2d::Coin)
+    case artifact(Scroller2d::Artifact)
+    case shield(Scroller2d::Shield)
+    public var kind: Scroller2d::LevelPickup.Scroller2d::Kind {
+      get
+    }
+  }
+  @_Concurrency::MainActor public let item: Scroller2d::LevelPickup.Scroller2d::Item
+  @_Concurrency::MainActor public let repeatIndex: Swift::Int
+  @_Concurrency::MainActor public let node: SpriteKit::SKSpriteNode
+  @_Concurrency::MainActor public let soundEffects: [Scroller2d::GameSound]
+  @_Concurrency::MainActor public var kind: Scroller2d::LevelPickup.Scroller2d::Kind {
+    get
+  }
+}
+@_Concurrency::MainActor public struct LevelPickupCollection {
+  @_Concurrency::MainActor public let hero: SpriteKit::SKNode
+  @_Concurrency::MainActor public let pickup: Scroller2d::LevelPickup
+}
+public struct LevelResultValues : Swift::Equatable {
+  public let coinsCollected: Swift::Int
+  public let coinTotal: Swift::Int?
+  public let artifactsCollected: Swift::Int
+  public let customFields: [Swift::String : Swift::String]
+  public init(coinsCollected: Swift::Int = 0, coinTotal: Swift::Int? = nil, artifactsCollected: Swift::Int = 0, customFields: [Swift::String : Swift::String] = [:])
+  public static func == (a: Scroller2d::LevelResultValues, b: Scroller2d::LevelResultValues) -> Swift::Bool
+}
+public struct LevelRunResult : Swift::Equatable {
+  public let outcome: Scroller2d::SceneRunController.Scroller2d::Outcome
+  public let elapsedPlayTime: Foundation::TimeInterval
+  public let values: Scroller2d::LevelResultValues
+  public static func == (a: Scroller2d::LevelRunResult, b: Scroller2d::LevelRunResult) -> Swift::Bool
+}
+@_Concurrency::MainActor final public class ActorInteractionController {
+  public typealias Response = @_Concurrency::MainActor @Sendable (Scroller2d::SKSpriteNodeSharedBase, SpriteKit::SKPhysicsBody) -> Swift::Bool
+  @_Concurrency::MainActor public init()
+  @discardableResult
+  @_Concurrency::MainActor final public func start(_ actor: Scroller2d::SKSpriteNodeSharedBase, frames: [SpriteKit::SKTexture] = [], response: Scroller2d::ActorInteractionController.Scroller2d::Response? = nil) -> Swift::Bool
+  @discardableResult
+  @_Concurrency::MainActor final public func start(_ actor: Scroller2d::SKSpriteNodeSharedBase, settings: Scroller2d::ActorInteractionProperties, frames: [SpriteKit::SKTexture] = [], response: Scroller2d::ActorInteractionController.Scroller2d::Response? = nil) -> Swift::Bool
+  @_Concurrency::MainActor final public func isActive(for actor: Scroller2d::SKSpriteNodeSharedBase) -> Swift::Bool
+  @_Concurrency::MainActor final public func cancel(for actor: Scroller2d::SKSpriteNodeSharedBase)
+  @_Concurrency::MainActor final public func reset()
+  @_Concurrency::MainActor final public func advance(in scene: SpriteKit::SKScene, deltaTime: Foundation::TimeInterval)
+  @objc deinit
+}
+@_Concurrency::MainActor final public class SceneContactRouter {
+  public enum Phase {
+    case began, ended
+    public static func == (a: Scroller2d::SceneContactRouter.Scroller2d::Phase, b: Scroller2d::SceneContactRouter.Scroller2d::Phase) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public struct Event {
+    public let phase: Scroller2d::SceneContactRouter.Scroller2d::Phase
+    public let source: SpriteKit::SKPhysicsBody
+    public let other: SpriteKit::SKPhysicsBody
+  }
+  @_Concurrency::MainActor final public var typeResolver: ((SpriteKit::SKNode) -> Scroller2d::sceneObjectType?)?
+  @_Concurrency::MainActor public init()
+  @discardableResult
+  @_Concurrency::MainActor final public func addRule(sourceType: Scroller2d::sceneObjectType, otherMask: Swift::UInt32, otherType: Scroller2d::sceneObjectType? = nil, handler: @escaping (Scroller2d::SceneContactRouter.Scroller2d::Event) -> Swift::Void) -> Foundation::UUID
+  @_Concurrency::MainActor final public func removeRule(_ id: Foundation::UUID)
+  @_Concurrency::MainActor final public func dispatch(_ phase: Scroller2d::SceneContactRouter.Scroller2d::Phase, _ a: SpriteKit::SKPhysicsBody, _ b: SpriteKit::SKPhysicsBody)
+  @objc deinit
+}
+public enum ActorContactSide : Swift::UInt32 {
+  case top
+  case side
+  case bottom
+  public init?(rawValue: Swift::UInt32)
+  public typealias RawValue = Swift::UInt32
+  public var rawValue: Swift::UInt32 {
+    get
+  }
+}
+public enum ContactTargetShape {
+  case bounds
+  case circle
+  public static func == (a: Scroller2d::ContactTargetShape, b: Scroller2d::ContactTargetShape) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+@_Concurrency::MainActor public struct ActorContactResponseEvent {
+  @_Concurrency::MainActor public let actor: SpriteKit::SKNode
+  @_Concurrency::MainActor public let target: SpriteKit::SKNode
+  @_Concurrency::MainActor public let side: Scroller2d::ActorContactSide
+  @_Concurrency::MainActor public let direction: CoreFoundation::CGFloat
+  @_Concurrency::MainActor public let proposedVelocity: CoreFoundation::CGVector
+}
+@_Concurrency::MainActor final public class ContactResponseController {
+  public typealias Response = @_Concurrency::MainActor @Sendable (Scroller2d::ActorContactResponseEvent) -> Swift::Bool
+  @_Concurrency::MainActor public init()
+  @discardableResult
+  @_Concurrency::MainActor final public func registerTarget(_ node: SpriteKit::SKNode, bounds: CoreFoundation::CGRect, shape: Scroller2d::ContactTargetShape = .bounds) -> Swift::Bool
+  @discardableResult
+  @_Concurrency::MainActor final public func bind(_ actor: SpriteKit::SKNode, bounds: CoreFoundation::CGRect, settings: Scroller2d::ContactResponseProperties, response: Scroller2d::ContactResponseController.Scroller2d::Response? = nil) -> Swift::Bool
+  @_Concurrency::MainActor final public func unregisterTarget(_ node: SpriteKit::SKNode)
+  @_Concurrency::MainActor final public func unbind(_ actor: SpriteKit::SKNode)
+  @_Concurrency::MainActor final public func reset()
+  @_Concurrency::MainActor final public func synchronize(_ node: SpriteKit::SKNode)
+  @_Concurrency::MainActor final public func synchronize(in scene: SpriteKit::SKScene)
+  @_Concurrency::MainActor final public func advance(in scene: SpriteKit::SKScene, deltaTime: Foundation::TimeInterval)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class SceneClock {
+  @_Concurrency::MainActor final public var maximumDeltaTime: Swift::Double
+  @_Concurrency::MainActor final public var deltaTime: Swift::Double {
+    get
+  }
+  @_Concurrency::MainActor final public var elapsedPlayTime: Swift::Double {
+    get
+  }
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class SceneRunController {
+  public enum Phase : Swift::Equatable {
+    case ready, playing, paused, finished
+    public static func == (a: Scroller2d::SceneRunController.Scroller2d::Phase, b: Scroller2d::SceneRunController.Scroller2d::Phase) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public enum Outcome : Swift::Equatable {
+    case won, lost
+    public static func == (a: Scroller2d::SceneRunController.Scroller2d::Outcome, b: Scroller2d::SceneRunController.Scroller2d::Outcome) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  @_Concurrency::MainActor final public var phase: Scroller2d::SceneRunController.Scroller2d::Phase {
+    get
+  }
+  @_Concurrency::MainActor final public var outcome: Scroller2d::SceneRunController.Scroller2d::Outcome? {
+    get
+  }
+  @_Concurrency::MainActor final public var isSuspended: Swift::Bool {
+    get
+  }
+  @objc deinit
+}
+public struct SceneActorEvent {
+  public let actor: SpriteKit::SKNode
+  public let source: SpriteKit::SKNode?
+  public let kind: Scroller2d::SceneActorEvent.Scroller2d::Kind
+  public enum Kind {
+    case damaged(amount: CoreFoundation::CGFloat?)
+    case died
+  }
+}
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class RunObjectives {
+  @_Concurrency::MainActor final public var isComplete: Swift::Bool {
+    get
+  }
+  @_Concurrency::MainActor final public subscript(key: Swift::String) -> Swift::Int {
+    get
+  }
+  @discardableResult
+  @_Concurrency::MainActor final public func record(_ key: Swift::String, amount: Swift::Int = 1) -> Swift::Int
+  @objc deinit
+}
+@_Concurrency::MainActor final public class ActorHealth {
+  @_Concurrency::MainActor final public let maximum: Swift::Int
+  @_Concurrency::MainActor final public var current: Swift::Int {
+    get
+  }
+  @_Concurrency::MainActor public init(maximum: Swift::Int)
+  @_Concurrency::MainActor final public func isProtected(at time: Foundation::TimeInterval) -> Swift::Bool
+  @_Concurrency::MainActor final public func isRecovering(at time: Foundation::TimeInterval) -> Swift::Bool
+  @discardableResult
+  @_Concurrency::MainActor final public func damage(_ amount: Swift::Int, actor: SpriteKit::SKNode, source: SpriteKit::SKNode? = nil, at time: Foundation::TimeInterval, protection: Foundation::TimeInterval = 0) -> Swift::Int
+  @_Concurrency::MainActor final public func restore(_ health: Swift::Int? = nil, at time: Foundation::TimeInterval, protection: Foundation::TimeInterval = 0, recovery: Foundation::TimeInterval = 0)
+  @objc deinit
+}
+@_Concurrency::MainActor final public class PlatformMovement {
+  @_Concurrency::MainActor final public var runSpeed: CoreFoundation::CGFloat
+  @_Concurrency::MainActor final public var jumpVelocity: CoreFoundation::CGFloat
+  @_Concurrency::MainActor final public var jumpBuffer: Foundation::TimeInterval
+  @_Concurrency::MainActor final public var airAcceleration: CoreFoundation::CGFloat
+  @_Concurrency::MainActor final public var airSpeedLimit: CoreFoundation::CGFloat
+  @_Concurrency::MainActor final public var preservesAirMomentum: Swift::Bool
+  @_Concurrency::MainActor public init(runSpeed: CoreFoundation::CGFloat, jumpVelocity: CoreFoundation::CGFloat, jumpBuffer: Foundation::TimeInterval = 0.14, airAcceleration: CoreFoundation::CGFloat = 0, airSpeedLimit: CoreFoundation::CGFloat = 0)
+  @_Concurrency::MainActor final public func bufferJump(at time: Foundation::TimeInterval)
+  @_Concurrency::MainActor final public func hasBufferedJump(at time: Foundation::TimeInterval) -> Swift::Bool
+  @_Concurrency::MainActor final public func clearJump()
+  @_Concurrency::MainActor final public func reset()
+  @discardableResult
+  @_Concurrency::MainActor final public func update(actor: Scroller2d::SKSpriteNodeSharedBase, axis: CoreFoundation::CGFloat, grounded: Swift::Bool, allowsJump: Swift::Bool = true, at time: Foundation::TimeInterval, deltaTime: Foundation::TimeInterval) -> Swift::Bool
+  @objc deinit
+}
+@_Concurrency::MainActor public struct FlightMovement {
+  @_Concurrency::MainActor public var speed: CoreFoundation::CGFloat
+  @_Concurrency::MainActor public var turnRate: CoreFoundation::CGFloat
+  @_Concurrency::MainActor public var deadZone: CoreFoundation::CGFloat
+  @_Concurrency::MainActor public init(speed: CoreFoundation::CGFloat, turnRate: CoreFoundation::CGFloat, deadZone: CoreFoundation::CGFloat = 0.16)
+  @_Concurrency::MainActor public static func direction(_ heading: CoreFoundation::CGFloat) -> CoreFoundation::CGPoint
+  @_Concurrency::MainActor public static func heading(toward vector: CoreFoundation::CGPoint) -> CoreFoundation::CGFloat
+  @_Concurrency::MainActor public func update(actor: SpriteKit::SKNode, input: CoreFoundation::CGPoint = .zero, targetHeading: CoreFoundation::CGFloat? = nil, deltaTime: Foundation::TimeInterval, bounds: CoreFoundation::CGRect? = nil, enabled: Swift::Bool = true)
+}
+@_Concurrency::MainActor final public class MeleeAttack {
+  @_Concurrency::MainActor public init()
+  @_Concurrency::MainActor final public func isSwinging(at time: Foundation::TimeInterval) -> Swift::Bool
+  @discardableResult
+  @_Concurrency::MainActor final public func begin(at time: Foundation::TimeInterval, windup: Foundation::TimeInterval, duration: Foundation::TimeInterval, activeWindow: Foundation::TimeInterval = 0) -> Swift::Bool
+  @_Concurrency::MainActor final public func targets(in candidates: [SpriteKit::SKNode], from actor: SpriteKit::SKNode, facing: CoreFoundation::CGFloat, horizontalReach: Swift::ClosedRange<CoreFoundation::CGFloat>, verticalReach: CoreFoundation::CGFloat, at time: Foundation::TimeInterval) -> [SpriteKit::SKNode]
+  @_Concurrency::MainActor final public func reset()
+  @objc deinit
+}
+@_Concurrency::MainActor public struct SceneDamageContact {
+  @_Concurrency::MainActor public let hero: Scroller2d::SKSpriteNodeSharedBase
+  @_Concurrency::MainActor public let source: SpriteKit::SKNode
+  @_Concurrency::MainActor public let amount: Swift::Int
+  @_Concurrency::MainActor public let defeated: Swift::Bool
+}
+public enum LocomotionState : Swift::Equatable, Swift::Sendable {
+  case idle, moving, airborne, attacking, defeated
+  public static func == (a: Scroller2d::LocomotionState, b: Scroller2d::LocomotionState) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct PlatformGameplayInput {
+  public var axis: CoreFoundation::CGFloat
+  public var jumpPressed: Swift::Bool
+  public var allowsJump: Swift::Bool
+  public var grounded: Swift::Bool?
+  public init(axis: CoreFoundation::CGFloat = 0, jumpPressed: Swift::Bool = false, allowsJump: Swift::Bool = true, grounded: Swift::Bool? = nil)
+}
+public struct FlightGameplayInput {
+  public var direction: CoreFoundation::CGPoint
+  public var targetHeading: CoreFoundation::CGFloat?
+  public var bounds: CoreFoundation::CGRect?
+  public var enabled: Swift::Bool
+  public init(direction: CoreFoundation::CGPoint = .zero, targetHeading: CoreFoundation::CGFloat? = nil, bounds: CoreFoundation::CGRect? = nil, enabled: Swift::Bool = true)
+}
+public struct LevelSessionOptions : Swift::Sendable {
+  public var followsHero: Swift::Bool
+  public var constrainsHero: Swift::Bool
+  public var heroUsesBodyBounds: Swift::Bool
+  public var horizontalBoundsStartAtSceneEdge: Swift::Bool
+  public var cameraLookAheadProvider: (@_Concurrency::MainActor @Sendable (SpriteKit::SKNode) -> CoreFoundation::CGVector)?
+  public var cameraSmoothing: CoreFoundation::CGFloat
+  public var cameraLookAhead: CoreFoundation::CGVector
+  public var groundCollisionTopInset: CoreFoundation::CGFloat
+  public var playsMusic: Swift::Bool
+  public var playsLevelSounds: Swift::Bool
+  public init()
+}
+public enum LevelSessionMovement<Action> : Swift::Sendable where Action : Swift::Hashable, Action : Swift::Sendable {
+  case platform(left: Action, right: Action, jump: Action)
+  case flight(left: Action, right: Action, up: Action, down: Action, bounds: CoreFoundation::CGRect?)
+}
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class LevelSession {
+  @_Concurrency::MainActor weak final public var hero: Scroller2d::SKSpriteNode2dBase? {
+    get
+  }
+  @_Concurrency::MainActor final public var sceneIndex: Swift::Int? {
+    get
+  }
+  @_Concurrency::MainActor final public var lastError: (any Swift::Error)? {
+    get
+  }
+  @_Concurrency::MainActor final public var cameraFollow: Scroller2d::CameraFollowHelper? {
+    get
+  }
+  @objc deinit
+}
+@_Concurrency::MainActor extension Scroller2d::AppSharedSceneBase {
+  @_Concurrency::MainActor public func configureLevelSession<Action>(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, playerNamed: Swift::String, input: Scroller2d::SceneInputController<Action>, movement: Scroller2d::LevelSessionMovement<Action>, options: Scroller2d::LevelSessionOptions = .init(), camera: SpriteKit::SKCameraNode? = nil, feedbackLabel: SpriteKit::SKLabelNode? = nil, onJump: ((Scroller2d::GroundSupport?) -> Swift::Void)? = nil, onError: ((any Swift::Error) -> Swift::Void)? = nil, didInstall: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Result, Scroller2d::SKSpriteNode2dBase, Swift::Int) -> Swift::Void)? = nil) throws -> Scroller2d::LevelSession where Action : Swift::Hashable, Action : Swift::Sendable
+  @_Concurrency::MainActor public func configureLevelSession<Action>(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, playerNamed: @escaping (Scroller2d::LevelAssemblyHelper.Scroller2d::Resources) throws -> Swift::String, input: Scroller2d::SceneInputController<Action>, movement: Scroller2d::LevelSessionMovement<Action>, options: Scroller2d::LevelSessionOptions = .init(), camera: SpriteKit::SKCameraNode? = nil, feedbackLabel: SpriteKit::SKLabelNode? = nil, onJump: ((Scroller2d::GroundSupport?) -> Swift::Void)? = nil, onError: ((any Swift::Error) -> Swift::Void)? = nil, allowsJump: (() -> Swift::Bool)? = nil, flightEnabled: (() -> Swift::Bool)? = nil, platformInput: ((Scroller2d::SKSpriteNode2dBase) -> Scroller2d::PlatformGameplayInput)? = nil, flightInput: ((Scroller2d::SKSpriteNode2dBase) -> Scroller2d::FlightGameplayInput)? = nil, customPose: ((Scroller2d::SKSpriteNode2dBase, Scroller2d::LocomotionState) -> Swift::Bool)? = nil, bindMovement: ((Scroller2d::SKSpriteNode2dBase) -> Swift::Bool)? = nil, configureHero: ((Scroller2d::SKSpriteNode2dBase) throws -> Swift::Void)? = nil, makeHero: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, Scroller2d::CharacterLevelItem, Scroller2d::AppSharedSceneBase) throws -> Scroller2d::SKSpriteNode2dBase)? = nil, assemble: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, Scroller2d::AppSharedSceneBase, Scroller2d::SKSpriteNode2dBase, Scroller2d::CharacterLevelItem) throws -> Scroller2d::LevelAssemblyHelper.Scroller2d::Result)? = nil, checkpointCategory: Swift::UInt32 = 1 << 31, spawnPosition: ((CoreFoundation::CGPoint) -> CoreFoundation::CGPoint?)? = nil, save: ((Swift::Int) -> Foundation::Data?)? = nil, restore: ((Swift::Int, Foundation::Data?) -> Swift::Void)? = nil, didInstall: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Result, Scroller2d::SKSpriteNode2dBase, Swift::Int) -> Swift::Void)? = nil) throws -> Scroller2d::LevelSession where Action : Swift::Hashable, Action : Swift::Sendable
+  @_Concurrency::MainActor public func configureLevelSession<Action>(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, playerNamed: Swift::String, world: Scroller2d::WorldBounds, input: Scroller2d::SceneInputController<Action>, movement: Scroller2d::LevelSessionMovement<Action>, options: Scroller2d::LevelSessionOptions = .init(), camera: SpriteKit::SKCameraNode? = nil, feedbackLabel: SpriteKit::SKLabelNode? = nil, onJump: ((Scroller2d::GroundSupport?) -> Swift::Void)? = nil, onError: ((any Swift::Error) -> Swift::Void)? = nil, didInstall: ((Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult, Scroller2d::SKSpriteNode2dBase, Swift::Int) -> Swift::Void)? = nil) throws -> Scroller2d::LevelSession where Action : Swift::Hashable, Action : Swift::Sendable
+  @_Concurrency::MainActor public func configureLevelSession<Action>(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, playerNamed: @escaping (Scroller2d::LevelAssemblyHelper.Scroller2d::Resources) throws -> Swift::String, world: @escaping (Scroller2d::LevelAssemblyHelper.Scroller2d::Resources) throws -> Scroller2d::WorldBounds, input: Scroller2d::SceneInputController<Action>, movement: Scroller2d::LevelSessionMovement<Action>, options: Scroller2d::LevelSessionOptions = .init(), camera: SpriteKit::SKCameraNode? = nil, feedbackLabel: SpriteKit::SKLabelNode? = nil, onJump: ((Scroller2d::GroundSupport?) -> Swift::Void)? = nil, onError: ((any Swift::Error) -> Swift::Void)? = nil, allowsJump: (() -> Swift::Bool)? = nil, flightEnabled: (() -> Swift::Bool)? = nil, platformInput: ((Scroller2d::SKSpriteNode2dBase) -> Scroller2d::PlatformGameplayInput)? = nil, flightInput: ((Scroller2d::SKSpriteNode2dBase) -> Scroller2d::FlightGameplayInput)? = nil, customPose: ((Scroller2d::SKSpriteNode2dBase, Scroller2d::LocomotionState) -> Swift::Bool)? = nil, bindMovement: ((Scroller2d::SKSpriteNode2dBase) -> Swift::Bool)? = nil, configureHero: ((Scroller2d::SKSpriteNode2dBase) throws -> Swift::Void)? = nil, makeHero: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, Scroller2d::CharacterLevelItem, Scroller2d::AppSharedSceneBase) throws -> Scroller2d::SKSpriteNode2dBase)? = nil, assemble: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, Scroller2d::AppSharedSceneBase, Scroller2d::SKSpriteNode2dBase, Scroller2d::CharacterLevelItem, Scroller2d::WorldBounds) throws -> Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult)? = nil, checkpointCategory: Swift::UInt32 = 1 << 31, spawnPosition: ((CoreFoundation::CGPoint) -> CoreFoundation::CGPoint?)? = nil, parent: SpriteKit::SKNode? = nil, didInstall: ((Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult, Scroller2d::SKSpriteNode2dBase, Swift::Int) -> Swift::Void)? = nil) throws -> Scroller2d::LevelSession where Action : Swift::Hashable, Action : Swift::Sendable
+}
 public protocol SceneBaseCustomDelegate : AnyObject {
   func didMoveScene(to view: SpriteKit::SKView)
   func manageSceneCallbacks(action: Scroller2d::callbackType, function: Swift::String, object: Any?)
@@ -521,6 +860,11 @@ public protocol SceneBaseContactDelegate : AnyObject {
   func didEndContact(_ contact: SpriteKit::SKPhysicsContact)
 }
 @objc @_Concurrency::MainActor @preconcurrency open class AppSharedSceneBase : SpriteKit::SKScene, @_Concurrency::MainActor SpriteKit::SKPhysicsContactDelegate {
+  @_Concurrency::MainActor @preconcurrency final public let actorInteractions: Scroller2d::ActorInteractionController
+  @_Concurrency::MainActor @preconcurrency final public let contactResponses: Scroller2d::ContactResponseController
+  @_Concurrency::MainActor @preconcurrency final public let contactRouter: Scroller2d::SceneContactRouter
+  @discardableResult
+  @_Concurrency::MainActor @preconcurrency public func bindContactResponse(_ actor: Scroller2d::SKSpriteNodeSharedBase, bounds: CoreFoundation::CGRect? = nil, response: Scroller2d::ContactResponseController.Scroller2d::Response? = nil) -> Swift::Bool
   @_Concurrency::MainActor @preconcurrency final public let checkpointController: Scroller2d::CheckpointController
   @_Concurrency::MainActor @preconcurrency final public let clock: Scroller2d::SceneClock
   @_Concurrency::MainActor @preconcurrency final public let runController: Scroller2d::SceneRunController
@@ -764,10 +1108,17 @@ extension Scroller2d::SKSpriteNode2dBase {
     get
   }
   @_Concurrency::MainActor @preconcurrency public var objectClassType: [Scroller2d::objectClassType]
+  @_Concurrency::MainActor @preconcurrency public var contactSceneObjectType: Scroller2d::sceneObjectType?
+  @_Concurrency::MainActor @preconcurrency public var resolvedContactSceneObjectType: Scroller2d::sceneObjectType? {
+    get
+  }
   @_Concurrency::MainActor @preconcurrency public var soundEffects: [Scroller2d::GameSound]
   @_Concurrency::MainActor @preconcurrency public var direction: Scroller2d::pathDirection
   @_Concurrency::MainActor @preconcurrency public var damageDirection: Scroller2d::pathDirection
-  @_Concurrency::MainActor @preconcurrency public var gameScene: Scroller2d::AppSharedSceneBase
+  @_Concurrency::MainActor @preconcurrency public var gameScene: Scroller2d::AppSharedSceneBase {
+    get
+    set
+  }
   @_Concurrency::MainActor @preconcurrency public var characterProperties: Scroller2d::Character?
   @_Concurrency::MainActor @preconcurrency public var obstacleProperties: Scroller2d::Obstacle?
   @_Concurrency::MainActor @preconcurrency public var projectile: Scroller2d::ProjectileProperties?
@@ -1266,88 +1617,95 @@ public enum imageType : Swift::String, Swift::CaseIterable, Swift::Codable, Scro
     get
   }
 }
-public enum objectClassType : Swift::String, Swift::CaseIterable, Swift::Codable, AppIntents::AppEnum, Scroller2d::EnumListProvider {
-  case alternateScene
-  case alternateSceneLock
-  case artifact1
-  case artifact2
-  case artifact3
-  case barrel
-  case barrelDamaged
-  case barrier
-  case blackBouncibleFlyingBomb
-  case bladePost
-  case bombExplosion
-  case boulderDrop
-  case boulderDropStop
-  case bouncingCactus
-  case bouncingMushroom
-  case bouncingMushroomBrown
-  case bridge
-  case bucketDrop
-  case cartWithWheels
-  case caveCart
-  case checkpoint
-  case coin
-  case conveyor
-  case conveyorPlatform
-  case crateDamaged
-  case darknessEnd
-  case darknessLighted
-  case darknessStart
-  case dropBlock
-  case dropRotatingObject
-  case enemyArrow
-  case enemyFireball
-  case enemyOneSlash
-  case fallingBomb
-  case fallingChandelier
-  case fallingDrip
-  case fallingStoneTrap
-  case floatingAttackWeapon
-  case floatingBomb
-  case floatIslandDisappear
-  case floorAboveGround
-  case floorSubstitute
-  case healthBanana
-  case heroArrow
-  case heroFireball
-  case hideOnTouch
-  case hollowTree
-  case keepAwayKing
-  case killingBladePost
-  case killingContraption
-  case lever
-  case mirage
-  case mirageLightBeam
-  case movingPlatform
-  case none
-  case parachuteBomb
-  case pendulumSwing
-  case puzzlePiece1
-  case puzzlePiece2
-  case puzzlePiece3
-  case redBouncibleFlyingBomb
-  case rope
-  case rotatingBlade
-  case ropePlatform
-  case shield
-  case shieldTimed
-  case shopEncountered
-  case shopEntered
-  case springboardMushroom
-  case springboardMushroomRed
-  case stoneSpike
-  case swingingBlade
-  case tntBarrel
-  case tornado
-  case trapDoor
-  case tutorialGroundSlam
-  case tutorialJump
-  case tutorialRopeJump
-  case tutorialSlash
-  case tutorialTouched
-  case winchOscillate
+public struct objectClassType : Swift::RawRepresentable, Swift::Hashable, Swift::Codable, Swift::CaseIterable, Scroller2d::EnumListProvider, Swift::Sendable {
+  public let rawValue: Swift::String
+  public init(rawValue: Swift::String)
+  public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
+  public static func from(string: Swift::String) -> Scroller2d::objectClassType?
+  public func toString() -> Swift::String
+  public static let alternateScene: Scroller2d::objectClassType
+  public static let alternateSceneLock: Scroller2d::objectClassType
+  public static let artifact1: Scroller2d::objectClassType
+  public static let artifact2: Scroller2d::objectClassType
+  public static let artifact3: Scroller2d::objectClassType
+  public static let barrel: Scroller2d::objectClassType
+  public static let barrelDamaged: Scroller2d::objectClassType
+  public static let barrier: Scroller2d::objectClassType
+  public static let blackBouncibleFlyingBomb: Scroller2d::objectClassType
+  public static let bladePost: Scroller2d::objectClassType
+  public static let bombExplosion: Scroller2d::objectClassType
+  public static let boulderDrop: Scroller2d::objectClassType
+  public static let boulderDropStop: Scroller2d::objectClassType
+  public static let bouncingCactus: Scroller2d::objectClassType
+  public static let bouncingMushroom: Scroller2d::objectClassType
+  public static let bouncingMushroomBrown: Scroller2d::objectClassType
+  public static let bridge: Scroller2d::objectClassType
+  public static let bucketDrop: Scroller2d::objectClassType
+  public static let cartWithWheels: Scroller2d::objectClassType
+  public static let caveCart: Scroller2d::objectClassType
+  public static let checkpoint: Scroller2d::objectClassType
+  public static let coin: Scroller2d::objectClassType
+  public static let conveyor: Scroller2d::objectClassType
+  public static let conveyorPlatform: Scroller2d::objectClassType
+  public static let crateDamaged: Scroller2d::objectClassType
+  public static let darknessEnd: Scroller2d::objectClassType
+  public static let darknessLighted: Scroller2d::objectClassType
+  public static let darknessStart: Scroller2d::objectClassType
+  public static let dropBlock: Scroller2d::objectClassType
+  public static let dropRotatingObject: Scroller2d::objectClassType
+  public static let enemyArrow: Scroller2d::objectClassType
+  public static let enemyFireball: Scroller2d::objectClassType
+  public static let enemyOneSlash: Scroller2d::objectClassType
+  public static let fallingBomb: Scroller2d::objectClassType
+  public static let fallingChandelier: Scroller2d::objectClassType
+  public static let fallingDrip: Scroller2d::objectClassType
+  public static let fallingStoneTrap: Scroller2d::objectClassType
+  public static let floatingAttackWeapon: Scroller2d::objectClassType
+  public static let floatingBomb: Scroller2d::objectClassType
+  public static let floatIslandDisappear: Scroller2d::objectClassType
+  public static let floorAboveGround: Scroller2d::objectClassType
+  public static let floorSubstitute: Scroller2d::objectClassType
+  public static let healthBanana: Scroller2d::objectClassType
+  public static let heroArrow: Scroller2d::objectClassType
+  public static let heroFireball: Scroller2d::objectClassType
+  public static let hideOnTouch: Scroller2d::objectClassType
+  public static let hollowTree: Scroller2d::objectClassType
+  public static let keepAwayKing: Scroller2d::objectClassType
+  public static let killingBladePost: Scroller2d::objectClassType
+  public static let killingContraption: Scroller2d::objectClassType
+  public static let lever: Scroller2d::objectClassType
+  public static let mirage: Scroller2d::objectClassType
+  public static let mirageLightBeam: Scroller2d::objectClassType
+  public static let movingPlatform: Scroller2d::objectClassType
+  public static let none: Scroller2d::objectClassType
+  public static let parachuteBomb: Scroller2d::objectClassType
+  public static let pendulumSwing: Scroller2d::objectClassType
+  public static let puzzlePiece1: Scroller2d::objectClassType
+  public static let puzzlePiece2: Scroller2d::objectClassType
+  public static let puzzlePiece3: Scroller2d::objectClassType
+  public static let redBouncibleFlyingBomb: Scroller2d::objectClassType
+  public static let rope: Scroller2d::objectClassType
+  public static let rotatingBlade: Scroller2d::objectClassType
+  public static let ropePlatform: Scroller2d::objectClassType
+  public static let shield: Scroller2d::objectClassType
+  public static let shieldTimed: Scroller2d::objectClassType
+  public static let shopEncountered: Scroller2d::objectClassType
+  public static let shopEntered: Scroller2d::objectClassType
+  public static let springboardMushroom: Scroller2d::objectClassType
+  public static let springboardMushroomRed: Scroller2d::objectClassType
+  public static let stoneSpike: Scroller2d::objectClassType
+  public static let swingingBlade: Scroller2d::objectClassType
+  public static let tntBarrel: Scroller2d::objectClassType
+  public static let tornado: Scroller2d::objectClassType
+  public static let trapDoor: Scroller2d::objectClassType
+  public static let tutorialGroundSlam: Scroller2d::objectClassType
+  public static let tutorialJump: Scroller2d::objectClassType
+  public static let tutorialRopeJump: Scroller2d::objectClassType
+  public static let tutorialSlash: Scroller2d::objectClassType
+  public static let tutorialTouched: Scroller2d::objectClassType
+  public static let winchOscillate: Scroller2d::objectClassType
+  public static let allCases: [Scroller2d::objectClassType]
   public static var typeDisplayRepresentation: AppIntents::TypeDisplayRepresentation {
     get
   }
@@ -1356,18 +1714,8 @@ public enum objectClassType : Swift::String, Swift::CaseIterable, Swift::Codable
     get
   }
   public static func allStrings() -> [Swift::String]
-  public init?(rawValue: Swift::String)
   public typealias AllCases = [Scroller2d::objectClassType]
   public typealias RawValue = Swift::String
-  public typealias Specification = @_opaqueReturnTypeOf("$s10AppIntents0A4EnumPAAE28defaultResolverSpecificationQrvpZ", 0) __<Scroller2d::objectClassType>
-  public typealias UnwrappedType = Scroller2d::objectClassType
-  public typealias ValueType = Scroller2d::objectClassType
-  nonisolated public static var allCases: [Scroller2d::objectClassType] {
-    get
-  }
-  public var rawValue: Swift::String {
-    get
-  }
 }
 public enum pathDirection : Swift::String, Swift::CaseIterable, Swift::Codable, AppIntents::AppEnum, Scroller2d::EnumListProvider {
   case all
@@ -1679,46 +2027,47 @@ public enum characterClassType : Swift::String, Swift::CaseIterable, Swift::Coda
     get
   }
 }
-public enum collisionTypes : Swift::UInt32, Swift::CaseIterable, Swift::Codable, AppIntents::AppEnum, Scroller2d::EnumListProvider {
-  case humanPlayer
-  case staticObjectBody
-  case staticObjectTouched
-  case staticObjectMovable
-  case staticObjectBouncible
-  case floor
-  case none
-  case objectCausesDamageAllSides
-  case objectCausesDeath
-  case collectibleTouched
-  case enemyTouch
-  case projectileThrown
-  case surroundingsContact
-  case objectRope
-  case staticObjectSpecialHandling
-  case floatingFloor
-  case objectToObject
-  case floorAboveGround
-  case objectCausesDamageAllSidesIgnoreCollision
-  public static var typeDisplayRepresentation: AppIntents::TypeDisplayRepresentation {
-    get
-  }
-  public static let caseDisplayRepresentations: [Scroller2d::collisionTypes : AppIntents::DisplayRepresentation]
+public struct collisionTypes : Swift::OptionSet, Swift::Hashable, Swift::Codable, Swift::CaseIterable, Scroller2d::EnumListProvider, Swift::Sendable {
+  public let rawValue: Swift::UInt32
+  public init(rawValue: Swift::UInt32)
+  public static func == (lhs: Scroller2d::collisionTypes, rhs: Scroller2d::collisionTypes) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
+  public static let humanPlayer: Scroller2d::collisionTypes
+  public static let staticObjectBody: Scroller2d::collisionTypes
+  public static let staticObjectTouched: Scroller2d::collisionTypes
+  public static let staticObjectMovable: Scroller2d::collisionTypes
+  public static let staticObjectBouncible: Scroller2d::collisionTypes
+  public static let floor: Scroller2d::collisionTypes
+  public static let none: Scroller2d::collisionTypes
+  public static let objectCausesDamageAllSides: Scroller2d::collisionTypes
+  public static let objectCausesDeath: Scroller2d::collisionTypes
+  public static let collectibleTouched: Scroller2d::collisionTypes
+  public static let enemyTouch: Scroller2d::collisionTypes
+  public static let projectileThrown: Scroller2d::collisionTypes
+  public static let surroundingsContact: Scroller2d::collisionTypes
+  public static let objectRope: Scroller2d::collisionTypes
+  public static let staticObjectSpecialHandling: Scroller2d::collisionTypes
+  public static let floatingFloor: Scroller2d::collisionTypes
+  public static let objectToObject: Scroller2d::collisionTypes
+  public static let floorAboveGround: Scroller2d::collisionTypes
+  public static let objectCausesDamageAllSidesIgnoreCollision: Scroller2d::collisionTypes
+  public static let allCases: [Scroller2d::collisionTypes]
   public static var typeName: Swift::String {
     get
   }
   public static func allStrings() -> [Swift::String]
-  public init?(rawValue: Swift::UInt32)
+  public init?(identifier: Swift::String, bitIndex: Swift::Int)
+  public static func from(string: Swift::String) -> Scroller2d::collisionTypes?
+  public func toString() -> Swift::String
+  public var identifier: Swift::String {
+    get
+  }
   public typealias AllCases = [Scroller2d::collisionTypes]
+  public typealias ArrayLiteralElement = Scroller2d::collisionTypes
+  public typealias Element = Scroller2d::collisionTypes
   public typealias RawValue = Swift::UInt32
-  public typealias Specification = @_opaqueReturnTypeOf("$s10AppIntents0A4EnumPAAE28defaultResolverSpecificationQrvpZ", 0) __<Scroller2d::collisionTypes>
-  public typealias UnwrappedType = Scroller2d::collisionTypes
-  public typealias ValueType = Scroller2d::collisionTypes
-  nonisolated public static var allCases: [Scroller2d::collisionTypes] {
-    get
-  }
-  public var rawValue: Swift::UInt32 {
-    get
-  }
 }
 public enum animationFrequency : Swift::String, Swift::CaseIterable, Swift::Codable, AppIntents::AppEnum, Scroller2d::EnumListProvider {
   case `static`
@@ -2184,8 +2533,37 @@ public struct SceneTransition : Swift::Codable {
 }
 public struct ActorGameplayProperties : Swift::Codable {
   public var health: Scroller2d::ActorHealthProperties?
+  public var damage: Scroller2d::ActorDamageProperties?
   public var movement: Scroller2d::ActorMovementProperties?
   public var melee: Scroller2d::ActorMeleeProperties?
+  public var interaction: Scroller2d::ActorInteractionProperties?
+  public var contactResponse: Scroller2d::ContactResponseProperties?
+  public init()
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
+}
+public struct ActorInteractionProperties : Swift::Codable {
+  public var offsetX: CoreFoundation::CGFloat?
+  public var offsetY: CoreFoundation::CGFloat?
+  public var width: CoreFoundation::CGFloat?
+  public var height: CoreFoundation::CGFloat?
+  public var windup: Foundation::TimeInterval?
+  public var activeWindow: Foundation::TimeInterval?
+  public var recovery: Foundation::TimeInterval?
+  public var velocityX: CoreFoundation::CGFloat?
+  public var velocityY: CoreFoundation::CGFloat?
+  public var targetMask: Swift::UInt32?
+  public init()
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
+}
+public struct ContactResponseProperties : Swift::Codable {
+  public var targetMask: Swift::UInt32?
+  public var directions: Swift::UInt32?
+  public var horizontalSpeed: CoreFoundation::CGFloat?
+  public var actorVelocityScale: CoreFoundation::CGFloat?
+  public var verticalVelocity: CoreFoundation::CGFloat?
+  public var releaseMargin: CoreFoundation::CGFloat?
   public init()
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
@@ -2196,6 +2574,12 @@ public struct ActorHealthProperties : Swift::Codable {
   public var protection: Foundation::TimeInterval?
   public var respawnProtection: Foundation::TimeInterval?
   public var recovery: Foundation::TimeInterval?
+  public init()
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
+}
+public struct ActorDamageProperties : Swift::Codable {
+  public var contact: Swift::Int?
   public init()
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
@@ -2335,7 +2719,11 @@ public struct GroundSection : Swift::Codable, Scroller2d::Reflectable {
   public var zPosition: CoreFoundation::CGFloat?
   public var animation: Scroller2d::AnimationProperty?
   public var collisionMasks: Scroller2d::CollisionDetection?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
   public func encode(to encoder: any Swift::Encoder) throws
@@ -2388,8 +2776,8 @@ public struct DeviceProperties : Swift::Codable, Swift::Hashable, Scroller2d::Re
   public var selectorSize: Swift::String?
   public var size: Swift::String?
   public init(from decoder: any Swift::Decoder) throws
-  public static func == (a: Scroller2d::DeviceProperties, b: Scroller2d::DeviceProperties) -> Swift::Bool
   public func encode(to encoder: any Swift::Encoder) throws
+  public static func == (a: Scroller2d::DeviceProperties, b: Scroller2d::DeviceProperties) -> Swift::Bool
   public func hash(into hasher: inout Swift::Hasher)
   public var hashValue: Swift::Int {
     get
@@ -2431,7 +2819,11 @@ public struct Obstacle : Swift::Codable, Swift::Identifiable, Scroller2d::Reflec
   public var physics: Scroller2d::PhysicsProperty?
   public var collisionMasks: Scroller2d::CollisionDetection?
   public var animation: Scroller2d::AnimationProperty?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var sceneTransition: Scroller2d::SceneTransition?
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public var projectiles: [Scroller2d::ProjectileProperties]?
@@ -2489,7 +2881,11 @@ public struct Character : Swift::Codable, Swift::Identifiable, Scroller2d::Refle
   public var actions: Scroller2d::Actions?
   public var animation: Scroller2d::AnimationProperty?
   public var physics: Scroller2d::PhysicsProperty?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public var projectiles: [Scroller2d::ProjectileProperties]?
   public var soundEffects: [Scroller2d::GameSound]?
@@ -2781,7 +3177,11 @@ public struct CheckPointLocation : Swift::Codable {
   public var useGravity: Swift::Bool?
   public var isVisible: Swift::Bool?
   public var zPosition: CoreFoundation::CGFloat
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
   public func encode(to encoder: any Swift::Encoder) throws
@@ -2811,7 +3211,11 @@ public struct WindowItem : Swift::Codable, Swift::Equatable, Scroller2d::Reflect
   public var text: Swift::String?
   public var fontInfo: Scroller2d::FontInfo?
   public var zPosition: CoreFoundation::CGFloat
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
   public typealias ID = Foundation::UUID?
@@ -2886,7 +3290,11 @@ public struct CycleEndProperties : Swift::Codable, Swift::Identifiable, Swift::E
   public var animationDuration: CoreFoundation::CGFloat?
   public var callbackFunction: Swift::String?
   public var zPosition: CoreFoundation::CGFloat?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var physics: Scroller2d::PhysicsProperty?
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public init(from decoder: any Swift::Decoder) throws
@@ -2943,7 +3351,11 @@ public struct ProjectileProperties : Swift::Codable {
   public var objectClassType: Swift::String?
   public var projectileType: Swift::String?
   public var zPosition: CoreFoundation::CGFloat?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var physics: Scroller2d::PhysicsProperty?
   public var velocityRanges: [Scroller2d::VelocityRangeProperties]?
   public var flight: Scroller2d::ProjectileFlight?
@@ -2979,7 +3391,11 @@ public struct SiblingProperties : Swift::Codable {
   public var image: Swift::String?
   public var zPosition: CoreFoundation::CGFloat?
   public var siblingType: Swift::String?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public init(from decoder: any Swift::Decoder) throws
   public func encode(to encoder: any Swift::Encoder) throws
 }
@@ -2999,7 +3415,11 @@ public struct Shield : Swift::Codable {
   public init(id: Foundation::UUID)
   public var id: Foundation::UUID?
   public var image: Swift::String?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var useGravity: Swift::Bool?
   public var elementName: Swift::String?
   public var isVisible: Swift::Bool?
@@ -3026,7 +3446,11 @@ public struct Artifact : Swift::Codable {
   public init(id: Foundation::UUID)
   public var id: Foundation::UUID?
   public var alpha: CoreFoundation::CGFloat?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var useGravity: Swift::Bool?
   public var elementName: Swift::String?
   public var image: Swift::String?
@@ -3054,7 +3478,11 @@ public struct Coin : Swift::Codable {
   public init(id: Foundation::UUID)
   public var extraProperties: [Scroller2d::ExtraProperties]?
   public var id: Foundation::UUID?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var elementName: Swift::String?
   public var image: Swift::String?
   public var isVisible: Swift::Bool?
@@ -3083,7 +3511,11 @@ public struct GenericObject : Swift::Codable, Swift::Identifiable, Scroller2d::R
   public var useGravity: Swift::Bool?
   public var isDynamic: Swift::Bool?
   public var groundType: Swift::String?
-  public var devices: [Scroller2d::DeviceProperties]?
+  public var deviceProperty: Scroller2d::DeviceProperties?
+  public var devices: [Scroller2d::DeviceProperties]? {
+    get
+    set
+  }
   public var physics: Scroller2d::PhysicsProperty?
   public var animation: Scroller2d::AnimationProperty?
   public init(from decoder: any Swift::Decoder) throws
@@ -3114,6 +3546,38 @@ extension Scroller2d::ExtraPropertyProviding {
   @_Concurrency::MainActor public func floatProperty(_ key: Swift::String, default fallback: CoreFoundation::CGFloat = 0) -> CoreFoundation::CGFloat
   @_Concurrency::MainActor public func boolProperty(_ key: Swift::String, default fallback: Swift::Bool = false) -> Swift::Bool
 }
+public struct CollisionTypeDefinition : Swift::Codable, Swift::Hashable, Swift::Sendable {
+  public var identifier: Swift::String
+  public var bitIndex: Swift::Int
+  public init(identifier: Swift::String, bitIndex: Swift::Int)
+  public static var sdkDefaults: [Scroller2d::CollisionTypeDefinition] {
+    get
+  }
+  public var value: Scroller2d::collisionTypes? {
+    get
+  }
+  public static func == (a: Scroller2d::CollisionTypeDefinition, b: Scroller2d::CollisionTypeDefinition) -> Swift::Bool
+  public func encode(to encoder: any Swift::Encoder) throws
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+  public init(from decoder: any Swift::Decoder) throws
+}
+public struct GameplayDefinitions : Swift::Codable, Swift::Sendable {
+  public var objectClassTypes: [Scroller2d::objectClassType]
+  public var collisionTypes: [Scroller2d::CollisionTypeDefinition]
+  public init(objectClassTypes: [Scroller2d::objectClassType] = objectClassType.allCases, collisionTypes: [Scroller2d::CollisionTypeDefinition] = CollisionTypeDefinition.sdkDefaults)
+  public init(from decoder: any Swift::Decoder) throws
+  public var availableCollisionTypes: [Scroller2d::CollisionTypeDefinition] {
+    get
+  }
+  public var availableObjectClassTypes: [Scroller2d::objectClassType] {
+    get
+  }
+  public static func isValidIdentifier(_ value: Swift::String) -> Swift::Bool
+  public func encode(to encoder: any Swift::Encoder) throws
+}
 extension Scroller2d::SKSpriteNodeSharedBase : Scroller2d::ExtraPropertyProviding {
 }
 extension Scroller2d::GroundSection : Scroller2d::ExtraPropertyProviding {
@@ -3140,269 +3604,6 @@ extension Scroller2d::Artifact : Scroller2d::ExtraPropertyProviding {
 }
 extension Scroller2d::Coin : Scroller2d::ExtraPropertyProviding {
 }
-@_Concurrency::MainActor final public class CheckpointController {
-  public struct Destination : Swift::Equatable {
-    public let checkpointID: Foundation::UUID?
-    public let position: CoreFoundation::CGPoint
-    public static func == (a: Scroller2d::CheckpointController.Scroller2d::Destination, b: Scroller2d::CheckpointController.Scroller2d::Destination) -> Swift::Bool
-  }
-  public struct Placement {
-    public let id: Foundation::UUID
-    public let node: SpriteKit::SKSpriteNode
-    public let frames: [SpriteKit::SKTexture]
-  }
-  @_Concurrency::MainActor final public var placements: [Foundation::UUID : Scroller2d::CheckpointController.Scroller2d::Placement] {
-    get
-  }
-  @_Concurrency::MainActor final public func bindHero(_ hero: SpriteKit::SKNode, sensorCategory: Swift::UInt32 = 1 << 31, automaticRespawn: Swift::Bool = true, spawnPosition: ((CoreFoundation::CGPoint) -> CoreFoundation::CGPoint?)? = nil)
-  @_Concurrency::MainActor final public var destination: Scroller2d::CheckpointController.Scroller2d::Destination {
-    get
-  }
-  @_Concurrency::MainActor final public var reachedCheckpointIDs: Swift::Set<Foundation::UUID> {
-    get
-  }
-  @_Concurrency::MainActor final public var hasPendingRespawn: Swift::Bool {
-    get
-  }
-  @_Concurrency::MainActor final public var activeCheckpoint: Scroller2d::CheckpointController.Scroller2d::Placement? {
-    get
-  }
-  @_Concurrency::MainActor final public var hasActiveCheckpoint: Swift::Bool {
-    get
-  }
-  @_Concurrency::MainActor final public var checkpointCount: Swift::Int {
-    get
-  }
-  @_Concurrency::MainActor final public var reachedCheckpointCount: Swift::Int {
-    get
-  }
-  @_Concurrency::MainActor final public func restoreCheckpointAppearance()
-  @_Concurrency::MainActor final public func animateCheckpoint(_ id: Foundation::UUID, from start: Swift::Int = 0, frameTime: Foundation::TimeInterval = 0.11)
-  @_Concurrency::MainActor public init()
-  @_Concurrency::MainActor final public func reset(initialSpawn: CoreFoundation::CGPoint)
-  @discardableResult
-  @_Concurrency::MainActor final public func register(id: Foundation::UUID, spawn: CoreFoundation::CGPoint) -> Swift::Bool
-  @discardableResult
-  @_Concurrency::MainActor final public func activate(id: Foundation::UUID) -> Swift::Bool
-  @discardableResult
-  @_Concurrency::MainActor final public func requestRespawn() -> Swift::Bool
-  @_Concurrency::MainActor public static func respawn(_ hero: SpriteKit::SKNode, at position: CoreFoundation::CGPoint)
-  @objc deinit
-}
-@_Concurrency::MainActor public struct LevelPickup {
-  public enum Kind : Swift::String {
-    case coin, artifact, shield
-    public init?(rawValue: Swift::String)
-    public typealias RawValue = Swift::String
-    public var rawValue: Swift::String {
-      get
-    }
-  }
-  public enum Item {
-    case coin(Scroller2d::Coin)
-    case artifact(Scroller2d::Artifact)
-    case shield(Scroller2d::Shield)
-    public var kind: Scroller2d::LevelPickup.Scroller2d::Kind {
-      get
-    }
-  }
-  @_Concurrency::MainActor public let item: Scroller2d::LevelPickup.Scroller2d::Item
-  @_Concurrency::MainActor public let repeatIndex: Swift::Int
-  @_Concurrency::MainActor public let node: SpriteKit::SKSpriteNode
-  @_Concurrency::MainActor public let soundEffects: [Scroller2d::GameSound]
-  @_Concurrency::MainActor public var kind: Scroller2d::LevelPickup.Scroller2d::Kind {
-    get
-  }
-}
-@_Concurrency::MainActor public struct LevelPickupCollection {
-  @_Concurrency::MainActor public let hero: SpriteKit::SKNode
-  @_Concurrency::MainActor public let pickup: Scroller2d::LevelPickup
-}
-public struct LevelResultValues : Swift::Equatable {
-  public let coinsCollected: Swift::Int
-  public let coinTotal: Swift::Int?
-  public let artifactsCollected: Swift::Int
-  public let customFields: [Swift::String : Swift::String]
-  public init(coinsCollected: Swift::Int = 0, coinTotal: Swift::Int? = nil, artifactsCollected: Swift::Int = 0, customFields: [Swift::String : Swift::String] = [:])
-  public static func == (a: Scroller2d::LevelResultValues, b: Scroller2d::LevelResultValues) -> Swift::Bool
-}
-public struct LevelRunResult : Swift::Equatable {
-  public let outcome: Scroller2d::SceneRunController.Scroller2d::Outcome
-  public let elapsedPlayTime: Foundation::TimeInterval
-  public let values: Scroller2d::LevelResultValues
-  public static func == (a: Scroller2d::LevelRunResult, b: Scroller2d::LevelRunResult) -> Swift::Bool
-}
-@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class SceneClock {
-  @_Concurrency::MainActor final public var maximumDeltaTime: Swift::Double
-  @_Concurrency::MainActor final public var deltaTime: Swift::Double {
-    get
-  }
-  @_Concurrency::MainActor final public var elapsedPlayTime: Swift::Double {
-    get
-  }
-  @objc deinit
-}
-@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class SceneRunController {
-  public enum Phase : Swift::Equatable {
-    case ready, playing, paused, finished
-    public static func == (a: Scroller2d::SceneRunController.Scroller2d::Phase, b: Scroller2d::SceneRunController.Scroller2d::Phase) -> Swift::Bool
-    public func hash(into hasher: inout Swift::Hasher)
-    public var hashValue: Swift::Int {
-      get
-    }
-  }
-  public enum Outcome : Swift::Equatable {
-    case won, lost
-    public static func == (a: Scroller2d::SceneRunController.Scroller2d::Outcome, b: Scroller2d::SceneRunController.Scroller2d::Outcome) -> Swift::Bool
-    public func hash(into hasher: inout Swift::Hasher)
-    public var hashValue: Swift::Int {
-      get
-    }
-  }
-  @_Concurrency::MainActor final public var phase: Scroller2d::SceneRunController.Scroller2d::Phase {
-    get
-  }
-  @_Concurrency::MainActor final public var outcome: Scroller2d::SceneRunController.Scroller2d::Outcome? {
-    get
-  }
-  @_Concurrency::MainActor final public var isSuspended: Swift::Bool {
-    get
-  }
-  @objc deinit
-}
-public struct SceneActorEvent {
-  public let actor: SpriteKit::SKNode
-  public let source: SpriteKit::SKNode?
-  public let kind: Scroller2d::SceneActorEvent.Scroller2d::Kind
-  public enum Kind {
-    case damaged(amount: CoreFoundation::CGFloat?)
-    case died
-  }
-}
-@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class RunObjectives {
-  @_Concurrency::MainActor final public var isComplete: Swift::Bool {
-    get
-  }
-  @_Concurrency::MainActor final public subscript(key: Swift::String) -> Swift::Int {
-    get
-  }
-  @discardableResult
-  @_Concurrency::MainActor final public func record(_ key: Swift::String, amount: Swift::Int = 1) -> Swift::Int
-  @objc deinit
-}
-@_Concurrency::MainActor final public class ActorHealth {
-  @_Concurrency::MainActor final public let maximum: Swift::Int
-  @_Concurrency::MainActor final public var current: Swift::Int {
-    get
-  }
-  @_Concurrency::MainActor public init(maximum: Swift::Int)
-  @_Concurrency::MainActor final public func isProtected(at time: Foundation::TimeInterval) -> Swift::Bool
-  @_Concurrency::MainActor final public func isRecovering(at time: Foundation::TimeInterval) -> Swift::Bool
-  @discardableResult
-  @_Concurrency::MainActor final public func damage(_ amount: Swift::Int, actor: SpriteKit::SKNode, source: SpriteKit::SKNode? = nil, at time: Foundation::TimeInterval, protection: Foundation::TimeInterval = 0) -> Swift::Int
-  @_Concurrency::MainActor final public func restore(_ health: Swift::Int? = nil, at time: Foundation::TimeInterval, protection: Foundation::TimeInterval = 0, recovery: Foundation::TimeInterval = 0)
-  @objc deinit
-}
-@_Concurrency::MainActor final public class PlatformMovement {
-  @_Concurrency::MainActor final public var runSpeed: CoreFoundation::CGFloat
-  @_Concurrency::MainActor final public var jumpVelocity: CoreFoundation::CGFloat
-  @_Concurrency::MainActor final public var jumpBuffer: Foundation::TimeInterval
-  @_Concurrency::MainActor final public var airAcceleration: CoreFoundation::CGFloat
-  @_Concurrency::MainActor final public var airSpeedLimit: CoreFoundation::CGFloat
-  @_Concurrency::MainActor final public var preservesAirMomentum: Swift::Bool
-  @_Concurrency::MainActor public init(runSpeed: CoreFoundation::CGFloat, jumpVelocity: CoreFoundation::CGFloat, jumpBuffer: Foundation::TimeInterval = 0.14, airAcceleration: CoreFoundation::CGFloat = 0, airSpeedLimit: CoreFoundation::CGFloat = 0)
-  @_Concurrency::MainActor final public func bufferJump(at time: Foundation::TimeInterval)
-  @_Concurrency::MainActor final public func hasBufferedJump(at time: Foundation::TimeInterval) -> Swift::Bool
-  @_Concurrency::MainActor final public func clearJump()
-  @_Concurrency::MainActor final public func reset()
-  @discardableResult
-  @_Concurrency::MainActor final public func update(actor: Scroller2d::SKSpriteNodeSharedBase, axis: CoreFoundation::CGFloat, grounded: Swift::Bool, allowsJump: Swift::Bool = true, at time: Foundation::TimeInterval, deltaTime: Foundation::TimeInterval) -> Swift::Bool
-  @objc deinit
-}
-@_Concurrency::MainActor public struct FlightMovement {
-  @_Concurrency::MainActor public var speed: CoreFoundation::CGFloat
-  @_Concurrency::MainActor public var turnRate: CoreFoundation::CGFloat
-  @_Concurrency::MainActor public var deadZone: CoreFoundation::CGFloat
-  @_Concurrency::MainActor public init(speed: CoreFoundation::CGFloat, turnRate: CoreFoundation::CGFloat, deadZone: CoreFoundation::CGFloat = 0.16)
-  @_Concurrency::MainActor public static func direction(_ heading: CoreFoundation::CGFloat) -> CoreFoundation::CGPoint
-  @_Concurrency::MainActor public static func heading(toward vector: CoreFoundation::CGPoint) -> CoreFoundation::CGFloat
-  @_Concurrency::MainActor public func update(actor: SpriteKit::SKNode, input: CoreFoundation::CGPoint = .zero, targetHeading: CoreFoundation::CGFloat? = nil, deltaTime: Foundation::TimeInterval, bounds: CoreFoundation::CGRect? = nil, enabled: Swift::Bool = true)
-}
-@_Concurrency::MainActor final public class MeleeAttack {
-  @_Concurrency::MainActor public init()
-  @_Concurrency::MainActor final public func isSwinging(at time: Foundation::TimeInterval) -> Swift::Bool
-  @discardableResult
-  @_Concurrency::MainActor final public func begin(at time: Foundation::TimeInterval, windup: Foundation::TimeInterval, duration: Foundation::TimeInterval, activeWindow: Foundation::TimeInterval = 0) -> Swift::Bool
-  @_Concurrency::MainActor final public func targets(in candidates: [SpriteKit::SKNode], from actor: SpriteKit::SKNode, facing: CoreFoundation::CGFloat, horizontalReach: Swift::ClosedRange<CoreFoundation::CGFloat>, verticalReach: CoreFoundation::CGFloat, at time: Foundation::TimeInterval) -> [SpriteKit::SKNode]
-  @_Concurrency::MainActor final public func reset()
-  @objc deinit
-}
-@_Concurrency::MainActor public struct SceneDamageContact {
-  @_Concurrency::MainActor public let hero: Scroller2d::SKSpriteNodeSharedBase
-  @_Concurrency::MainActor public let source: SpriteKit::SKNode
-  @_Concurrency::MainActor public let amount: Swift::Int
-  @_Concurrency::MainActor public let defeated: Swift::Bool
-}
-public enum LocomotionState : Swift::Equatable, Swift::Sendable {
-  case idle, moving, airborne, attacking, defeated
-  public static func == (a: Scroller2d::LocomotionState, b: Scroller2d::LocomotionState) -> Swift::Bool
-  public func hash(into hasher: inout Swift::Hasher)
-  public var hashValue: Swift::Int {
-    get
-  }
-}
-public struct PlatformGameplayInput {
-  public var axis: CoreFoundation::CGFloat
-  public var jumpPressed: Swift::Bool
-  public var allowsJump: Swift::Bool
-  public var grounded: Swift::Bool?
-  public init(axis: CoreFoundation::CGFloat = 0, jumpPressed: Swift::Bool = false, allowsJump: Swift::Bool = true, grounded: Swift::Bool? = nil)
-}
-public struct FlightGameplayInput {
-  public var direction: CoreFoundation::CGPoint
-  public var targetHeading: CoreFoundation::CGFloat?
-  public var bounds: CoreFoundation::CGRect?
-  public var enabled: Swift::Bool
-  public init(direction: CoreFoundation::CGPoint = .zero, targetHeading: CoreFoundation::CGFloat? = nil, bounds: CoreFoundation::CGRect? = nil, enabled: Swift::Bool = true)
-}
-public struct LevelSessionOptions : Swift::Sendable {
-  public var followsHero: Swift::Bool
-  public var constrainsHero: Swift::Bool
-  public var heroUsesBodyBounds: Swift::Bool
-  public var horizontalBoundsStartAtSceneEdge: Swift::Bool
-  public var cameraLookAheadProvider: (@_Concurrency::MainActor @Sendable (SpriteKit::SKNode) -> CoreFoundation::CGVector)?
-  public var cameraSmoothing: CoreFoundation::CGFloat
-  public var cameraLookAhead: CoreFoundation::CGVector
-  public var groundCollisionTopInset: CoreFoundation::CGFloat
-  public var playsMusic: Swift::Bool
-  public var playsLevelSounds: Swift::Bool
-  public init()
-}
-public enum LevelSessionMovement<Action> : Swift::Sendable where Action : Swift::Hashable, Action : Swift::Sendable {
-  case platform(left: Action, right: Action, jump: Action)
-  case flight(left: Action, right: Action, up: Action, down: Action, bounds: CoreFoundation::CGRect?)
-}
-@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class LevelSession {
-  @_Concurrency::MainActor weak final public var hero: Scroller2d::SKSpriteNode2dBase? {
-    get
-  }
-  @_Concurrency::MainActor final public var sceneIndex: Swift::Int? {
-    get
-  }
-  @_Concurrency::MainActor final public var lastError: (any Swift::Error)? {
-    get
-  }
-  @_Concurrency::MainActor final public var cameraFollow: Scroller2d::CameraFollowHelper? {
-    get
-  }
-  @objc deinit
-}
-@_Concurrency::MainActor extension Scroller2d::AppSharedSceneBase {
-  @_Concurrency::MainActor public func configureLevelSession<Action>(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, playerNamed: Swift::String, input: Scroller2d::SceneInputController<Action>, movement: Scroller2d::LevelSessionMovement<Action>, options: Scroller2d::LevelSessionOptions = .init(), camera: SpriteKit::SKCameraNode? = nil, feedbackLabel: SpriteKit::SKLabelNode? = nil, onJump: ((Scroller2d::GroundSupport?) -> Swift::Void)? = nil, onError: ((any Swift::Error) -> Swift::Void)? = nil, didInstall: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Result, Scroller2d::SKSpriteNode2dBase, Swift::Int) -> Swift::Void)? = nil) throws -> Scroller2d::LevelSession where Action : Swift::Hashable, Action : Swift::Sendable
-  @_Concurrency::MainActor public func configureLevelSession<Action>(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, playerNamed: @escaping (Scroller2d::LevelAssemblyHelper.Scroller2d::Resources) throws -> Swift::String, input: Scroller2d::SceneInputController<Action>, movement: Scroller2d::LevelSessionMovement<Action>, options: Scroller2d::LevelSessionOptions = .init(), camera: SpriteKit::SKCameraNode? = nil, feedbackLabel: SpriteKit::SKLabelNode? = nil, onJump: ((Scroller2d::GroundSupport?) -> Swift::Void)? = nil, onError: ((any Swift::Error) -> Swift::Void)? = nil, allowsJump: (() -> Swift::Bool)? = nil, flightEnabled: (() -> Swift::Bool)? = nil, platformInput: ((Scroller2d::SKSpriteNode2dBase) -> Scroller2d::PlatformGameplayInput)? = nil, flightInput: ((Scroller2d::SKSpriteNode2dBase) -> Scroller2d::FlightGameplayInput)? = nil, customPose: ((Scroller2d::SKSpriteNode2dBase, Scroller2d::LocomotionState) -> Swift::Bool)? = nil, bindMovement: ((Scroller2d::SKSpriteNode2dBase) -> Swift::Bool)? = nil, configureHero: ((Scroller2d::SKSpriteNode2dBase) throws -> Swift::Void)? = nil, makeHero: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, Scroller2d::CharacterLevelItem, Scroller2d::AppSharedSceneBase) throws -> Scroller2d::SKSpriteNode2dBase)? = nil, assemble: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, Scroller2d::AppSharedSceneBase, Scroller2d::SKSpriteNode2dBase, Scroller2d::CharacterLevelItem) throws -> Scroller2d::LevelAssemblyHelper.Scroller2d::Result)? = nil, checkpointCategory: Swift::UInt32 = 1 << 31, spawnPosition: ((CoreFoundation::CGPoint) -> CoreFoundation::CGPoint?)? = nil, save: ((Swift::Int) -> Foundation::Data?)? = nil, restore: ((Swift::Int, Foundation::Data?) -> Swift::Void)? = nil, didInstall: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Result, Scroller2d::SKSpriteNode2dBase, Swift::Int) -> Swift::Void)? = nil) throws -> Scroller2d::LevelSession where Action : Swift::Hashable, Action : Swift::Sendable
-  @_Concurrency::MainActor public func configureLevelSession<Action>(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, playerNamed: Swift::String, world: Scroller2d::WorldBounds, input: Scroller2d::SceneInputController<Action>, movement: Scroller2d::LevelSessionMovement<Action>, options: Scroller2d::LevelSessionOptions = .init(), camera: SpriteKit::SKCameraNode? = nil, feedbackLabel: SpriteKit::SKLabelNode? = nil, onJump: ((Scroller2d::GroundSupport?) -> Swift::Void)? = nil, onError: ((any Swift::Error) -> Swift::Void)? = nil, didInstall: ((Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult, Scroller2d::SKSpriteNode2dBase, Swift::Int) -> Swift::Void)? = nil) throws -> Scroller2d::LevelSession where Action : Swift::Hashable, Action : Swift::Sendable
-  @_Concurrency::MainActor public func configureLevelSession<Action>(resources: Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, playerNamed: @escaping (Scroller2d::LevelAssemblyHelper.Scroller2d::Resources) throws -> Swift::String, world: @escaping (Scroller2d::LevelAssemblyHelper.Scroller2d::Resources) throws -> Scroller2d::WorldBounds, input: Scroller2d::SceneInputController<Action>, movement: Scroller2d::LevelSessionMovement<Action>, options: Scroller2d::LevelSessionOptions = .init(), camera: SpriteKit::SKCameraNode? = nil, feedbackLabel: SpriteKit::SKLabelNode? = nil, onJump: ((Scroller2d::GroundSupport?) -> Swift::Void)? = nil, onError: ((any Swift::Error) -> Swift::Void)? = nil, allowsJump: (() -> Swift::Bool)? = nil, flightEnabled: (() -> Swift::Bool)? = nil, platformInput: ((Scroller2d::SKSpriteNode2dBase) -> Scroller2d::PlatformGameplayInput)? = nil, flightInput: ((Scroller2d::SKSpriteNode2dBase) -> Scroller2d::FlightGameplayInput)? = nil, customPose: ((Scroller2d::SKSpriteNode2dBase, Scroller2d::LocomotionState) -> Swift::Bool)? = nil, bindMovement: ((Scroller2d::SKSpriteNode2dBase) -> Swift::Bool)? = nil, configureHero: ((Scroller2d::SKSpriteNode2dBase) throws -> Swift::Void)? = nil, makeHero: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, Scroller2d::CharacterLevelItem, Scroller2d::AppSharedSceneBase) throws -> Scroller2d::SKSpriteNode2dBase)? = nil, assemble: ((Scroller2d::LevelAssemblyHelper.Scroller2d::Resources, Scroller2d::AppSharedSceneBase, Scroller2d::SKSpriteNode2dBase, Scroller2d::CharacterLevelItem, Scroller2d::WorldBounds) throws -> Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult)? = nil, checkpointCategory: Swift::UInt32 = 1 << 31, spawnPosition: ((CoreFoundation::CGPoint) -> CoreFoundation::CGPoint?)? = nil, parent: SpriteKit::SKNode? = nil, didInstall: ((Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult, Scroller2d::SKSpriteNode2dBase, Swift::Int) -> Swift::Void)? = nil) throws -> Scroller2d::LevelSession where Action : Swift::Hashable, Action : Swift::Sendable
-}
 extension Scroller2d::SDKLicenseError : Swift::Hashable {}
 extension Scroller2d::Scroller2dLevelPreview : Swift::Sendable {}
 extension Scroller2d::ParallaxLayer : Swift::Sendable {}
@@ -3426,6 +3627,36 @@ extension Scroller2d::HUDAnchor : Swift::Equatable {}
 extension Scroller2d::HUDAnchor : Swift::Hashable {}
 extension Scroller2d::GameplayFeedbackEvent : Swift::Sendable {}
 extension Scroller2d::ProjectileWeapon : Swift::Sendable {}
+extension Scroller2d::CheckpointController : Swift::Sendable {}
+extension Scroller2d::LevelPickup : Swift::Sendable {}
+extension Scroller2d::LevelPickup.Scroller2d::Kind : Swift::Equatable {}
+extension Scroller2d::LevelPickup.Scroller2d::Kind : Swift::Hashable {}
+extension Scroller2d::LevelPickup.Scroller2d::Kind : Swift::RawRepresentable {}
+extension Scroller2d::LevelPickupCollection : Swift::Sendable {}
+extension Scroller2d::LevelAssemblyHelper : Swift::Sendable {}
+extension Scroller2d::ActorInteractionController : Swift::Sendable {}
+extension Scroller2d::SceneContactRouter : Swift::Sendable {}
+extension Scroller2d::SceneContactRouter.Scroller2d::Phase : Swift::Equatable {}
+extension Scroller2d::SceneContactRouter.Scroller2d::Phase : Swift::Hashable {}
+extension Scroller2d::ActorContactSide : Swift::Equatable {}
+extension Scroller2d::ActorContactSide : Swift::Hashable {}
+extension Scroller2d::ActorContactSide : Swift::RawRepresentable {}
+extension Scroller2d::ContactTargetShape : Swift::Equatable {}
+extension Scroller2d::ContactTargetShape : Swift::Hashable {}
+extension Scroller2d::ActorContactResponseEvent : Swift::Sendable {}
+extension Scroller2d::ContactResponseController : Swift::Sendable {}
+extension Scroller2d::SceneClock : Swift::Sendable {}
+extension Scroller2d::SceneRunController : Swift::Sendable {}
+extension Scroller2d::SceneRunController.Scroller2d::Phase : Swift::Hashable {}
+extension Scroller2d::SceneRunController.Scroller2d::Outcome : Swift::Hashable {}
+extension Scroller2d::RunObjectives : Swift::Sendable {}
+extension Scroller2d::ActorHealth : Swift::Sendable {}
+extension Scroller2d::PlatformMovement : Swift::Sendable {}
+extension Scroller2d::FlightMovement : Swift::Sendable {}
+extension Scroller2d::MeleeAttack : Swift::Sendable {}
+extension Scroller2d::SceneDamageContact : Swift::Sendable {}
+extension Scroller2d::LocomotionState : Swift::Hashable {}
+extension Scroller2d::LevelSession : Swift::Sendable {}
 extension Scroller2d::RangedAttackController : Swift::Sendable {}
 extension Swift::String.Scroller2d::typeList : Swift::Equatable {}
 extension Swift::String.Scroller2d::typeList : Swift::Hashable {}
@@ -3527,26 +3758,7 @@ extension Scroller2d::GroundCreationResult : Swift::Sendable {}
 extension Scroller2d::GroundSupport : Swift::Sendable {}
 extension Scroller2d::GroundSupport.Scroller2d::Kind : Swift::Equatable {}
 extension Scroller2d::GroundSupport.Scroller2d::Kind : Swift::Hashable {}
-extension Scroller2d::LevelAssemblyHelper : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper.Scroller2d::Resources : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper.Scroller2d::Result : Swift::Sendable {}
 extension Scroller2d::LevelAssemblyHelper.Scroller2d::WorldResult : Swift::Sendable {}
 extension Scroller2d::ProjectileImpact : Swift::Sendable {}
-extension Scroller2d::CheckpointController : Swift::Sendable {}
-extension Scroller2d::LevelPickup : Swift::Sendable {}
-extension Scroller2d::LevelPickup.Scroller2d::Kind : Swift::Equatable {}
-extension Scroller2d::LevelPickup.Scroller2d::Kind : Swift::Hashable {}
-extension Scroller2d::LevelPickup.Scroller2d::Kind : Swift::RawRepresentable {}
-extension Scroller2d::LevelPickupCollection : Swift::Sendable {}
-extension Scroller2d::SceneClock : Swift::Sendable {}
-extension Scroller2d::SceneRunController : Swift::Sendable {}
-extension Scroller2d::SceneRunController.Scroller2d::Phase : Swift::Hashable {}
-extension Scroller2d::SceneRunController.Scroller2d::Outcome : Swift::Hashable {}
-extension Scroller2d::RunObjectives : Swift::Sendable {}
-extension Scroller2d::ActorHealth : Swift::Sendable {}
-extension Scroller2d::PlatformMovement : Swift::Sendable {}
-extension Scroller2d::FlightMovement : Swift::Sendable {}
-extension Scroller2d::MeleeAttack : Swift::Sendable {}
-extension Scroller2d::SceneDamageContact : Swift::Sendable {}
-extension Scroller2d::LocomotionState : Swift::Hashable {}
-extension Scroller2d::LevelSession : Swift::Sendable {}

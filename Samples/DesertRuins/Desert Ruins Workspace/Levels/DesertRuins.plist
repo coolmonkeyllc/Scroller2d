@@ -12,19 +12,15 @@
 					<dict>
 						<key>alpha</key>
 						<integer>1</integer>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{2831,-101}</string>
-								<key>size</key>
-								<string>{44,49}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{2831,-101}</string>
+							<key>size</key>
+							<string>{44,49}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sun_relic</string>
 						<key>id</key>
@@ -185,19 +181,15 @@
 								<real>0.08</real>
 							</dict>
 						</dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{-239,-104}</string>
-								<key>size</key>
-								<string>{126,94}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{-239,-104}</string>
+							<key>size</key>
+							<string>{126,94}</string>
+						</dict>
 						<key>elementName</key>
 						<string>dune_explorer</string>
 						<key>id</key>
@@ -256,15 +248,11 @@
 					<string>Ruin guardian</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{670,-104}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{670,-104}</string>
+						</dict>
 						<key>id</key>
 						<string>63EA783A-C97A-4F41-9144-1C8A362E4FAA</string>
 					</dict>
@@ -283,19 +271,15 @@
 				<key>locations</key>
 				<array>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{90,0}</string>
-								<key>size</key>
-								<string>{56,82}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{90,0}</string>
+							<key>size</key>
+							<string>{56,82}</string>
+						</dict>
 						<key>elementName</key>
 						<string>desertruins_beacon</string>
 						<key>id</key>
@@ -310,19 +294,15 @@
 						<integer>112</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{940,0}</string>
-								<key>size</key>
-								<string>{56,82}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{940,0}</string>
+							<key>size</key>
+							<string>{56,82}</string>
+						</dict>
 						<key>elementName</key>
 						<string>desertruins_beacon</string>
 						<key>id</key>
@@ -360,19 +340,15 @@
 				<key>coins</key>
 				<array>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{-25,-98}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{-25,-98}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -385,19 +361,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{75,-89}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{75,-89}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -410,19 +382,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{127,-65}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{127,-65}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>extraProperties</key>
@@ -444,19 +412,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{195,-42}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{195,-42}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -469,19 +433,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{251,-63}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{251,-63}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -494,19 +454,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{304,-89}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{304,-89}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -519,19 +475,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{620,-93}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{620,-93}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -544,19 +496,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{916,-99}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{916,-99}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -569,19 +517,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{978,-94}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{978,-94}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -594,19 +538,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{2268,-68}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{2268,-68}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -619,19 +559,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{2416,-60}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{2416,-60}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -644,19 +580,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{2565,-74}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{2565,-74}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -669,19 +601,15 @@
 						<integer>120</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{2661,-90}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{2661,-90}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -723,17 +651,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -753,17 +677,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -783,17 +703,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -806,17 +722,13 @@
 					<integer>50</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{120,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{120,56}</string>
+					</dict>
 					<key>distance</key>
 					<string>{120,0}</string>
 					<key>groundType</key>
@@ -834,17 +746,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -864,17 +772,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -894,17 +798,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -934,17 +834,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -964,17 +860,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -1004,17 +896,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -1034,17 +922,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{192,104}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{192,104}</string>
+					</dict>
 					<key>groundPhysicsAngleType</key>
 					<string>angle</string>
 					<key>groundType</key>
@@ -1066,17 +950,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,52}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,52}</string>
+					</dict>
 					<key>groundPhysicsAngleType</key>
 					<string>angle</string>
 					<key>groundType</key>
@@ -1100,17 +980,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,44}</string>
-							<key>size</key>
-							<string>{96,44}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,44}</string>
+						<key>size</key>
+						<string>{96,44}</string>
+					</dict>
 					<key>groundPhysicsAngleType</key>
 					<string>angle</string>
 					<key>groundType</key>
@@ -1134,17 +1010,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,36}</string>
-							<key>size</key>
-							<string>{96,36}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,36}</string>
+						<key>size</key>
+						<string>{96,36}</string>
+					</dict>
 					<key>groundPhysicsAngleType</key>
 					<string>angle</string>
 					<key>groundType</key>
@@ -1168,17 +1040,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -1198,17 +1066,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -1247,17 +1111,13 @@
 				<key>windowItems</key>
 				<array>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{0,0}</string>
-								<key>size</key>
-								<string>{530,270}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{0,0}</string>
+							<key>size</key>
+							<string>{530,270}</string>
+						</dict>
 						<key>id</key>
 						<string>4860DDD6-7525-5736-B7BB-4463647F33E2</string>
 						<key>image</key>
@@ -1268,15 +1128,11 @@
 						<integer>0</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{0,87}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{0,87}</string>
+						</dict>
 						<key>fontInfo</key>
 						<dict>
 							<key>fontColor</key>
@@ -1296,15 +1152,11 @@
 						<integer>1</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{0,44}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{0,44}</string>
+						</dict>
 						<key>fontInfo</key>
 						<dict>
 							<key>fontColor</key>
@@ -1324,15 +1176,11 @@
 						<integer>1</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{-163,-13}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{-163,-13}</string>
+						</dict>
 						<key>fontInfo</key>
 						<dict>
 							<key>fontColor</key>
@@ -1352,15 +1200,11 @@
 						<integer>1</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{0,-13}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{0,-13}</string>
+						</dict>
 						<key>fontInfo</key>
 						<dict>
 							<key>fontColor</key>
@@ -1380,15 +1224,11 @@
 						<integer>1</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{163,-13}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{163,-13}</string>
+						</dict>
 						<key>fontInfo</key>
 						<dict>
 							<key>fontColor</key>
@@ -1408,17 +1248,13 @@
 						<integer>1</integer>
 					</dict>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{0,-85}</string>
-								<key>size</key>
-								<string>{190,44}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{0,-85}</string>
+							<key>size</key>
+							<string>{190,44}</string>
+						</dict>
 						<key>fontInfo</key>
 						<dict>
 							<key>fontName</key>
@@ -1456,19 +1292,15 @@
 					<string>Trail cactus</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{-343,-104}</string>
-								<key>size</key>
-								<string>{55,85}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{-343,-104}</string>
+							<key>size</key>
+							<string>{55,85}</string>
+						</dict>
 						<key>elementName</key>
 						<string>bloom_cactus</string>
 						<key>id</key>
@@ -1498,19 +1330,15 @@
 					<string>Supply crate</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{-62,-118}</string>
-								<key>size</key>
-								<string>{53,53}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{-62,-118}</string>
+							<key>size</key>
+							<string>{53,53}</string>
+						</dict>
 						<key>elementName</key>
 						<string>trail_crate</string>
 						<key>id</key>
@@ -1540,19 +1368,15 @@
 					<string>Landing cactus</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{335,-104}</string>
-								<key>size</key>
-								<string>{55,85}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{335,-104}</string>
+							<key>size</key>
+							<string>{55,85}</string>
+						</dict>
 						<key>elementName</key>
 						<string>bloom_cactus</string>
 						<key>id</key>
@@ -1598,19 +1422,15 @@
 								<real>0.075</real>
 							</dict>
 						</dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{515,-96}</string>
-								<key>size</key>
-								<string>{65,65}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{515,-96}</string>
+							<key>size</key>
+							<string>{65,65}</string>
+						</dict>
 						<key>elementName</key>
 						<string>watch_saw</string>
 						<key>id</key>
@@ -1657,19 +1477,15 @@
 					<string>Spikes</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{780,-125}</string>
-								<key>size</key>
-								<string>{80,40}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{780,-125}</string>
+							<key>size</key>
+							<string>{80,40}</string>
+						</dict>
 						<key>elementName</key>
 						<string>iron_spikes</string>
 						<key>id</key>
@@ -1699,19 +1515,15 @@
 					<string>Relic gate</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{2831,-67}</string>
-								<key>size</key>
-								<string>{184,156}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{2831,-67}</string>
+							<key>size</key>
+							<string>{184,156}</string>
+						</dict>
 						<key>elementName</key>
 						<string>relic_gate</string>
 						<key>id</key>
@@ -1739,17 +1551,13 @@
 					<string>Straight crossing rope</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{1134,245}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{1134,245}</string>
+						</dict>
 						<key>id</key>
 						<string>8F93545F-BBB5-5BC3-90A9-36C5B1B79923</string>
 					</dict>
@@ -1765,17 +1573,13 @@
 					<string>Segmented crossing rope</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{1412,239}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{1412,239}</string>
+						</dict>
 						<key>id</key>
 						<string>46905B2A-95DF-5C70-B07B-0DEA020CF80C</string>
 					</dict>
@@ -1791,15 +1595,11 @@
 					<string>Flexible rope bridge</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>position</key>
-								<string>{1799,-153}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>position</key>
+							<string>{1799,-153}</string>
+						</dict>
 						<key>id</key>
 						<string>49B7FE70-E5A8-5610-A0D0-94BBDC0815E8</string>
 					</dict>
@@ -1817,19 +1617,15 @@
 					<string>Underground shaft</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{225,-221}</string>
-								<key>size</key>
-								<string>{58,55}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{225,-221}</string>
+							<key>size</key>
+							<string>{58,55}</string>
+						</dict>
 						<key>image</key>
 						<string>relic_gate</string>
 						<key>isDynamic</key>
@@ -1927,19 +1723,15 @@
 								<real>0.08</real>
 							</dict>
 						</dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{-239,-104}</string>
-								<key>size</key>
-								<string>{126,94}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{-239,-104}</string>
+							<key>size</key>
+							<string>{126,94}</string>
+						</dict>
 						<key>elementName</key>
 						<string>dune_explorer</string>
 						<key>id</key>
@@ -1991,19 +1783,15 @@
 				<key>coins</key>
 				<array>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{-100,-108}</string>
-								<key>size</key>
-								<string>{26,26}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{-100,-108}</string>
+							<key>size</key>
+							<string>{26,26}</string>
+						</dict>
 						<key>elementName</key>
 						<string>sundrop_coin</string>
 						<key>id</key>
@@ -2045,17 +1833,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -2075,17 +1859,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -2105,17 +1885,13 @@
 						<key>collision</key>
 						<string>humanPlayer</string>
 					</dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>offset</key>
-							<string>{0,0}</string>
-							<key>size</key>
-							<string>{96,56}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>offset</key>
+						<string>{0,0}</string>
+						<key>size</key>
+						<string>{96,56}</string>
+					</dict>
 					<key>groundType</key>
 					<string>Ground</string>
 					<key>id</key>
@@ -2143,19 +1919,15 @@
 					<string>Return hatch</string>
 					<key>properties</key>
 					<dict>
-						<key>devices</key>
-						<array>
-							<dict>
-								<key>deviceName</key>
-								<string>defaultDevice</string>
-								<key>offset</key>
-								<string>{0,0}</string>
-								<key>position</key>
-								<string>{82,-106}</string>
-								<key>size</key>
-								<string>{58,55}</string>
-							</dict>
-						</array>
+						<key>deviceProperty</key>
+						<dict>
+							<key>offset</key>
+							<string>{0,0}</string>
+							<key>position</key>
+							<string>{82,-106}</string>
+							<key>size</key>
+							<string>{58,55}</string>
+						</dict>
 						<key>image</key>
 						<string>relic_gate</string>
 						<key>isDynamic</key>
@@ -2232,9 +2004,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 		<key>schemaVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 	</dict>
 </dict>
 </plist>

@@ -91,17 +91,13 @@
 				<key>contact</key>
 				<string>objectCausesDamageAllSides,enemyTouch</string>
 			</dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{126,94}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{126,94}</string>
+			</dict>
 			<key>elementName</key>
 			<string>dune_explorer</string>
 			<key>image</key>
@@ -211,17 +207,13 @@
 				<key>category</key>
 				<string>enemyTouch</string>
 			</dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{126,94}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{126,94}</string>
+			</dict>
 			<key>elementName</key>
 			<string>ruin_guardian</string>
 			<key>image</key>
@@ -303,9 +295,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 		<key>schemaVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 	</dict>
 </dict>
 </plist>

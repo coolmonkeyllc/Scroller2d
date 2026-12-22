@@ -16,7 +16,7 @@
 					<key>protection</key>
 					<real>1.2</real>
 					<key>recovery</key>
-					<real>0.65000000000000002</real>
+					<real>0.65</real>
 					<key>respawnProtection</key>
 					<real>1.5</real>
 				</dict>
@@ -29,20 +29,16 @@
 					<key>speed</key>
 					<integer>195</integer>
 					<key>turnRate</key>
-					<real>4.2000000000000002</real>
+					<real>4.2</real>
 				</dict>
 			</dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>position</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{124,124}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>position</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{124,124}</string>
+			</dict>
 			<key>elementName</key>
 			<string>pilot</string>
 			<key>image</key>
@@ -58,17 +54,13 @@
 					<integer>4</integer>
 					<key>collisionMask</key>
 					<integer>0</integer>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{5,16}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{5,16}</string>
+					</dict>
 					<key>fireInterval</key>
-					<real>0.17000000000000001</real>
+					<real>0.17</real>
 					<key>flight</key>
 					<string>straight</string>
 					<key>image</key>
@@ -87,7 +79,7 @@
 					<key>launchSpeed</key>
 					<integer>650</integer>
 					<key>lifetime</key>
-					<real>2.6000000000000001</real>
+					<real>2.6</real>
 					<key>muzzles</key>
 					<array>
 						<dict>
@@ -119,17 +111,13 @@
 					<integer>4</integer>
 					<key>collisionMask</key>
 					<integer>0</integer>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{15,24}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{15,24}</string>
+					</dict>
 					<key>fireInterval</key>
-					<real>0.94999999999999996</real>
+					<real>0.95</real>
 					<key>flight</key>
 					<string>powered</string>
 					<key>image</key>
@@ -148,7 +136,7 @@
 					<key>launchSpeed</key>
 					<integer>120</integer>
 					<key>lifetime</key>
-					<real>2.7999999999999998</real>
+					<real>2.8</real>
 					<key>muzzles</key>
 					<array>
 						<dict>
@@ -157,7 +145,7 @@
 						</dict>
 					</array>
 					<key>peakScale</key>
-					<real>1.3500000000000001</real>
+					<real>1.35</real>
 					<key>physics</key>
 					<dict>
 						<key>radiuses</key>
@@ -182,17 +170,13 @@
 					<integer>4</integer>
 					<key>collisionMask</key>
 					<integer>0</integer>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{15,24}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{15,24}</string>
+					</dict>
 					<key>fireInterval</key>
-					<real>2.2999999999999998</real>
+					<real>2.3</real>
 					<key>flight</key>
 					<string>powered</string>
 					<key>homingAcquisitionRange</key>
@@ -223,7 +207,7 @@
 					<key>launchSpeed</key>
 					<integer>120</integer>
 					<key>lifetime</key>
-					<real>3.3999999999999999</real>
+					<real>3.4</real>
 					<key>muzzles</key>
 					<array>
 						<dict>
@@ -232,7 +216,7 @@
 						</dict>
 					</array>
 					<key>peakScale</key>
-					<real>1.3500000000000001</real>
+					<real>1.35</real>
 					<key>physics</key>
 					<dict>
 						<key>radiuses</key>
@@ -260,12 +244,12 @@
 				<key>allowsRotation</key>
 				<false/>
 				<key>linearDamping</key>
-				<real>0</real>
+				<real>0.0</real>
 				<key>radiuses</key>
 				<array>
 					<dict>
 						<key>radius</key>
-						<real>27</real>
+						<real>27.0</real>
 					</dict>
 				</array>
 			</dict>
@@ -283,9 +267,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 		<key>schemaVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 	</dict>
 </dict>
 </plist>

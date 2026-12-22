@@ -5,17 +5,13 @@
 	<key>obstacles</key>
 	<array>
 		<dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>position</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{420,420}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>position</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{420,420}</string>
+			</dict>
 			<key>elementName</key>
 			<string>island</string>
 			<key>image</key>
@@ -39,22 +35,18 @@
 					<key>speed</key>
 					<integer>95</integer>
 					<key>turnRate</key>
-					<real>1.1000000000000001</real>
+					<real>1.1</real>
 				</dict>
 			</dict>
 			<key>allowedTimesToHit</key>
 			<integer>2</integer>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>position</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{100,100}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>position</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{100,100}</string>
+			</dict>
 			<key>elementName</key>
 			<string>raider</string>
 			<key>image</key>
@@ -68,15 +60,11 @@
 					<integer>8</integer>
 					<key>collisionMask</key>
 					<integer>0</integer>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{7,16}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{7,16}</string>
+					</dict>
 					<key>flight</key>
 					<string>straight</string>
 					<key>image</key>
@@ -95,7 +83,7 @@
 					<key>launchSpeed</key>
 					<integer>270</integer>
 					<key>lifetime</key>
-					<real>2.6000000000000001</real>
+					<real>2.6</real>
 					<key>muzzles</key>
 					<array>
 						<dict>
@@ -122,11 +110,11 @@
 				<key>cooldown</key>
 				<real>1.8</real>
 				<key>recovery</key>
-				<real>0.20000000000000001</real>
+				<real>0.2</real>
 				<key>targeting</key>
 				<string>radial</string>
 				<key>windup</key>
-				<real>0.29999999999999999</real>
+				<real>0.3</real>
 			</dict>
 			<key>sceneObjectType</key>
 			<string>obstacles</string>
@@ -144,12 +132,12 @@
 				<key>allowsRotation</key>
 				<false/>
 				<key>linearDamping</key>
-				<real>0</real>
+				<real>0.0</real>
 				<key>radiuses</key>
 				<array>
 					<dict>
 						<key>radius</key>
-						<real>27</real>
+						<real>27.0</real>
 					</dict>
 				</array>
 			</dict>
@@ -166,17 +154,13 @@
 		<dict>
 			<key>allowedTimesToHit</key>
 			<integer>5</integer>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>position</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{104,156}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>position</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{104,156}</string>
+			</dict>
 			<key>elementName</key>
 			<string>ship</string>
 			<key>image</key>
@@ -190,15 +174,11 @@
 					<integer>8</integer>
 					<key>collisionMask</key>
 					<integer>0</integer>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{7,16}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{7,16}</string>
+					</dict>
 					<key>flight</key>
 					<string>straight</string>
 					<key>image</key>
@@ -217,7 +197,7 @@
 					<key>launchSpeed</key>
 					<integer>270</integer>
 					<key>lifetime</key>
-					<real>2.6000000000000001</real>
+					<real>2.6</real>
 					<key>muzzles</key>
 					<array>
 						<dict>
@@ -244,11 +224,11 @@
 				<key>cooldown</key>
 				<real>2.5</real>
 				<key>recovery</key>
-				<real>0.20000000000000001</real>
+				<real>0.2</real>
 				<key>targeting</key>
 				<string>radial</string>
 				<key>windup</key>
-				<real>0.29999999999999999</real>
+				<real>0.3</real>
 			</dict>
 			<key>sceneObjectType</key>
 			<string>obstacles</string>
@@ -266,12 +246,12 @@
 				<key>allowsRotation</key>
 				<false/>
 				<key>linearDamping</key>
-				<real>0</real>
+				<real>0.0</real>
 				<key>radiuses</key>
 				<array>
 					<dict>
 						<key>radius</key>
-						<real>36</real>
+						<real>36.0</real>
 					</dict>
 				</array>
 			</dict>
@@ -287,16 +267,12 @@
 		</dict>
 		<dict>
 			<key>alpha</key>
-			<real>0.55000000000000004</real>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{280,180}</string>
-				</dict>
-			</array>
+			<real>0.55</real>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{280,180}</string>
+			</dict>
 			<key>elementName</key>
 			<string>cloud</string>
 			<key>extraProperties</key>
@@ -323,9 +299,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 		<key>schemaVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 	</dict>
 </dict>
 </plist>

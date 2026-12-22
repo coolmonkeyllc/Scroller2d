@@ -5,17 +5,13 @@
 	<key>obstacles</key>
 	<array>
 		<dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{55,85}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{55,85}</string>
+			</dict>
 			<key>elementName</key>
 			<string>bloom_cactus</string>
 			<key>image</key>
@@ -30,17 +26,13 @@
 			<false/>
 		</dict>
 		<dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{53,53}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{53,53}</string>
+			</dict>
 			<key>elementName</key>
 			<string>trail_crate</string>
 			<key>collisionMasks</key>
@@ -78,17 +70,13 @@
 			<true/>
 		</dict>
 		<dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{80,40}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{80,40}</string>
+			</dict>
 			<key>elementName</key>
 			<string>iron_spikes</string>
 			<key>collisionMasks</key>
@@ -135,22 +123,18 @@
 				<key>waitPerAnimationFrame</key>
 				<dict>
 					<key>idle</key>
-					<real>0.074999999999999997</real>
+					<real>0.075</real>
 					<key>initial</key>
-					<real>0.074999999999999997</real>
+					<real>0.075</real>
 				</dict>
 			</dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{65,65}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{65,65}</string>
+			</dict>
 			<key>elementName</key>
 			<string>watch_saw</string>
 			<key>collisionMasks</key>
@@ -192,7 +176,7 @@
 					<key>soundType</key>
 					<string>touch</string>
 					<key>volume</key>
-					<real>0.59999999999999998</real>
+					<real>0.6</real>
 					<key>waitForCompletion</key>
 					<false/>
 				</dict>
@@ -203,17 +187,13 @@
 			<true/>
 		</dict>
 		<dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{184,156}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{184,156}</string>
+			</dict>
 			<key>elementName</key>
 			<string>relic_gate</string>
 			<key>image</key>
@@ -237,29 +217,25 @@
 				<key>bottom</key>
 				<array>
 					<real>0.0</real>
-					<real>-332</real>
+					<real>-332.0</real>
 				</array>
 				<key>climbSpeed</key>
-				<real>124</real>
+				<real>124.0</real>
 				<key>grabRadius</key>
-				<real>36</real>
+				<real>36.0</real>
 				<key>top</key>
 				<array>
 					<real>0.0</real>
-					<real>-171</real>
+					<real>-171.0</real>
 				</array>
 			</dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{28,342}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{28,342}</string>
+			</dict>
 			<key>elementName</key>
 			<string>crossing_rope</string>
 			<key>id</key>
@@ -279,7 +255,7 @@
 				<key>rotateType</key>
 				<string>pendulum</string>
 				<key>rotation</key>
-				<real>23</real>
+				<real>23.0</real>
 			</dict>
 			<key>sceneObjectType</key>
 			<string>obstacles</string>
@@ -300,29 +276,25 @@
 				<key>bottom</key>
 				<array>
 					<real>0.0</real>
-					<real>-321</real>
+					<real>-321.0</real>
 				</array>
 				<key>climbSpeed</key>
-				<real>124</real>
+				<real>124.0</real>
 				<key>grabRadius</key>
-				<real>52</real>
+				<real>52.0</real>
 				<key>top</key>
 				<array>
 					<real>0.0</real>
-					<real>-171</real>
+					<real>-171.0</real>
 				</array>
 			</dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{8,8}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{8,8}</string>
+			</dict>
 			<key>elementName</key>
 			<string>segmented_crossing_rope</string>
 			<key>id</key>
@@ -336,31 +308,27 @@
 			<key>rotationProperties</key>
 			<dict>
 				<key>rotation</key>
-				<real>22</real>
+				<real>22.0</real>
 			</dict>
 			<key>sceneObjectType</key>
 			<string>obstacles</string>
 			<key>segmentedMotion</key>
 			<dict>
 				<key>damping</key>
-				<real>0.17999999999999999</real>
+				<real>0.18</real>
 				<key>maximumStretchFraction</key>
-				<real>0.044999999999999998</real>
+				<real>0.045</real>
 				<key>stiffness</key>
-				<real>5</real>
+				<real>5.0</real>
 			</dict>
 			<key>siblings</key>
 			<array>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{28,57}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{28,57}</string>
+					</dict>
 					<key>image</key>
 					<string>crossing_rope_segment_1</string>
 					<key>siblingType</key>
@@ -369,15 +337,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{28,57}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{28,57}</string>
+					</dict>
 					<key>image</key>
 					<string>crossing_rope_segment_2</string>
 					<key>siblingType</key>
@@ -386,15 +350,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{28,57}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{28,57}</string>
+					</dict>
 					<key>image</key>
 					<string>crossing_rope_segment_3</string>
 					<key>siblingType</key>
@@ -403,15 +363,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{28,57}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{28,57}</string>
+					</dict>
 					<key>image</key>
 					<string>crossing_rope_segment_4</string>
 					<key>siblingType</key>
@@ -420,15 +376,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{28,57}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{28,57}</string>
+					</dict>
 					<key>image</key>
 					<string>crossing_rope_segment_5</string>
 					<key>siblingType</key>
@@ -437,15 +389,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{28,57}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{28,57}</string>
+					</dict>
 					<key>image</key>
 					<string>crossing_rope_segment_6</string>
 					<key>siblingType</key>
@@ -469,17 +417,13 @@
 				<key>collision</key>
 				<string>humanPlayer</string>
 			</dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{8,8}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{8,8}</string>
+			</dict>
 			<key>elementName</key>
 			<string>plank_bridge</string>
 			<key>id</key>
@@ -499,7 +443,7 @@
 						<integer>6</integer>
 						<key>position</key>
 						<array>
-							<real>238</real>
+							<real>238.0</real>
 							<real>0.0</real>
 						</array>
 					</dict>
@@ -514,15 +458,11 @@
 			<key>siblings</key>
 			<array>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{40,12}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{40,12}</string>
+					</dict>
 					<key>image</key>
 					<string>bridge_plank</string>
 					<key>siblingType</key>
@@ -531,15 +471,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{40,12}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{40,12}</string>
+					</dict>
 					<key>image</key>
 					<string>bridge_plank</string>
 					<key>siblingType</key>
@@ -548,15 +484,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{40,12}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{40,12}</string>
+					</dict>
 					<key>image</key>
 					<string>bridge_plank</string>
 					<key>siblingType</key>
@@ -565,15 +497,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{40,12}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{40,12}</string>
+					</dict>
 					<key>image</key>
 					<string>bridge_plank</string>
 					<key>siblingType</key>
@@ -582,15 +510,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{40,12}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{40,12}</string>
+					</dict>
 					<key>image</key>
 					<string>bridge_plank</string>
 					<key>siblingType</key>
@@ -599,15 +523,11 @@
 					<integer>0</integer>
 				</dict>
 				<dict>
-					<key>devices</key>
-					<array>
-						<dict>
-							<key>deviceName</key>
-							<string>defaultDevice</string>
-							<key>size</key>
-							<string>{40,12}</string>
-						</dict>
-					</array>
+					<key>deviceProperty</key>
+					<dict>
+						<key>size</key>
+						<string>{40,12}</string>
+					</dict>
 					<key>image</key>
 					<string>bridge_plank</string>
 					<key>siblingType</key>
@@ -627,9 +547,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 		<key>schemaVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 	</dict>
 </dict>
 </plist>

@@ -5,24 +5,20 @@
 	<key>schema</key>
 	<dict>
 		<key>schemaVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 		<key>apiVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 	</dict>
 	<key>objects</key>
 	<array>
 		<dict>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-					<key>size</key>
-					<string>{960,540}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>size</key>
+				<string>{960,540}</string>
+			</dict>
 			<key>elementName</key>
 			<string>ocean</string>
 			<key>image</key>
@@ -41,17 +37,13 @@
 			<false/>
 			<key>isDynamic</key>
 			<false/>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{76,76}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{76,76}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 		</dict>
 	</array>
 </dict>

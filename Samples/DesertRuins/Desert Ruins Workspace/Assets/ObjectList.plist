@@ -5,9 +5,9 @@
 	<key>schema</key>
 	<dict>
 		<key>schemaVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 		<key>apiVersion</key>
-		<string>1.50.00</string>
+		<string>1.51.00</string>
 	</dict>
 	<key>objects</key>
 	<array>
@@ -18,17 +18,13 @@
 			<string>background</string>
 			<key>image</key>
 			<string>sky</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{874,402}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{874,402}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 		</dict>
 		<dict>
 			<key>elementName</key>
@@ -37,17 +33,13 @@
 			<string>background</string>
 			<key>image</key>
 			<string>far_ridges</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{874,402}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{874,402}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 		</dict>
 		<dict>
 			<key>elementName</key>
@@ -56,17 +48,13 @@
 			<string>background</string>
 			<key>image</key>
 			<string>mesa_ridges</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{874,402}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{874,402}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 		</dict>
 		<dict>
 			<key>elementName</key>
@@ -75,17 +63,13 @@
 			<string>background</string>
 			<key>image</key>
 			<string>cactus_ridges</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{874,402}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{874,402}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 		</dict>
 		<dict>
 			<key>elementName</key>
@@ -94,17 +78,13 @@
 			<string>ground</string>
 			<key>image</key>
 			<string>sandstone</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{96,56}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{96,56}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 			<key>groundType</key>
 			<string>Ground</string>
 			<key>useGravity</key>
@@ -119,17 +99,13 @@
 			<string>ground</string>
 			<key>image</key>
 			<string>sandstone_left</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{96,56}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{96,56}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 			<key>groundType</key>
 			<string>Ground</string>
 			<key>useGravity</key>
@@ -144,17 +120,13 @@
 			<string>ground</string>
 			<key>image</key>
 			<string>sandstone_right</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{96,56}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{96,56}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 			<key>groundType</key>
 			<string>Ground</string>
 			<key>useGravity</key>
@@ -169,17 +141,13 @@
 			<string>ground</string>
 			<key>image</key>
 			<string>sandstone_ramp</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{192,104}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{192,104}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 			<key>groundType</key>
 			<string>Ground</string>
 			<key>useGravity</key>
@@ -194,17 +162,13 @@
 			<string>ground</string>
 			<key>image</key>
 			<string>sandstone_foundation</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{96,40}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{96,40}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 			<key>groundType</key>
 			<string>Ground</string>
 			<key>useGravity</key>
@@ -219,17 +183,13 @@
 			<string>coin</string>
 			<key>image</key>
 			<string>sundrop_coin</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{26,26}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{26,26}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 			<key>useGravity</key>
 			<false/>
 			<key>isDynamic</key>
@@ -242,17 +202,13 @@
 			<string>artifact</string>
 			<key>image</key>
 			<string>sun_relic</string>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{44,49}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{44,49}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 			<key>useGravity</key>
 			<false/>
 			<key>isDynamic</key>
@@ -274,17 +230,13 @@
 			<true/>
 			<key>isDynamic</key>
 			<false/>
-			<key>devices</key>
-			<array>
-				<dict>
-					<key>deviceName</key>
-					<string>defaultDevice</string>
-					<key>size</key>
-					<string>{56,82}</string>
-					<key>offset</key>
-					<string>{0,0}</string>
-				</dict>
-			</array>
+			<key>deviceProperty</key>
+			<dict>
+				<key>size</key>
+				<string>{56,82}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+			</dict>
 		</dict>
 	</array>
 </dict>
