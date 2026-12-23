@@ -259,7 +259,7 @@ final class GameScene: AppSharedSceneBase, Scroller2dInputHandling {
         }
         if let enemy = guardian,
            !player.configuredMeleeHits(in: [enemy], at: clock.elapsedPlayTime).isEmpty,
-           enemy.applyConfiguredDamage(player.actorGameplay?.melee?.damage ?? 1, source: player,
+           enemy.applyConfiguredDamage(player.gameplay?.melee?.damage ?? 1, source: player,
                                        at: clock.elapsedPlayTime) > 0,
            enemy.health?.current == 0 {
             enemy.physicsBody = nil

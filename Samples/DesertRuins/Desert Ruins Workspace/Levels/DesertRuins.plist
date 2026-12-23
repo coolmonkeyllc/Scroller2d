@@ -153,7 +153,7 @@
 							<key>move</key>
 							<string>Running</string>
 						</dict>
-						<key>actorGameplay</key>
+						<key>gameplay</key>
 						<dict>
 							<key>movement</key>
 							<dict>
@@ -2004,9 +2004,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.51.00</string>
+		<string>1.54.00</string>
 		<key>schemaVersion</key>
-		<string>1.51.00</string>
+		<string>1.54.00</string>
 	</dict>
 </dict>
 </plist>
