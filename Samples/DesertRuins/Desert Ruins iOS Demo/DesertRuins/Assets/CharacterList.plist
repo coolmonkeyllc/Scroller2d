@@ -45,13 +45,15 @@
 				<key>movement</key>
 				<dict>
 					<key>airAcceleration</key>
-					<integer>300</integer>
+					<integer>100</integer>
 					<key>airSpeedLimit</key>
 					<integer>570</integer>
 					<key>jumpBuffer</key>
 					<real>0.14</real>
 					<key>jumpVelocity</key>
-					<integer>650</integer>
+					<string>{0,650}</string>
+					<key>maximumJumps</key>
+					<integer>2</integer>
 					<key>mode</key>
 					<string>platform</string>
 					<key>speed</key>
@@ -69,7 +71,7 @@
 				<key>waitPerAnimationFrame</key>
 				<dict>
 					<key>attack</key>
-					<real>0.07</real>
+					<real>0.07000000000000001</real>
 					<key>idle</key>
 					<real>0.17</real>
 					<key>initial</key>
@@ -191,7 +193,7 @@
 				<key>waitPerAnimationFrame</key>
 				<dict>
 					<key>attack</key>
-					<real>0.07</real>
+					<real>0.07000000000000001</real>
 					<key>idle</key>
 					<real>0.17</real>
 					<key>initial</key>
@@ -295,9 +297,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 		<key>schemaVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 	</dict>
 </dict>
 </plist>

@@ -51,7 +51,9 @@
 					<key>jumpBuffer</key>
 					<real>0.14</real>
 					<key>jumpVelocity</key>
-					<integer>650</integer>
+					<string>{0,650}</string>
+					<key>maximumJumps</key>
+					<integer>2</integer>
 					<key>mode</key>
 					<string>platform</string>
 					<key>speed</key>
@@ -295,9 +297,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 		<key>schemaVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 	</dict>
 </dict>
 </plist>

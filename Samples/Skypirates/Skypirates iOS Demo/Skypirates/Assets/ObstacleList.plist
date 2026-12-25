@@ -16,14 +16,17 @@
 			<string>island</string>
 			<key>image</key>
 			<string>island</string>
-			<key>isDynamic</key>
-			<false/>
 			<key>sceneObjectType</key>
 			<string>obstacles</string>
-			<key>useGravity</key>
-			<false/>
 			<key>usePhysics</key>
 			<false/>
+			<key>bodyState</key>
+			<dict>
+				<key>affectedByGravity</key>
+				<false/>
+				<key>isDynamic</key>
+				<false/>
+			</dict>
 		</dict>
 		<dict>
 			<key>gameplay</key>
@@ -51,8 +54,6 @@
 			<string>raider</string>
 			<key>image</key>
 			<string>hero_plane</string>
-			<key>isDynamic</key>
-			<true/>
 			<key>projectiles</key>
 			<array>
 				<dict>
@@ -123,14 +124,10 @@
 				<key>attack</key>
 				<string>{650,0}</string>
 			</dict>
-			<key>useGravity</key>
-			<false/>
 			<key>usePhysics</key>
 			<true/>
 			<key>physics</key>
 			<dict>
-				<key>allowsRotation</key>
-				<false/>
 				<key>linearDamping</key>
 				<real>0.0</real>
 				<key>radiuses</key>
@@ -150,6 +147,15 @@
 				<key>contact</key>
 				<string>humanPlayer</string>
 			</dict>
+			<key>bodyState</key>
+			<dict>
+				<key>affectedByGravity</key>
+				<false/>
+				<key>isDynamic</key>
+				<true/>
+				<key>allowsRotation</key>
+				<false/>
+			</dict>
 		</dict>
 		<dict>
 			<key>allowedTimesToHit</key>
@@ -165,8 +171,6 @@
 			<string>ship</string>
 			<key>image</key>
 			<string>patrol_ship</string>
-			<key>isDynamic</key>
-			<true/>
 			<key>projectiles</key>
 			<array>
 				<dict>
@@ -237,14 +241,10 @@
 				<key>attack</key>
 				<string>{650,0}</string>
 			</dict>
-			<key>useGravity</key>
-			<false/>
 			<key>usePhysics</key>
 			<true/>
 			<key>physics</key>
 			<dict>
-				<key>allowsRotation</key>
-				<false/>
 				<key>linearDamping</key>
 				<real>0.0</real>
 				<key>radiuses</key>
@@ -263,6 +263,15 @@
 				<string></string>
 				<key>contact</key>
 				<string>humanPlayer</string>
+			</dict>
+			<key>bodyState</key>
+			<dict>
+				<key>affectedByGravity</key>
+				<false/>
+				<key>isDynamic</key>
+				<true/>
+				<key>allowsRotation</key>
+				<false/>
 			</dict>
 		</dict>
 		<dict>
@@ -286,22 +295,25 @@
 			</array>
 			<key>image</key>
 			<string>cloud</string>
-			<key>isDynamic</key>
-			<false/>
 			<key>sceneObjectType</key>
 			<string>obstacles</string>
-			<key>useGravity</key>
-			<false/>
 			<key>usePhysics</key>
 			<false/>
+			<key>bodyState</key>
+			<dict>
+				<key>affectedByGravity</key>
+				<false/>
+				<key>isDynamic</key>
+				<false/>
+			</dict>
 		</dict>
 	</array>
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 		<key>schemaVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 	</dict>
 </dict>
 </plist>

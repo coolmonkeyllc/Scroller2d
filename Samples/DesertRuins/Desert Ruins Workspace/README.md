@@ -29,11 +29,14 @@ Keep the workspace folder together when moving or sharing it. Its file layout fo
 
 The editor canvas displays the placed assets. The iOS sample provides player input, switch character states (including Jumping), play sounds in response to game events, and exercise collision and scrolling behavior. For the checkpoint demo, activate the beacon, miss the jump, and respawn at the beacon.
 
+The explorer's platform movement sets `maximumJumps` to 2 to demonstrate a
+double jump. Leave it unset or set it to 1 for a single jump.
+
 ## Edit the rope crossing
 
 The first rope uses the `crossing_rope` obstacle entry and swings as one
-straight sprite. The second uses `segmented_crossing_rope`. Its six child
-siblings hang from a fixed anchor and bend and stretch under SpriteKit
+straight sprite. The second uses `segmented_crossing_rope`. Its six catalog
+children hang from a fixed anchor and bend and stretch under SpriteKit
 physics. Both anchors are above the visible playfield.
 
 Select a rope and move it to reposition its anchor. Use **Climbable span** to
@@ -44,7 +47,7 @@ Save and run the iOS demo's sync script to try the changed motion in the simulat
 ## Edit the flexible bridge
 
 After the two ropes, the explorer crosses a 238-point ravine on the `plank_bridge`
-obstacle. Its six 40-point planks are ordered child siblings. The near anchor is
+obstacle. Its six 40-point planks are ordered catalog children. The near anchor is
 the placement origin, and the far anchor is joint 6 at `(238, 0)`. The small
 amount of slack gives the deck its starting sag. The links pivot under the
 explorer's weight.

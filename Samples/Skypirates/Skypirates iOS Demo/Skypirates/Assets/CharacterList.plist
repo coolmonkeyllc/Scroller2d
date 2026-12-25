@@ -267,9 +267,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 		<key>schemaVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 	</dict>
 </dict>
 </plist>

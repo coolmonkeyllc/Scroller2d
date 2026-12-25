@@ -158,7 +158,7 @@
 							<key>movement</key>
 							<dict>
 								<key>jumpVelocity</key>
-								<integer>665</integer>
+								<string>{0,665}</string>
 							</dict>
 						</dict>
 						<key>animation</key>
@@ -1307,14 +1307,17 @@
 						<string>468E7386-AC81-4988-8495-7EEA67226C16</string>
 						<key>image</key>
 						<string>bloom_cactus</string>
-						<key>isDynamic</key>
-						<false/>
 						<key>sceneObjectType</key>
 						<string>obstacles</string>
-						<key>useGravity</key>
-						<false/>
 						<key>usePhysics</key>
 						<false/>
+						<key>bodyState</key>
+						<dict>
+							<key>affectedByGravity</key>
+							<false/>
+							<key>isDynamic</key>
+							<false/>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>101</integer>
@@ -1345,14 +1348,17 @@
 						<string>ADD5C09B-5490-419C-BEB1-56E8101FD084</string>
 						<key>image</key>
 						<string>trail_crate</string>
-						<key>isDynamic</key>
-						<false/>
 						<key>sceneObjectType</key>
 						<string>obstacles</string>
-						<key>useGravity</key>
-						<false/>
 						<key>usePhysics</key>
 						<true/>
+						<key>bodyState</key>
+						<dict>
+							<key>affectedByGravity</key>
+							<false/>
+							<key>isDynamic</key>
+							<false/>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>110</integer>
@@ -1383,14 +1389,17 @@
 						<string>1D725CF7-AA4C-48DF-9DAE-643C6661FD8A</string>
 						<key>image</key>
 						<string>bloom_cactus</string>
-						<key>isDynamic</key>
-						<false/>
 						<key>sceneObjectType</key>
 						<string>obstacles</string>
-						<key>useGravity</key>
-						<false/>
 						<key>usePhysics</key>
 						<false/>
+						<key>bodyState</key>
+						<dict>
+							<key>affectedByGravity</key>
+							<false/>
+							<key>isDynamic</key>
+							<false/>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>101</integer>
@@ -1437,8 +1446,6 @@
 						<string>0435E1E1-0014-4C6D-B223-8E01B3F0F48E</string>
 						<key>image</key>
 						<string>watch_saw</string>
-						<key>isDynamic</key>
-						<false/>
 						<key>sceneObjectType</key>
 						<string>obstacles</string>
 						<key>soundEffects</key>
@@ -1458,10 +1465,15 @@
 								<false/>
 							</dict>
 						</array>
-						<key>useGravity</key>
-						<false/>
 						<key>usePhysics</key>
 						<true/>
+						<key>bodyState</key>
+						<dict>
+							<key>affectedByGravity</key>
+							<false/>
+							<key>isDynamic</key>
+							<false/>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>110</integer>
@@ -1492,14 +1504,17 @@
 						<string>B95B3C8E-DBD5-4DEE-B517-1E01282D7092</string>
 						<key>image</key>
 						<string>iron_spikes</string>
-						<key>isDynamic</key>
-						<false/>
 						<key>sceneObjectType</key>
 						<string>obstacles</string>
-						<key>useGravity</key>
-						<false/>
 						<key>usePhysics</key>
 						<true/>
+						<key>bodyState</key>
+						<dict>
+							<key>affectedByGravity</key>
+							<false/>
+							<key>isDynamic</key>
+							<false/>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>110</integer>
@@ -1530,14 +1545,17 @@
 						<string>A52DA0BF-24A6-431A-B808-99F8F6B2F829</string>
 						<key>image</key>
 						<string>relic_gate</string>
-						<key>isDynamic</key>
-						<false/>
 						<key>sceneObjectType</key>
 						<string>obstacles</string>
-						<key>useGravity</key>
-						<false/>
 						<key>usePhysics</key>
 						<false/>
+						<key>bodyState</key>
+						<dict>
+							<key>affectedByGravity</key>
+							<false/>
+							<key>isDynamic</key>
+							<false/>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>101</integer>
@@ -1628,8 +1646,6 @@
 						</dict>
 						<key>image</key>
 						<string>relic_gate</string>
-						<key>isDynamic</key>
-						<false/>
 						<key>sceneTransition</key>
 						<dict>
 							<key>destinationSceneID</key>
@@ -1637,10 +1653,15 @@
 							<key>entryPointID</key>
 							<string>shaftLanding</string>
 						</dict>
-						<key>useGravity</key>
-						<false/>
 						<key>usePhysics</key>
 						<false/>
+						<key>bodyState</key>
+						<dict>
+							<key>affectedByGravity</key>
+							<false/>
+							<key>isDynamic</key>
+							<false/>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>110</integer>
@@ -1665,7 +1686,7 @@
 				<key>viewportFraming</key>
 				<dict>
 					<key>mode</key>
-					<string>preserveWidth</string>
+					<string>preserveHeight</string>
 					<key>maximumZoomOut</key>
 					<real>1.5</real>
 				</dict>
@@ -1930,8 +1951,6 @@
 						</dict>
 						<key>image</key>
 						<string>relic_gate</string>
-						<key>isDynamic</key>
-						<false/>
 						<key>sceneTransition</key>
 						<dict>
 							<key>destinationSceneID</key>
@@ -1939,10 +1958,15 @@
 							<key>entryPointID</key>
 							<string>shaftExit</string>
 						</dict>
-						<key>useGravity</key>
-						<false/>
 						<key>usePhysics</key>
 						<false/>
+						<key>bodyState</key>
+						<dict>
+							<key>affectedByGravity</key>
+							<false/>
+							<key>isDynamic</key>
+							<false/>
+						</dict>
 					</dict>
 					<key>zPosition</key>
 					<integer>110</integer>
@@ -1967,7 +1991,7 @@
 				<key>viewportFraming</key>
 				<dict>
 					<key>mode</key>
-					<string>preserveWidth</string>
+					<string>preserveHeight</string>
 					<key>maximumZoomOut</key>
 					<real>1.5</real>
 				</dict>
@@ -2004,9 +2028,9 @@
 	<key>schema</key>
 	<dict>
 		<key>apiVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 		<key>schemaVersion</key>
-		<string>1.54.00</string>
+		<string>1.61.00</string>
 	</dict>
 </dict>
 </plist>
